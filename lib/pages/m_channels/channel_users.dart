@@ -169,14 +169,12 @@ class _ChannelUsersState extends State<ChannelUsers> {
                           backgroundColor: Colors.blue,
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(5))),
-                      onPressed: () {
-                        
-                          for (var wUser in wUsers) {
-                            if (wUser["name"] == _name) {
-                               createChannelUser(wUser["id"]);
-                            }
+                      onPressed: () async {
+                        for (var wUser in wUsers) {
+                          if (wUser["name"] == _name) {
+                            await createChannelUser(wUser["id"]);
                           }
-                       
+                        }
 
                         if (status == true) {
                           print(status);
@@ -251,23 +249,4 @@ class _ChannelUsersState extends State<ChannelUsers> {
       },
     );
   }
-
-  // Widget channelUsersDropDown() {
-  //   return DropdownButtonFormField(
-  //     items: nameLists.map((String name) {
-  //       return DropdownMenuItem(
-  //           value: name,
-  //           child: Row(
-  //             children: <Widget>[
-  //               Text(name),
-  //             ],
-  //           ));
-  //     }).toList(),
-  //     onChanged: (newValue) {
-  //       // do other stuff with _category
-  //       setState(() => _name = newValue!);
-  //     },
-  //     hint: const Text("select name"),
-  //   );
-  // }
 }
