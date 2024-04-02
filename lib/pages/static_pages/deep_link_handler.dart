@@ -11,7 +11,7 @@ class DeepLinkHandler extends StatefulWidget {
 }
 
 class _DeepLinkHandlerState extends State<DeepLinkHandler> {
-  String tokenValue = '';
+  String? tokenValue;
   @override
   void initState() {
     print("Init");
@@ -38,7 +38,7 @@ class _DeepLinkHandlerState extends State<DeepLinkHandler> {
     final prefs = await SharedPreferences.getInstance();
     // final username = prefs.getString('username');
     setState(() {
-      tokenValue = prefs.getString('token')!;
+      tokenValue = prefs.getString('token');
     });
   }
 
@@ -68,7 +68,7 @@ class _DeepLinkHandlerState extends State<DeepLinkHandler> {
 
   @override
   Widget build(BuildContext context) {
-    if (tokenValue != "") {
+    if (tokenValue != null) {
       return Scaffold(
         body: MyHomePage(
           title: "Home",
