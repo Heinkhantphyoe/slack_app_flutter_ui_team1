@@ -21,7 +21,6 @@ class ShowChannel extends StatefulWidget {
 
   dynamic channelData;
 
-
   @override
   State<ShowChannel> createState() => _ShowChannelState();
 }
@@ -43,8 +42,6 @@ class _ShowChannelState extends State<ShowChannel> {
   String? token = "";
   dynamic mChannelIds = [];
   bool isLoading = true;
-
-  
 
   Future<void> fetchData() async {
     token = await SharedPrefUtils.getStr("token");
@@ -117,7 +114,6 @@ class _ShowChannelState extends State<ShowChannel> {
       if (word.startsWith("@")) {
         mentionedNameList.add(word);
       }
-      
     }
 
     if (message.isEmpty) {
@@ -261,13 +257,6 @@ class _ShowChannelState extends State<ShowChannel> {
                   ),
                 ),
                 const SizedBox(height: 15.0),
-                const Row(
-                  children: [
-                    Icon(Icons.restart_alt, color: Colors.blue),
-                    Text("Load More",
-                        style: TextStyle(color: Colors.blue, fontSize: 20.0)),
-                  ],
-                ),
                 Expanded(
                     flex: 3,
                     child: showMessages(
