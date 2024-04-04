@@ -213,40 +213,45 @@ class _ChannelUsersState extends State<ChannelUsers> {
     );
   }
 
-  ListView showChannelUser() {
-    return ListView.builder(
-      shrinkWrap: true,
-      itemCount: cUsers.length,
-      itemBuilder: (BuildContext context, int index) {
-        return Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Row(
-            children: [
-              SizedBox(width: 40.0, child: Text((index + 1).toString())),
-              SizedBox(width: 90, child: Text(cUsers[index]["name"])),
-              SizedBox(width: 170, child: Text(cUsers[index]["email"])),
-              if (cUsers[index]["created_admin"] == 0 &&
-                  mChannelsIds.contains(sChannelId))
-                TextButton(
-                    onPressed: () async {
-                      await removeChannelUser(sChannelId, cUsers[index]["id"]);
-                      if (status == true) {
-                        Navigator.pushAndRemoveUntil(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => ChannelUsers(
-                                    channelData: widget.channelData)),
-                            (route) => false);
-                      }
-                    },
-                    child: const Text(
-                      "remove",
-                      style: TextStyle(color: Color.fromARGB(255, 27, 5, 228)),
-                    ))
-            ],
-          ),
-        );
-      },
+  Expanded showChannelUser() {
+    return Expanded(
+      child: ListView.builder(
+        scrollDirection: Axis.vertical,
+        shrinkWrap: true,
+        itemCount: cUsers.length,
+        itemBuilder: (BuildContext context, int index) {
+          return Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Row(
+              children: [
+                SizedBox(width: 40.0, child: Text((index + 1).toString())),
+                SizedBox(width: 90, child: Text(cUsers[index]["name"])),
+                SizedBox(width: 170, child: Text(cUsers[index]["email"])),
+                if (cUsers[index]["created_admin"] == 0 &&
+                    mChannelsIds.contains(sChannelId))
+                  TextButton(
+                      onPressed: () async {
+                        await removeChannelUser(
+                            sChannelId, cUsers[index]["id"]);
+                        if (status == true) {
+                          Navigator.pushAndRemoveUntil(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => ChannelUsers(
+                                      channelData: widget.channelData)),
+                              (route) => false);
+                        }
+                      },
+                      child: const Text(
+                        "remove",
+                        style:
+                            TextStyle(color: Color.fromARGB(255, 27, 5, 228)),
+                      ))
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 }

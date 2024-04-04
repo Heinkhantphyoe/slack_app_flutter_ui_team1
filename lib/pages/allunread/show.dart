@@ -98,7 +98,7 @@ class _AllUnreadState extends State<AllUnread> {
                       Row(
                         children: [
                           Text(
-                            '${index + 1}',
+                            '${index + 1}.',
                             style: const TextStyle(
                               fontSize: 18,
                             ),
@@ -124,14 +124,17 @@ class _AllUnreadState extends State<AllUnread> {
                       Row(
                         children: [
                           const SizedBox(width: 25),
-                          const Text(
-                            '--> ',
-                            style: TextStyle(
-                              fontSize: 18,
+                          const Expanded(
+                            flex: 1,
+                            child: Text(
+                              '--> ',
+                              style: TextStyle(
+                                fontSize: 18,
+                              ),
                             ),
                           ),
-                          SizedBox(
-                            width: 280,
+                          Expanded(
+                            flex: 10,
                             child: Text(
                               tDirect['directmsg'],
                               style: const TextStyle(
@@ -203,14 +206,17 @@ class _AllUnreadState extends State<AllUnread> {
                       Row(
                         children: [
                           const SizedBox(width: 25),
-                          const Text(
-                            '--> ',
-                            style: TextStyle(
-                              fontSize: 18,
+                          const Expanded(
+                            flex: 1,
+                            child: Text(
+                              '--> ',
+                              style: TextStyle(
+                                fontSize: 18,
+                              ),
                             ),
                           ),
-                          SizedBox(
-                            width: 280,
+                          Expanded(
+                            flex: 10,
                             child: Text(
                               tThread['directthreadmsg'],
                               style: const TextStyle(
@@ -284,14 +290,16 @@ class _AllUnreadState extends State<AllUnread> {
                           Row(
                             children: [
                               const SizedBox(width: 25),
-                              const Text(
-                                '--> ',
-                                style: TextStyle(
-                                  fontSize: 18,
+                              const Expanded(
+                                child: Text(
+                                  '--> ',
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                  ),
                                 ),
                               ),
-                              SizedBox(
-                                width: 280,
+                              Expanded(
+                                flex: 10,
                                 child: Text(
                                   tGroup['groupmsg'],
                                   style: const TextStyle(
