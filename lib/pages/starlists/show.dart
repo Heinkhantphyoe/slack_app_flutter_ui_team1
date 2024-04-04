@@ -99,7 +99,7 @@ class _StarListsState extends State<StarLists> {
                       Row(
                         children: [
                           Text(
-                            '${index + 1}',
+                            '${index + 1}.',
                             style: const TextStyle(
                               fontSize: 18,
                             ),
@@ -123,45 +123,36 @@ class _StarListsState extends State<StarLists> {
                       ),
                       const SizedBox(height: 7),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Column(
-                            // crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                // mainAxisAlignment: MainAxisAlignment.start,
-                                children: [
-                                  const SizedBox(width: 25),
-                                  const Text(
-                                    '--> ',
-                                    style: TextStyle(
-                                      fontSize: 18,
-                                    ),
-                                  ),
-                                  SizedBox(
-                                    width: 280,
-                                    child: Text(
-                                      tDirect['directmsg'],
-                                      style: const TextStyle(
-                                        fontSize: 18,
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                          const SizedBox(width: 10),
+                          const Expanded(
+                            flex: 1,
+                            child: Text(
+                              '--> ',
+                              style: TextStyle(
+                                fontSize: 18,
                               ),
-                            ],
+                            ),
                           ),
-                          Column(
-                            children: [
-                              IconButton(
-                                onPressed: () {},
-                                icon: const Icon(
-                                  Icons.star,
-                                  size: 25,
-                                  color: Colors.indigo,
-                                ),
+                          Expanded(
+                            flex: 10,
+                            child: Text(
+                              tDirect['directmsg'],
+                              style: const TextStyle(
+                                fontSize: 18,
                               ),
-                            ],
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: IconButton(
+                              onPressed: () {},
+                              icon: const Icon(
+                                Icons.star,
+                                size: 25,
+                                color: Colors.indigo,
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -201,7 +192,7 @@ class _StarListsState extends State<StarLists> {
                       Row(
                         children: [
                           Text(
-                            '${index + 1}',
+                            '${index + 1}.',
                             style: const TextStyle(
                               fontSize: 18,
                             ),
@@ -213,7 +204,7 @@ class _StarListsState extends State<StarLists> {
                               fontSize: 18,
                             ),
                           ),
-                          const SizedBox(width: 8.0),
+                          const SizedBox(width: 60.0),
                           Text(
                             DateFormat('yyyy-MM-dd/ hh:mm a')
                                 .format(DateTime.parse(tThread['created_at'])),
@@ -225,45 +216,36 @@ class _StarListsState extends State<StarLists> {
                       ),
                       const SizedBox(height: 7),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Column(
-                            // crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                // mainAxisAlignment: MainAxisAlignment.start,
-                                children: [
-                                  const SizedBox(width: 25),
-                                  const Text(
-                                    '--> ',
-                                    style: TextStyle(
-                                      fontSize: 18,
-                                    ),
-                                  ),
-                                  SizedBox(
-                                    width: 280,
-                                    child: Text(
-                                      tThread['directthreadmsg'],
-                                      style: const TextStyle(
-                                        fontSize: 18,
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                          const SizedBox(width: 10),
+                          const Expanded(
+                            flex: 1,
+                            child: Text(
+                              '--> ',
+                              style: TextStyle(
+                                fontSize: 18,
                               ),
-                            ],
+                            ),
                           ),
-                          Column(
-                            children: [
-                              IconButton(
-                                onPressed: () {},
-                                icon: const Icon(
-                                  Icons.star,
-                                  size: 25,
-                                  color: Colors.indigo,
-                                ),
+                          Expanded(
+                            flex: 10,
+                            child: Text(
+                              tThread['directthreadmsg'],
+                              style: const TextStyle(
+                                fontSize: 18,
                               ),
-                            ],
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: IconButton(
+                              onPressed: () {},
+                              icon: const Icon(
+                                Icons.star,
+                                size: 25,
+                                color: Colors.indigo,
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -303,7 +285,7 @@ class _StarListsState extends State<StarLists> {
                       Row(
                         children: [
                           Text(
-                            '${index + 1}',
+                            '${index + 1}.',
                             style: const TextStyle(
                               fontSize: 18,
                             ),
@@ -315,7 +297,7 @@ class _StarListsState extends State<StarLists> {
                               fontSize: 18,
                             ),
                           ),
-                          const SizedBox(width: 8.0),
+                          const SizedBox(width: 60.0),
                           Text(
                             DateFormat('yyyy-MM-dd/ hh:mm a')
                                 .format(DateTime.parse(tGroup['created_at'])),
@@ -327,45 +309,36 @@ class _StarListsState extends State<StarLists> {
                       ),
                       const SizedBox(height: 7),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Column(
-                            // crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                // mainAxisAlignment: MainAxisAlignment.start,
-                                children: [
-                                  const SizedBox(width: 25),
-                                  const Text(
-                                    '--> ',
-                                    style: TextStyle(
-                                      fontSize: 18,
-                                    ),
-                                  ),
-                                  SizedBox(
-                                    width: 280,
-                                    child: Text(
-                                      tGroup['groupmsg'],
-                                      style: const TextStyle(
-                                        fontSize: 18,
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                          const SizedBox(width: 25),
+                          const Expanded(
+                            flex: 1,
+                            child: Text(
+                              '--> ',
+                              style: TextStyle(
+                                fontSize: 18,
                               ),
-                            ],
+                            ),
                           ),
-                          Column(
-                            children: [
-                              IconButton(
-                                onPressed: () {},
-                                icon: const Icon(
-                                  Icons.star,
-                                  size: 25,
-                                  color: Colors.indigo,
-                                ),
+                          Expanded(
+                            flex: 10,
+                            child: Text(
+                              tGroup['groupmsg'],
+                              style: const TextStyle(
+                                fontSize: 18,
                               ),
-                            ],
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: IconButton(
+                              onPressed: () {},
+                              icon: const Icon(
+                                Icons.star,
+                                size: 25,
+                                color: Colors.indigo,
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -405,7 +378,7 @@ class _StarListsState extends State<StarLists> {
                       Row(
                         children: [
                           Text(
-                            '${index + 1}',
+                            '${index + 1}.',
                             style: const TextStyle(
                               fontSize: 18,
                             ),
@@ -417,7 +390,7 @@ class _StarListsState extends State<StarLists> {
                               fontSize: 18,
                             ),
                           ),
-                          const SizedBox(width: 8.0),
+                          const SizedBox(width: 60.0),
                           Text(
                             DateFormat('yyyy-MM-dd/ hh:mm a').format(
                                 DateTime.parse(tGroupThread['created_at'])),
@@ -429,45 +402,35 @@ class _StarListsState extends State<StarLists> {
                       ),
                       const SizedBox(height: 7),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Column(
-                            // crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                // mainAxisAlignment: MainAxisAlignment.start,
-                                children: [
-                                  const SizedBox(width: 25),
-                                  const Text(
-                                    '--> ',
-                                    style: TextStyle(
-                                      fontSize: 18,
-                                    ),
-                                  ),
-                                  SizedBox(
-                                    width: 280,
-                                    child: Text(
-                                      tGroupThread['groupthreadmsg'],
-                                      style: const TextStyle(
-                                        fontSize: 18,
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                          const SizedBox(width: 10),
+                          const Expanded(
+                            flex: 1,
+                            child: Text(
+                              '--> ',
+                              style: TextStyle(
+                                fontSize: 18,
                               ),
-                            ],
+                            ),
                           ),
-                          Column(
-                            children: [
-                              IconButton(
-                                onPressed: () {},
-                                icon: const Icon(
-                                  Icons.star,
-                                  size: 25,
-                                  color: Colors.indigo,
-                                ),
+                          Expanded(
+                            flex: 10,
+                            child: Text(
+                              tGroupThread['groupthreadmsg'],
+                              style: const TextStyle(
+                                fontSize: 18,
                               ),
-                            ],
+                            ),
+                          ),
+                          Expanded(
+                            child: IconButton(
+                              onPressed: () {},
+                              icon: const Icon(
+                                Icons.star,
+                                size: 25,
+                                color: Colors.indigo,
+                              ),
+                            ),
                           ),
                         ],
                       ),

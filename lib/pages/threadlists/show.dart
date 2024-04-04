@@ -121,7 +121,7 @@ class _ThreadState extends State<Thread> {
                               Row(
                                 children: [
                                   Text(
-                                    '${index + 1}',
+                                    '${index + 1}.',
                                     style: const TextStyle(
                                       fontSize: 18,
                                     ),
@@ -145,57 +145,52 @@ class _ThreadState extends State<Thread> {
                               ),
                               const SizedBox(height: 7),
                               Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Column(
-                                    children: [
-                                      Row(
-                                        children: [
-                                          const SizedBox(width: 25),
-                                          const Text(
-                                            '--> ',
-                                            style: TextStyle(
-                                              fontSize: 18,
-                                            ),
-                                          ),
-                                          SizedBox(
-                                            width: 270,
-                                            child: Text(
-                                              tDirect['directmsg'],
-                                              style: const TextStyle(
-                                                fontSize: 18,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
+                                  const SizedBox(width: 10),
+                                  const Expanded(
+                                    flex: 1,
+                                    child: Text(
+                                      '--> ',
+                                      style: TextStyle(
+                                        fontSize: 18,
                                       ),
-                                    ],
+                                    ),
                                   ),
-                                  Column(
-                                    children: [
-                                      if (t_direct_star_msgids
-                                          .contains(tDirect['id']))
-                                        IconButton(
-                                          onPressed: () {},
-                                          icon: const Icon(
-                                            Icons.star,
-                                            size: 25,
-                                            color: Colors.indigo,
-                                          ),
-                                        ),
-                                      if (!t_direct_star_msgids
-                                          .contains(tDirect['id']))
-                                        IconButton(
-                                          onPressed: () {},
-                                          icon: const Icon(
-                                            Icons.star_border_outlined,
-                                            size: 25,
-                                            color: Colors.indigo,
-                                          ),
-                                        ),
-                                    ],
+                                  Expanded(
+                                    flex: 10,
+                                    child: Text(
+                                      tDirect['directmsg'],
+                                      style: const TextStyle(
+                                        fontSize: 18,
+                                      ),
+                                    ),
                                   ),
+                                  if (t_direct_star_msgids
+                                      .contains(tDirect['id']))
+                                    Expanded(
+                                      flex: 1,
+                                      child: IconButton(
+                                        onPressed: () {},
+                                        icon: const Icon(
+                                          Icons.star,
+                                          size: 25,
+                                          color: Colors.indigo,
+                                        ),
+                                      ),
+                                    ),
+                                  if (!t_direct_star_msgids
+                                      .contains(tDirect['id']))
+                                    Expanded(
+                                      flex: 1,
+                                      child: IconButton(
+                                        onPressed: () {},
+                                        icon: const Icon(
+                                          Icons.star_border_outlined,
+                                          size: 25,
+                                          color: Colors.indigo,
+                                        ),
+                                      ),
+                                    ),
                                 ],
                               ),
                             ],
@@ -206,7 +201,7 @@ class _ThreadState extends State<Thread> {
                           const Text(
                             'Reply',
                             style: TextStyle(
-                              fontSize: 25,
+                              fontSize: 22,
                               color: Colors.indigo,
                             ),
                           ),
@@ -222,7 +217,7 @@ class _ThreadState extends State<Thread> {
                                     Row(
                                       children: [
                                         Text(
-                                          '${count++}',
+                                          '${count++}.',
                                           style: const TextStyle(
                                             fontSize: 18,
                                           ),
@@ -234,7 +229,7 @@ class _ThreadState extends State<Thread> {
                                             fontSize: 18,
                                           ),
                                         ),
-                                        const SizedBox(width: 8.0),
+                                        const SizedBox(width: 60.0),
                                         Text(
                                           DateFormat('yyyy-MM-dd/ hh:mm a')
                                               .format(DateTime.parse(
@@ -247,57 +242,52 @@ class _ThreadState extends State<Thread> {
                                     ),
                                     const SizedBox(height: 7),
                                     Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Column(
-                                          children: [
-                                            Row(
-                                              children: [
-                                                const SizedBox(width: 25),
-                                                const Text(
-                                                  '--> ',
-                                                  style: TextStyle(
-                                                    fontSize: 18,
-                                                  ),
-                                                ),
-                                                SizedBox(
-                                                  width: 270,
-                                                  child: Text(
-                                                    tThread['directthreadmsg'],
-                                                    style: const TextStyle(
-                                                      fontSize: 18,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ],
+                                        const SizedBox(width: 10),
+                                        const Expanded(
+                                          flex: 1,
+                                          child: Text(
+                                            '--> ',
+                                            style: TextStyle(
+                                              fontSize: 18,
                                             ),
-                                          ],
+                                          ),
                                         ),
-                                        Column(
-                                          children: [
-                                            if (t_direct_star_thread_msgids
-                                                .contains(tThread['id']))
-                                              IconButton(
-                                                onPressed: () {},
-                                                icon: const Icon(
-                                                  Icons.star,
-                                                  size: 25,
-                                                  color: Colors.indigo,
-                                                ),
-                                              ),
-                                            if (!t_direct_star_thread_msgids
-                                                .contains(tThread['id']))
-                                              IconButton(
-                                                onPressed: () {},
-                                                icon: const Icon(
-                                                  Icons.star_border_outlined,
-                                                  size: 25,
-                                                  color: Colors.indigo,
-                                                ),
-                                              ),
-                                          ],
+                                        Expanded(
+                                          flex: 10,
+                                          child: Text(
+                                            tThread['directthreadmsg'],
+                                            style: const TextStyle(
+                                              fontSize: 18,
+                                            ),
+                                          ),
                                         ),
+                                        if (t_direct_star_thread_msgids
+                                            .contains(tThread['id']))
+                                          Expanded(
+                                            flex: 1,
+                                            child: IconButton(
+                                              onPressed: () {},
+                                              icon: const Icon(
+                                                Icons.star,
+                                                size: 25,
+                                                color: Colors.indigo,
+                                              ),
+                                            ),
+                                          ),
+                                        if (!t_direct_star_thread_msgids
+                                            .contains(tThread['id']))
+                                          Expanded(
+                                            flex: 1,
+                                            child: IconButton(
+                                              onPressed: () {},
+                                              icon: const Icon(
+                                                Icons.star_border_outlined,
+                                                size: 25,
+                                                color: Colors.indigo,
+                                              ),
+                                            ),
+                                          ),
                                       ],
                                     ),
                                     const SizedBox(
@@ -345,97 +335,85 @@ class _ThreadState extends State<Thread> {
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                          Text(
+                            tGroup['channel_name'],
+                            style: const TextStyle(
+                              fontSize: 22,
+                              color: Colors.indigo,
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          Row(
                             children: [
                               Text(
-                                tGroup['channel_name'],
+                                '${index + 1}.',
                                 style: const TextStyle(
-                                  fontSize: 25,
-                                  color: Colors.indigo,
+                                  fontSize: 18,
                                 ),
                               ),
-                              const SizedBox(height: 10),
-                              Row(
-                                children: [
-                                  Text(
-                                    '${index + 1}',
-                                    style: const TextStyle(
-                                      fontSize: 18,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    tGroup['name'],
-                                    style: const TextStyle(
-                                      fontSize: 18,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 60.0),
-                                  Text(
-                                    DateFormat('yyyy-MM-dd/ hh:mm a').format(
-                                        DateTime.parse(tGroup['created_at'])),
-                                    style: const TextStyle(
-                                      fontSize: 18,
-                                    ),
-                                  ),
-                                ],
+                              const SizedBox(width: 8),
+                              Text(
+                                tGroup['name'],
+                                style: const TextStyle(
+                                  fontSize: 18,
+                                ),
                               ),
-                              const SizedBox(height: 7),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Column(
-                                    children: [
-                                      Row(
-                                        children: [
-                                          const SizedBox(width: 25),
-                                          const Text(
-                                            '--> ',
-                                            style: TextStyle(
-                                              fontSize: 18,
-                                            ),
-                                          ),
-                                          SizedBox(
-                                            width: 280,
-                                            child: Text(
-                                              tGroup['groupmsg'],
-                                              style: const TextStyle(
-                                                fontSize: 18,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
-                                  Column(
-                                    children: [
-                                      if (t_group_star_msgids
-                                          .contains(tGroup['id']))
-                                        IconButton(
-                                          onPressed: () {},
-                                          icon: const Icon(
-                                            Icons.star,
-                                            size: 25,
-                                            color: Colors.indigo,
-                                          ),
-                                        ),
-                                      if (!t_group_star_msgids
-                                          .contains(tGroup['id']))
-                                        IconButton(
-                                          onPressed: () {},
-                                          icon: const Icon(
-                                            Icons.star_border_outlined,
-                                            size: 25,
-                                            color: Colors.indigo,
-                                          ),
-                                        ),
-                                    ],
-                                  ),
-                                ],
+                              const SizedBox(width: 60.0),
+                              Text(
+                                DateFormat('yyyy-MM-dd/ hh:mm a').format(
+                                    DateTime.parse(tGroup['created_at'])),
+                                style: const TextStyle(
+                                  fontSize: 18,
+                                ),
                               ),
+                            ],
+                          ),
+                          const SizedBox(height: 7),
+                          Row(
+                            children: [
+                              const SizedBox(width: 10),
+                              const Expanded(
+                                flex: 1,
+                                child: Text(
+                                  '--> ',
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                flex: 10,
+                                child: Text(
+                                  tGroup['groupmsg'],
+                                  style: const TextStyle(
+                                    fontSize: 18,
+                                  ),
+                                ),
+                              ),
+                              if (t_group_star_msgids.contains(tGroup['id']))
+                                Expanded(
+                                  flex: 1,
+                                  child: IconButton(
+                                    onPressed: () {},
+                                    icon: const Icon(
+                                      Icons.star,
+                                      size: 25,
+                                      color: Colors.indigo,
+                                    ),
+                                  ),
+                                ),
+                              if (!t_group_star_msgids.contains(tGroup['id']))
+                                Expanded(
+                                  flex: 1,
+                                  child: IconButton(
+                                    onPressed: () {},
+                                    icon: const Icon(
+                                      Icons.star_border_outlined,
+                                      size: 25,
+                                      color: Colors.indigo,
+                                    ),
+                                  ),
+                                ),
                             ],
                           ),
                           const SizedBox(
@@ -444,7 +422,7 @@ class _ThreadState extends State<Thread> {
                           const Text(
                             'Reply',
                             style: TextStyle(
-                              fontSize: 25,
+                              fontSize: 22,
                               color: Colors.indigo,
                             ),
                           ),
@@ -463,7 +441,7 @@ class _ThreadState extends State<Thread> {
                                     Row(
                                       children: [
                                         Text(
-                                          '${count++}',
+                                          '${count++}.',
                                           style: const TextStyle(
                                             fontSize: 18,
                                           ),
@@ -475,7 +453,7 @@ class _ThreadState extends State<Thread> {
                                             fontSize: 18,
                                           ),
                                         ),
-                                        const SizedBox(width: 8.0),
+                                        const SizedBox(width: 60.0),
                                         Text(
                                           DateFormat('yyyy-MM-dd/ hh:mm a')
                                               .format(DateTime.parse(
@@ -488,60 +466,52 @@ class _ThreadState extends State<Thread> {
                                     ),
                                     const SizedBox(height: 7),
                                     Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Column(
-                                          // crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Row(
-                                              // mainAxisAlignment: MainAxisAlignment.start,
-                                              children: [
-                                                const SizedBox(width: 25),
-                                                const Text(
-                                                  '--> ',
-                                                  style: TextStyle(
-                                                    fontSize: 18,
-                                                  ),
-                                                ),
-                                                Container(
-                                                  width: 270,
-                                                  child: Text(
-                                                    tGroupThread[
-                                                        'groupthreadmsg'],
-                                                    style: const TextStyle(
-                                                      fontSize: 18,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ],
+                                        const SizedBox(width: 10),
+                                        const Expanded(
+                                          flex: 1,
+                                          child: Text(
+                                            '--> ',
+                                            style: TextStyle(
+                                              fontSize: 18,
                                             ),
-                                          ],
+                                          ),
                                         ),
-                                        Column(
-                                          children: [
-                                            if (t_group_star_thread_msgids
-                                                .contains(tGroupThread['id']))
-                                              IconButton(
-                                                onPressed: () {},
-                                                icon: const Icon(
-                                                  Icons.star,
-                                                  size: 25,
-                                                  color: Colors.indigo,
-                                                ),
-                                              ),
-                                            if (!t_group_star_thread_msgids
-                                                .contains(tGroupThread['id']))
-                                              IconButton(
-                                                onPressed: () {},
-                                                icon: const Icon(
-                                                  Icons.star_border_outlined,
-                                                  size: 25,
-                                                  color: Colors.indigo,
-                                                ),
-                                              ),
-                                          ],
+                                        Expanded(
+                                          flex: 10,
+                                          child: Text(
+                                            tGroupThread['groupthreadmsg'],
+                                            style: const TextStyle(
+                                              fontSize: 18,
+                                            ),
+                                          ),
                                         ),
+                                        if (t_group_star_thread_msgids
+                                            .contains(tGroupThread['id']))
+                                          Expanded(
+                                            flex: 1,
+                                            child: IconButton(
+                                              onPressed: () {},
+                                              icon: const Icon(
+                                                Icons.star,
+                                                size: 25,
+                                                color: Colors.indigo,
+                                              ),
+                                            ),
+                                          ),
+                                        if (!t_group_star_thread_msgids
+                                            .contains(tGroupThread['id']))
+                                          Expanded(
+                                            flex: 1,
+                                            child: IconButton(
+                                              onPressed: () {},
+                                              icon: const Icon(
+                                                Icons.star_border_outlined,
+                                                size: 25,
+                                                color: Colors.indigo,
+                                              ),
+                                            ),
+                                          ),
                                       ],
                                     ),
                                     const SizedBox(
