@@ -42,6 +42,7 @@ class _ShowChannelState extends State<ShowChannel> {
   String? token = "";
   dynamic mChannelIds = [];
   bool isLoading = true;
+  List<String> mentionedNameList = [];
 
   Future<void> fetchData() async {
     token = await SharedPrefUtils.getStr("token");
@@ -103,18 +104,17 @@ class _ShowChannelState extends State<ShowChannel> {
     String? token;
     int? userId;
     int? workspaceId;
-    List<String> mentionedNameList = [];
 
     token = await SharedPrefUtils.getStr("token");
     userId = await SharedPrefUtils.getInt("userid");
     workspaceId = await SharedPrefUtils.getInt("workspaceid");
-    List sendMessageWords = message.split(" ");
+    // List sendMessageWords = message.split(" ");
 
-    for (var word in sendMessageWords) {
-      if (word.startsWith("@")) {
-        mentionedNameList.add(word);
-      }
-    }
+    // for (var word in sendMessageWords) {
+    //   if (word.startsWith("@")) {
+    //     mentionedNameList.add(word);
+    //   }
+    // }
 
     if (message.isEmpty) {
       return;
@@ -151,6 +151,15 @@ class _ShowChannelState extends State<ShowChannel> {
   Widget build(BuildContext context) {
     String sendText = "";
     GlobalKey<FlutterMentionsState> key = GlobalKey<FlutterMentionsState>();
+
+    void handleMentionAdd(Map<String, dynamic> mentionData) {
+      // Extract relevant information from mentionData
+      //final String mentionId = mentionData['id'];
+      //final String mentionDisplay = mentionData['display'];
+
+      // Handle the mention as needed (e.g., add it to a list, update UI, etc.)
+      mentionedNameList.add(mentionData['display']);
+    }
 
     return Scaffold(
       appBar: MyAppBarWidget(),
@@ -281,6 +290,7 @@ class _ShowChannelState extends State<ShowChannel> {
                                         onChanged: (value) {
                                           sendText = value;
                                         },
+                                        onMentionAdd: handleMentionAdd,
                                         key: key,
                                         suggestionPosition:
                                             SuggestionPosition.Top,
