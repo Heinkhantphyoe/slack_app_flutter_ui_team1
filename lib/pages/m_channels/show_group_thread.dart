@@ -40,6 +40,7 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
   int? user_id;
   int? workspace_id;
   bool isLoading = true;
+  List mentionedNameList = [];
 
   Future showThreadMessage(int channelId, int messageId) async {
     token = await SharedPrefUtils.getStr("token");
@@ -328,6 +329,9 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
       dynamic message, int channelId) {
     String threadMsg = "";
     GlobalKey<FlutterMentionsState> key = GlobalKey<FlutterMentionsState>();
+    void handleMentionAdd(Map<String, dynamic> mentionData) {
+      mentionedNameList.add(mentionData['display']);
+    }
 
     return Row(
       children: [
@@ -338,6 +342,7 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
               onChanged: (value) {
                 threadMsg = value;
               },
+              onMentionAdd: handleMentionAdd,
               key: key,
               suggestionPosition: SuggestionPosition.Top,
               maxLines: 1,
@@ -398,7 +403,8 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(5))),
             onPressed: () async {
-              await sendGroupThreadMessage(threadMsg, sGroupMessageId);
+              await sendGroupThreadMessage(
+                  threadMsg, sGroupMessageId, mentionedNameList);
               if (status == true) {
                 Navigator.pushAndRemoveUntil(
                     context,
@@ -417,22 +423,14 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
   }
 }
 
-Future sendGroupThreadMessage(String message, int sGroupMessageId) async {
-  List mentionedNameList = [];
-  String mentionName = message.split(" ")[0].trim();
+Future sendGroupThreadMessage(
+    String message, int sGroupMessageId, List mentionedNameList) async {
   String? token;
   int? user_id;
   int? workspace_id;
   token = await SharedPrefUtils.getStr("token");
   user_id = await SharedPrefUtils.getInt("userid");
   workspace_id = await SharedPrefUtils.getInt("workspaceid");
-  List sendMessageWords = message.split(" ");
-
-  for (var word in sendMessageWords) {
-    if (word.startsWith("@")) {
-      mentionedNameList.add(word);
-    }
-  }
 
   if (message.isEmpty) {
     return;
