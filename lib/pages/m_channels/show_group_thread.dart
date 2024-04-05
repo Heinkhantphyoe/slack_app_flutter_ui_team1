@@ -40,6 +40,7 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
   int? user_id;
   int? workspace_id;
   bool isLoading = true;
+  List<String> mentionedNameList = [];
 
   Future showThreadMessage(int channelId, int messageId) async {
     token = await SharedPrefUtils.getStr("token");
@@ -52,7 +53,8 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
         headers: <String, String>{
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json; charset=UTF-8',
-        });
+        },
+        body: jsonEncode(<String, dynamic>{'mention_name': mentionedNameList}));
     final dynamic data = json.decode(respone.body);
 
     if (respone.statusCode == 200) {
@@ -328,6 +330,14 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
       dynamic message, int channelId) {
     String threadMsg = "";
     GlobalKey<FlutterMentionsState> key = GlobalKey<FlutterMentionsState>();
+    void handleMentionAdd(Map<String, dynamic> mentionData) {
+      // Extract relevant information from mentionData
+      //final String mentionId = mentionData['id'];
+      //final String mentionDisplay = mentionData['display'];
+
+      // Handle the mention as needed (e.g., add it to a list, update UI, etc.)
+      mentionedNameList.add(mentionData['display']);
+    }
 
     return Row(
       children: [
@@ -338,6 +348,7 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
               onChanged: (value) {
                 threadMsg = value;
               },
+              onMentionAdd: handleMentionAdd,
               key: key,
               suggestionPosition: SuggestionPosition.Top,
               maxLines: 1,
