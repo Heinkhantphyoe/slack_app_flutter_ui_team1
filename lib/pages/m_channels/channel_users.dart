@@ -36,7 +36,7 @@ class _ChannelUsersState extends State<ChannelUsers> {
 
     final response = await http.get(
       Uri.parse(
-          "http://10.0.2.2:8000/channelusers?workspace_id=$workspace_id&s_channel_id=${widget.channelData["id"]}"),
+          "https://slackapi-team1.onrender.com/channelusers?workspace_id=$workspace_id&s_channel_id=${widget.channelData["id"]}"),
       headers: {
         'Authorization': 'Bearer $token',
         'Content-Type': 'application/json; charset=UTF-8',
@@ -64,7 +64,7 @@ class _ChannelUsersState extends State<ChannelUsers> {
     workspace_id = await SharedPrefUtils.getInt("workspaceid");
     final response = await http.get(
       Uri.parse(
-          "http://10.0.2.2:8000/home?workspace_id=$workspace_id&user_id=$user_id"),
+          "https://slackapi-team1.onrender.com/home?workspace_id=$workspace_id&user_id=$user_id"),
       headers: {
         'Authorization': 'Bearer $token',
         'Content-Type': 'application/json; charset=UTF-8',
@@ -82,7 +82,7 @@ class _ChannelUsersState extends State<ChannelUsers> {
     token = await SharedPrefUtils.getStr("token");
     final response = await http.delete(
       Uri.parse(
-          "http://10.0.2.2:8000/channeluser/destroy/?s_channel_id=$sChannelId&user_id=$userId"),
+          "https://slackapi-team1.onrender.com/channeluser/destroy/?s_channel_id=$sChannelId&user_id=$userId"),
       headers: {
         'Authorization': 'Bearer $token',
         'Content-Type': 'application/json; charset=UTF-8',
@@ -96,7 +96,7 @@ class _ChannelUsersState extends State<ChannelUsers> {
   Future createChannelUser(int userId) async {
     token = await SharedPrefUtils.getStr("token");
     final response = await http.post(
-        Uri.parse("http://10.0.2.2:8000/channeluser/create"),
+        Uri.parse("https://slackapi-team1.onrender.com/channeluser/create"),
         headers: <String, String>{
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json; charset=UTF-8',
@@ -177,7 +177,6 @@ class _ChannelUsersState extends State<ChannelUsers> {
                         }
 
                         if (status == true) {
-                          print(status);
                           Navigator.push(
                             context,
                             MaterialPageRoute(
@@ -227,7 +226,7 @@ class _ChannelUsersState extends State<ChannelUsers> {
                 SizedBox(width: 40.0, child: Text((index + 1).toString())),
                 SizedBox(width: 90, child: Text(cUsers[index]["name"])),
                 SizedBox(width: 170, child: Text(cUsers[index]["email"])),
-                if (cUsers[index]["created_admin"] == 0 &&
+                if (cUsers[index]["created_admin"] == false &&
                     mChannelsIds.contains(sChannelId))
                   TextButton(
                       onPressed: () async {

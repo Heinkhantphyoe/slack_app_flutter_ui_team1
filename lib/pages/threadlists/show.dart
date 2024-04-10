@@ -37,7 +37,8 @@ class _ThreadState extends State<Thread> {
 
     try {
       final response = await http.get(
-        Uri.parse("http://10.0.2.2:8000/thread?user_id=$user_id"),
+        Uri.parse(
+            "https://slackapi-team1.onrender.com/thread?user_id=$user_id"),
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json; charset=UTF-8',
@@ -126,19 +127,26 @@ class _ThreadState extends State<Thread> {
                                       fontSize: 18,
                                     ),
                                   ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    tDirect['name'],
-                                    style: const TextStyle(
-                                      fontSize: 18,
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    flex: 4,
+                                    child: Text(
+                                      tDirect['name'],
+                                      style: const TextStyle(
+                                        fontSize: 18,
+                                      ),
                                     ),
                                   ),
-                                  const SizedBox(width: 60.0),
-                                  Text(
-                                    DateFormat('yyyy-MM-dd/ hh:mm a').format(
-                                        DateTime.parse(tDirect['created_at'])),
-                                    style: const TextStyle(
-                                      fontSize: 18,
+                                  const SizedBox(width: 10.0),
+                                  Expanded(
+                                    flex: 5,
+                                    child: Text(
+                                      DateFormat('yyyy-MM-dd/ hh:mm a').format(
+                                          DateTime.parse(
+                                              tDirect['created_at'])),
+                                      style: const TextStyle(
+                                        fontSize: 18,
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -222,20 +230,26 @@ class _ThreadState extends State<Thread> {
                                             fontSize: 18,
                                           ),
                                         ),
-                                        const SizedBox(width: 8),
-                                        Text(
-                                          tThread['name'],
-                                          style: const TextStyle(
-                                            fontSize: 18,
+                                        const SizedBox(width: 10),
+                                        Expanded(
+                                          flex: 4,
+                                          child: Text(
+                                            tThread['name'],
+                                            style: const TextStyle(
+                                              fontSize: 18,
+                                            ),
                                           ),
                                         ),
-                                        const SizedBox(width: 60.0),
-                                        Text(
-                                          DateFormat('yyyy-MM-dd/ hh:mm a')
-                                              .format(DateTime.parse(
-                                                  tThread['created_at'])),
-                                          style: const TextStyle(
-                                            fontSize: 18,
+                                        const SizedBox(width: 5.0),
+                                        Expanded(
+                                          flex: 5,
+                                          child: Text(
+                                            DateFormat('yyyy-MM-dd/ hh:mm a')
+                                                .format(DateTime.parse(
+                                                    tThread['created_at'])),
+                                            style: const TextStyle(
+                                              fontSize: 18,
+                                            ),
                                           ),
                                         ),
                                       ],
@@ -351,19 +365,25 @@ class _ThreadState extends State<Thread> {
                                   fontSize: 18,
                                 ),
                               ),
-                              const SizedBox(width: 8),
-                              Text(
-                                tGroup['name'],
-                                style: const TextStyle(
-                                  fontSize: 18,
+                              const SizedBox(width: 10),
+                              Expanded(
+                                flex: 4,
+                                child: Text(
+                                  tGroup['name'],
+                                  style: const TextStyle(
+                                    fontSize: 18,
+                                  ),
                                 ),
                               ),
-                              const SizedBox(width: 60.0),
-                              Text(
-                                DateFormat('yyyy-MM-dd/ hh:mm a').format(
-                                    DateTime.parse(tGroup['created_at'])),
-                                style: const TextStyle(
-                                  fontSize: 18,
+                              const SizedBox(width: 5.0),
+                              Expanded(
+                                flex: 5,
+                                child: Text(
+                                  DateFormat('yyyy-MM-dd/ hh:mm a').format(
+                                      DateTime.parse(tGroup['created_at'])),
+                                  style: const TextStyle(
+                                    fontSize: 18,
+                                  ),
                                 ),
                               ),
                             ],
@@ -446,20 +466,27 @@ class _ThreadState extends State<Thread> {
                                             fontSize: 18,
                                           ),
                                         ),
-                                        const SizedBox(width: 8),
-                                        Text(
-                                          tGroupThread['name'],
-                                          style: const TextStyle(
-                                            fontSize: 18,
+                                        const SizedBox(width: 10),
+                                        Expanded(
+                                          flex: 4,
+                                          child: Text(
+                                            tGroupThread['name'],
+                                            style: const TextStyle(
+                                              fontSize: 18,
+                                            ),
                                           ),
                                         ),
-                                        const SizedBox(width: 60.0),
-                                        Text(
-                                          DateFormat('yyyy-MM-dd/ hh:mm a')
-                                              .format(DateTime.parse(
-                                                  tGroupThread['created_at'])),
-                                          style: const TextStyle(
-                                            fontSize: 18,
+                                        const SizedBox(width: 5.0),
+                                        Expanded(
+                                          flex: 5,
+                                          child: Text(
+                                            DateFormat('yyyy-MM-dd/ hh:mm a')
+                                                .format(DateTime.parse(
+                                                    tGroupThread[
+                                                        'created_at'])),
+                                            style: const TextStyle(
+                                              fontSize: 18,
+                                            ),
                                           ),
                                         ),
                                       ],

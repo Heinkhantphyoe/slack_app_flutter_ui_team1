@@ -29,7 +29,8 @@ class _UserManageState extends State<UserManage> {
 
     try {
       final response = await http.get(
-        Uri.parse("http://10.0.2.2:8000/usermanage?workspace_id=$workspace_id"),
+        Uri.parse(
+            "https://slackapi-team1.onrender.com/usermanage?workspace_id=$workspace_id"),
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json; charset=UTF-8',
@@ -56,7 +57,7 @@ class _UserManageState extends State<UserManage> {
     user_id = await SharedPrefUtils.getInt("userid");
 
     final response = await http.post(
-      Uri.parse("http://10.0.2.2:8000/update/$id"),
+      Uri.parse("https://slackapi-team1.onrender.com/update/$id"),
       headers: {
         'Authorization': 'Bearer $token',
         'Content-Type': 'application/json; charset=UTF-8',
@@ -73,7 +74,7 @@ class _UserManageState extends State<UserManage> {
     user_id = await SharedPrefUtils.getInt("userid");
 
     final editresponse = await http.post(
-      Uri.parse("http://10.0.2.2:8000/edit/$id"),
+      Uri.parse("https://slackapi-team1.onrender.com/edit/$id"),
       headers: {
         'Authorization': 'Bearer $token',
         'Content-Type': 'application/json; charset=UTF-8',

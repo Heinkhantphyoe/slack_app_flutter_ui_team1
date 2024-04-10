@@ -33,7 +33,8 @@ class _MentionListsState extends State<MentionLists> {
 
     try {
       final response = await http.get(
-        Uri.parse("http://10.0.2.2:8000/mentionlists?user_id=$user_id"),
+        Uri.parse(
+            "https://slackapi-team1.onrender.com/mentionlists?user_id=$user_id"),
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json; charset=UTF-8',

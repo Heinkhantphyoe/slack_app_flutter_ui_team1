@@ -22,19 +22,19 @@ Future createChannel(String channelName, int channelStatus) async {
   token = await SharedPrefUtils.getStr("token");
   user_id = await SharedPrefUtils.getInt("userid");
   workspace_id = await SharedPrefUtils.getInt("workspaceid");
-
-
-
-  await http.post(Uri.parse("http://10.0.2.2:8000/m_channels"),
+  await http.post(
+      Uri.parse("https://slackapi-team1.onrender.com/m_channels/channelcreate"),
       headers: <String, String>{
         'Authorization': 'Bearer $token',
         'Content-Type': 'application/json; charset=UTF-8',
       },
       body: jsonEncode(<String, dynamic>{
-        'channel_name': channelName,
-        'channel_status': channelStatus,
-        'workspace_id': workspace_id,
-        'user_id': user_id
+        'm_channel': {
+          'channel_name': channelName,
+          'channel_status': channelStatus,
+          'workspace_id': workspace_id,
+          'user_id': user_id
+        }
       }));
 }
 
@@ -56,7 +56,7 @@ class _ChannelCreateState extends State<ChannelCreate> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: MyAppBarWidget(),
-        drawer:   Leftpannel(),
+        drawer: Leftpannel(),
         body: Form(
           key: _formKey,
           child: Column(
@@ -102,7 +102,7 @@ class _ChannelCreateState extends State<ChannelCreate> {
                 padding: const EdgeInsets.all(10.0),
                 child: TextFormField(
                     validator: (String? value) {
-                      return value!.isEmpty ? 'Invalid workspaceName' : null;
+                      return value!.isEmpty ? 'Invalid channelName' : null;
                     },
                     controller: channelNameController,
                     decoration: InputDecoration(
@@ -122,7 +122,9 @@ class _ChannelCreateState extends State<ChannelCreate> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                            builder: (context) => MyHomePage(title: "SLACK APP",)),
+                            builder: (context) => MyHomePage(
+                                  title: "SLACK APP",
+                                )),
                       );
                     }
                   },

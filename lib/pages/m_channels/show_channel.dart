@@ -50,7 +50,7 @@ class _ShowChannelState extends State<ShowChannel> {
     workspace_id = await SharedPrefUtils.getInt("workspaceid");
     final response = await http.get(
       Uri.parse(
-          "http://10.0.2.2:8000/home?workspace_id=$workspace_id&user_id=$user_id"),
+          "https://slackapi-team1.onrender.com/home?workspace_id=$workspace_id&user_id=$user_id"),
       headers: {
         'Authorization': 'Bearer $token',
         'Content-Type': 'application/json; charset=UTF-8',
@@ -72,7 +72,7 @@ class _ShowChannelState extends State<ShowChannel> {
     workspace_id = await SharedPrefUtils.getInt("workspaceid");
     final response = await http.get(
       Uri.parse(
-          "http://10.0.2.2:8000/m_channels/channelshow?id=${widget.channelData["id"]}&user_id=$user_id&workspace_id=$workspace_id"),
+          "https://slackapi-team1.onrender.com/m_channels/channelshow?id=${widget.channelData["id"]}&user_id=$user_id&workspace_id=$workspace_id"),
       headers: {
         'Authorization': 'Bearer $token',
         'Content-Type': 'application/json; charset=UTF-8',
@@ -119,19 +119,19 @@ class _ShowChannelState extends State<ShowChannel> {
     if (message.isEmpty) {
       return;
     } else {
-      final response =
-          await http.post(Uri.parse("http://10.0.2.2:8000/groupmsg"),
-              headers: <String, String>{
-                'Authorization': 'Bearer $token',
-                'Content-Type': 'application/json; charset=UTF-8',
-              },
-              body: jsonEncode(<String, dynamic>{
-                'message': message,
-                'workspace_id': workspaceId,
-                'user_id': userId,
-                's_channel_id': channelId,
-                'mention_name': mentionedNameList
-              }));
+      final response = await http.post(
+          Uri.parse("https://slackapi-team1.onrender.com/groupmsg"),
+          headers: <String, String>{
+            'Authorization': 'Bearer $token',
+            'Content-Type': 'application/json; charset=UTF-8',
+          },
+          body: jsonEncode(<String, dynamic>{
+            'message': message,
+            'workspace_id': workspaceId,
+            'user_id': userId,
+            's_channel_id': channelId,
+            'mention_name': mentionedNameList
+          }));
       setState(() {
         if (response.statusCode == 200) {
           status = true;
@@ -395,7 +395,6 @@ class _ShowChannelState extends State<ShowChannel> {
                             : ElevatedButton(
                                 onPressed: () async {
                                   await channelJoin(channelId);
-                                  print("From show channel $status");
                                   if (status == true) {
                                     Navigator.pushAndRemoveUntil(
                                         context,
@@ -423,7 +422,7 @@ Future channelJoin(int sChannelId) async {
   userId = await SharedPrefUtils.getInt("userid");
 
   final request = await http.post(
-      Uri.parse("http://10.0.2.2:8000/channelUserJoin"),
+      Uri.parse("https://slackapi-team1.onrender.com/channelUserJoin"),
       headers: <String, String>{
         'Authorization': 'Bearer $token',
         'Content-Type': 'application/json; charset=UTF-8',
@@ -441,16 +440,16 @@ Future createStar(int msgId) async {
   int? userId;
   userId = await SharedPrefUtils.getInt("userid");
   token = await SharedPrefUtils.getStr("token");
-  final response =
-      await http.post(Uri.parse("http://10.0.2.2:8000/groupstarmsg"),
-          headers: <String, String>{
-            'Authorization': 'Bearer $token',
-            'Content-Type': 'application/json; charset=UTF-8',
-          },
-          body: jsonEncode(<String, dynamic>{
-            'msgid': msgId,
-            'user_id': userId,
-          }));
+  final response = await http.post(
+      Uri.parse("https://slackapi-team1.onrender.com/groupstarmsg"),
+      headers: <String, String>{
+        'Authorization': 'Bearer $token',
+        'Content-Type': 'application/json; charset=UTF-8',
+      },
+      body: jsonEncode(<String, dynamic>{
+        'msgid': msgId,
+        'user_id': userId,
+      }));
 
   if (response.statusCode == 201) {
     status = true;
@@ -462,16 +461,16 @@ Future destroyStar(int msgId) async {
   int? userId;
   userId = await SharedPrefUtils.getInt("userid");
   token = await SharedPrefUtils.getStr("token");
-  final response =
-      await http.post(Uri.parse("http://10.0.2.2:8000/groupunstar"),
-          headers: <String, String>{
-            'Authorization': 'Bearer $token',
-            'Content-Type': 'application/json; charset=UTF-8',
-          },
-          body: jsonEncode(<String, dynamic>{
-            'msgid': msgId,
-            'user_id': userId,
-          }));
+  final response = await http.post(
+      Uri.parse("https://slackapi-team1.onrender.com/groupunstar"),
+      headers: <String, String>{
+        'Authorization': 'Bearer $token',
+        'Content-Type': 'application/json; charset=UTF-8',
+      },
+      body: jsonEncode(<String, dynamic>{
+        'msgid': msgId,
+        'user_id': userId,
+      }));
   if (response.statusCode == 200) {
     status = true;
   }
@@ -483,7 +482,7 @@ Future deleteGroupMessage(int msgId, int channelId) async {
   userId = await SharedPrefUtils.getInt("userid");
   token = await SharedPrefUtils.getStr("token");
   final request = await http.post(
-      Uri.parse("http://10.0.2.2:8000/delete_groupmsg"),
+      Uri.parse("https://slackapi-team1.onrender.com/delete_groupmsg"),
       headers: <String, String>{
         'Authorization': 'Bearer $token',
         'Content-Type': 'application/json; charset=UTF-8',
@@ -502,7 +501,8 @@ Future deleteGroupMessage(int msgId, int channelId) async {
 Future deleteChannel(int channelId) async {
   String? token;
   token = await SharedPrefUtils.getStr("token");
-  await http.post(Uri.parse("http://10.0.2.2:8000/delete_channel"),
+  await http.post(
+      Uri.parse("https://slackapi-team1.onrender.com/delete_channel"),
       headers: <String, String>{
         'Authorization': 'Bearer $token',
         'Content-Type': 'application/json; charset=UTF-8',
@@ -524,8 +524,8 @@ Widget showMessages(
   SchedulerBinding.instance.addPostFrameCallback((_) {
     groupMessageDateScroller.animateTo(
       groupMessageDateScroller.position.maxScrollExtent,
-      duration: const Duration(milliseconds: 60),
-      curve: Curves.easeOut,
+      duration: const Duration(milliseconds: 1000),
+      curve: Curves.linear,
     );
   });
 
@@ -565,12 +565,23 @@ Widget showMessages(
                         Column(
                           children: [
                             Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceAround,
                               children: <Widget>[
-                                Text("${index + 1}"),
-                                Text(tGroupMessage[index]["name"]),
-                                Text(formatter.format(DateTime.parse(
-                                    tGroupMessage[index]["created_at"]))),
+                                const SizedBox(
+                                  width: 5,
+                                ),
+                                Text("${index + 1}."),
+                                const SizedBox(width: 5),
+                                Expanded(
+                                    flex: 3,
+                                    child: Text(
+                                      tGroupMessage[index]["name"],
+                                      style: const TextStyle(fontSize: 16.0),
+                                    )),
+                                Expanded(
+                                  flex: 1,
+                                  child: Text(formatter.format(DateTime.parse(
+                                      tGroupMessage[index]["created_at"]))),
+                                ),
                                 Padding(
                                   padding: EdgeInsets.zero,
                                   child: Row(

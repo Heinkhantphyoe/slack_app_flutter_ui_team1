@@ -76,7 +76,7 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
 
     final response = await http.get(
       Uri.parse(
-          "http://10.0.2.2:8000/m_users/$s_user_id?user_id=$user_id&r_direct_size=$r_direct_size"),
+          "https://slackapi-team1.onrender.com/m_users/$s_user_id?user_id=$user_id&r_direct_size=$r_direct_size"),
       headers: {
         'Authorization': 'Bearer $token',
         'Content-Type': 'application/json; charset=UTF-8',
@@ -97,11 +97,12 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
 
   Future<void> _deleteDirectMsg(int id) async {
     try {
-      final response = await http
-          .delete(Uri.parse("http://10.0.2.2:8000/directmsg/$id"), headers: {
-        'Authorization': 'Bearer $token',
-        'Content-Type': 'application/json; charset=UTF-8',
-      });
+      final response = await http.delete(
+          Uri.parse("https://slackapi-team1.onrender.com/directmsg/$id"),
+          headers: {
+            'Authorization': 'Bearer $token',
+            'Content-Type': 'application/json; charset=UTF-8',
+          });
       if (response.statusCode == 200) {
         Navigator.push(
           context,
@@ -119,7 +120,7 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
     try {
       final response = await http.post(
           Uri.parse(
-              "http://10.0.2.2:8000/star?directmsgid=$id&user_id=$user_id"),
+              "https://slackapi-team1.onrender.com/star?directmsgid=$id&user_id=$user_id"),
           headers: {
             'Authorization': 'Bearer $token',
             'Content-Type': 'application/json; charset=UTF-8',
@@ -140,7 +141,8 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
   Future<void> _deleteStarDirectMsg(int id) async {
     try {
       final response = await http.delete(
-          Uri.parse("http://10.0.2.2:8000/unstar?directmsgid=$id"),
+          Uri.parse(
+              "https://slackapi-team1.onrender.com/unstar?directmsgid=$id"),
           headers: {
             'Authorization': 'Bearer $token',
             'Content-Type': 'application/json; charset=UTF-8',
@@ -179,7 +181,7 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
     try {
       final response = await http.get(
           Uri.parse(
-              "http://10.0.2.2:8000/refresh_direct?r_direct_size=$r_direct_size&user_id=$user_id&workspace_id=$workspace_id&id=$s_user_id"),
+              "https://slackapi-team1.onrender.com/refresh_direct?r_direct_size=$r_direct_size&user_id=$user_id&workspace_id=$workspace_id&id=$s_user_id"),
           headers: {
             'Authorization': 'Bearer $token',
             'Content-Type': 'application/json; charset=UTF-8',
@@ -302,22 +304,25 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
                         Row(
                           children: [
                             Text(
-                              '${index + 1}',
+                              '${index + 1}.',
                               style: const TextStyle(
                                 fontSize: 18,
                               ),
                             ),
                             const SizedBox(
-                              width: 8,
+                              width: 10,
                             ),
-                            Text(
-                              tDirect['name'],
-                              style: const TextStyle(
-                                fontSize: 18,
+                            Expanded(
+                              flex: 4,
+                              child: Text(
+                                tDirect['name'],
+                                style: const TextStyle(
+                                  fontSize: 18,
+                                ),
                               ),
                             ),
                             const SizedBox(
-                              width: 120,
+                              width: 5,
                             ),
                             IconButton(
                               onPressed: () {
@@ -430,7 +435,7 @@ class _SendDirectMessageState extends State<SendDirectMessage> {
     }
     final response = await http.post(
       Uri.parse(
-          "http://10.0.2.2:8000/directmsg?send_user_id=$user_id&receive_user_id=$s_user_id"),
+          "https://slackapi-team1.onrender.com/directmsg?send_user_id=$user_id&receive_user_id=$s_user_id"),
       headers: <String, String>{
         'Authorization': 'Bearer $token',
         'Content-Type': 'application/json; charset=UTF-8',

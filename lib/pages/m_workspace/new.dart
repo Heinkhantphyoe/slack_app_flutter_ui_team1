@@ -29,7 +29,8 @@ class _workspacenewState extends State<workspacenew> {
     String profile_image,
     String remember_digest,
   ) async {
-    final response = await http.post(Uri.parse("http://10.0.2.2:8000/m_users"),
+    final response = await http.post(
+        Uri.parse("https://slackapi-team1.onrender.com/m_users"),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
         },

@@ -78,7 +78,7 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
 
     final response = await http.get(
       Uri.parse(
-          "http://10.0.2.2:8000/directthreadmsg?t_direct_message_id=$tDirectMessageId&user_id=$user_id&s_user_id=$s_user_id"),
+          "https://slackapi-team1.onrender.com/directthreadmsg?t_direct_message_id=$tDirectMessageId&user_id=$user_id&s_user_id=$s_user_id"),
       headers: {
         'Authorization': 'Bearer $token',
         'Content-Type': 'application/json; charset=UTF-8',
@@ -110,7 +110,7 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
     try {
       final response = await http.delete(
         Uri.parse(
-            "http://10.0.2.2:8000/directthreadmsg?directthreadid=$id&user_id=$user_id"),
+            "https://slackapi-team1.onrender.com/directthreadmsg?directthreadid=$id&user_id=$user_id"),
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json; charset=UTF-8',
@@ -139,7 +139,7 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
     try {
       final response = await http.post(
           Uri.parse(
-              "http://10.0.2.2:8000/starthread?directthreadid=$id&user_id=$user_id&s_user_id=$s_user_id"),
+              "https://slackapi-team1.onrender.com/starthread?directthreadid=$id&user_id=$user_id&s_user_id=$s_user_id"),
           headers: {
             'Authorization': 'Bearer $token',
             'Content-Type': 'application/json; charset=UTF-8',
@@ -172,7 +172,7 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
     try {
       final response = await http.delete(
           Uri.parse(
-              "http://10.0.2.2:8000/unstarthread?directthreadid=$id&user_id=$user_id&s_user_id=$s_user_id"),
+              "https://slackapi-team1.onrender.com/unstarthread?directthreadid=$id&user_id=$user_id&s_user_id=$s_user_id"),
           headers: {
             'Authorization': 'Bearer $token',
             'Content-Type': 'application/json; charset=UTF-8',
@@ -461,7 +461,7 @@ class _SendDirectThreadMessageState extends State<SendDirectThreadMessage> {
     }
     final response = await http.post(
         Uri.parse(
-            "http://10.0.2.2:8000/directthreadmsg?t_direct_message_id=$id&m_user_id=$user_id"),
+            "https://slackapi-team1.onrender.com/directthreadmsg?t_direct_message_id=$id&m_user_id=$user_id"),
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json; charset=UTF-8',

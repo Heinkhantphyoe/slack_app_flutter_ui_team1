@@ -41,7 +41,7 @@ class _LeftpannelState extends State<Leftpannel> {
     user_id = await SharedPrefUtils.getInt("userid");
     final response = await http.get(
       Uri.parse(
-          "http://10.0.2.2:8000/home?workspace_id=$workspace_id&user_id=$user_id"),
+          "https://slackapi-team1.onrender.com/home?workspace_id=$workspace_id&user_id=$user_id"),
       headers: {
         'Authorization': 'Bearer $token',
         'Content-Type': 'application/json; charset=UTF-8',
@@ -196,6 +196,7 @@ class _LeftpannelState extends State<Leftpannel> {
               ),
             ),
             ListView.builder(
+                physics: const NeverScrollableScrollPhysics(),
                 padding: EdgeInsets.zero,
                 shrinkWrap: true, // important
                 itemCount: mChannels.length,

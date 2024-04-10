@@ -49,7 +49,7 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
 
     final respone = await http.post(
         Uri.parse(
-            "http://10.0.2.2:8000/t_group_message/?s_channel_id=$channelId&user_id=$user_id&s_group_message_id=$messageId&workspace_id=$workspace_id"),
+            "https://slackapi-team1.onrender.com/t_group_message/?s_channel_id=$channelId&user_id=$user_id&s_group_message_id=$messageId&workspace_id=$workspace_id"),
         headers: <String, String>{
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json; charset=UTF-8',
@@ -85,7 +85,7 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
     workspace_id = await SharedPrefUtils.getInt("workspaceid");
     final response = await http.get(
         Uri.parse(
-            "http://10.0.2.2:8000/m_channels/channelshow/?id=${widget.channelId}&user_id=${user_id}&workspace_id=${workspace_id}"),
+            "https://slackapi-team1.onrender.com/m_channels/channelshow/?id=${widget.channelId}&user_id=${user_id}&workspace_id=${workspace_id}"),
         headers: <String, String>{
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json; charset=UTF-8',
@@ -145,12 +145,13 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
                   padding: const EdgeInsets.all(20.0),
                   child: Row(
                     children: [
-                      Text(tGroupMessageId.toString(),
-                          style: const TextStyle(fontSize: 20.0)),
+                      const Text("1.", style: TextStyle(fontSize: 20.0)),
                       const SizedBox(width: 20.0),
-                      Text(tGroupMessageUsername,
-                          style: const TextStyle(fontSize: 20.0)),
-                      const SizedBox(width: 50.0),
+                      Expanded(
+                        flex: 3,
+                        child: Text(tGroupMessageUsername,
+                            style: const TextStyle(fontSize: 20.0)),
+                      ),
                       Text("$tGroupMessageYMD/$tGroupMessageSendHour",
                           style: const TextStyle(fontSize: 20.0))
                     ],
@@ -205,12 +206,19 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  "${index + 1}",
+                                  "${index + 1}.",
                                   style: const TextStyle(fontSize: 20.0),
                                 ),
-                                Text(
-                                  tGroupThread[index]["name"],
-                                  style: const TextStyle(fontSize: 20.0),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  flex: 3,
+                                  child: Text(
+                                    tGroupThread[index]["name"],
+                                    style: const TextStyle(fontSize: 20.0),
+                                  ),
+                                ),
+                                const SizedBox(
+                                  width: 4,
                                 ),
                                 Text(
                                   "${ymd.format(DateTime.parse(tGroupThread[index]["created_at"]))}/${formatter.format(DateTime.parse(tGroupThread[index]["created_at"]))}",
@@ -442,19 +450,19 @@ Future sendGroupThreadMessage(
   if (message.isEmpty) {
     return;
   } else {
-    final request =
-        await http.post(Uri.parse("http://10.0.2.2:8000/groupthreadmsg"),
-            headers: <String, String>{
-              'Authorization': 'Bearer $token',
-              'Content-Type': 'application/json; charset=UTF-8',
-            },
-            body: jsonEncode(<String, dynamic>{
-              'threadmsg': message,
-              'workspace_id': workspace_id,
-              'user_id': user_id,
-              's_group_message_id': sGroupMessageId,
-              'mention_name': mentionedNameList
-            }));
+    final request = await http.post(
+        Uri.parse("https://slackapi-team1.onrender.com/groupthreadmsg"),
+        headers: <String, String>{
+          'Authorization': 'Bearer $token',
+          'Content-Type': 'application/json; charset=UTF-8',
+        },
+        body: jsonEncode(<String, dynamic>{
+          'threadmsg': message,
+          'workspace_id': workspace_id,
+          'user_id': user_id,
+          's_group_message_id': sGroupMessageId,
+          'mention_name': mentionedNameList
+        }));
     if (request.statusCode == 201) {
       status = true;
     }
@@ -466,16 +474,16 @@ Future createThreadStar(int msgId) async {
   int? user_id;
   token = await SharedPrefUtils.getStr("token");
   user_id = await SharedPrefUtils.getInt("userid");
-  final request =
-      await http.post(Uri.parse("http://10.0.2.2:8000/groupstarthread"),
-          headers: <String, String>{
-            'Authorization': 'Bearer $token',
-            'Content-Type': 'application/json; charset=UTF-8',
-          },
-          body: jsonEncode(<String, dynamic>{
-            'threadmsgid': msgId,
-            'user_id': user_id,
-          }));
+  final request = await http.post(
+      Uri.parse("https://slackapi-team1.onrender.com/groupstarthread"),
+      headers: <String, String>{
+        'Authorization': 'Bearer $token',
+        'Content-Type': 'application/json; charset=UTF-8',
+      },
+      body: jsonEncode(<String, dynamic>{
+        'threadmsgid': msgId,
+        'user_id': user_id,
+      }));
 
   if (request.statusCode == 201) {
     status = true;
@@ -490,16 +498,16 @@ Future destroyThreadStar(int msgId) async {
   user_id = await SharedPrefUtils.getInt("userid");
   workspace_id = await SharedPrefUtils.getInt("workspaceid");
 
-  final request =
-      await http.post(Uri.parse("http://10.0.2.2:8000/groupunstarthread"),
-          headers: <String, String>{
-            'Authorization': 'Bearer $token',
-            'Content-Type': 'application/json; charset=UTF-8',
-          },
-          body: jsonEncode(<String, dynamic>{
-            'threadmsgid': msgId,
-            'user_id': user_id,
-          }));
+  final request = await http.post(
+      Uri.parse("https://slackapi-team1.onrender.com/groupunstarthread"),
+      headers: <String, String>{
+        'Authorization': 'Bearer $token',
+        'Content-Type': 'application/json; charset=UTF-8',
+      },
+      body: jsonEncode(<String, dynamic>{
+        'threadmsgid': msgId,
+        'user_id': user_id,
+      }));
 
   if (request.statusCode == 201) {
     status = true;
@@ -513,7 +521,7 @@ Future deleteGroupThreadMessage(int msgId, int channelId) async {
   user_id = await SharedPrefUtils.getInt("userid");
 
   final request = await http.post(
-      Uri.parse("http://10.0.2.2:8000/delete_groupthread"),
+      Uri.parse("https://slackapi-team1.onrender.com/delete_groupthread"),
       headers: <String, String>{
         'Authorization': 'Bearer $token',
         'Content-Type': 'application/json; charset=UTF-8',

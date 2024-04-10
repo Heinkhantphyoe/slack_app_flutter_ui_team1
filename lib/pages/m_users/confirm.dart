@@ -15,9 +15,6 @@ class MemberConfirm extends StatefulWidget {
       {super.key});
   @override
   _MemberConfirmState createState() {
-    print("Route1111");
-    print(email);
-    print(workspaceid);
     return _MemberConfirmState(
         email, channel_name, workspace_name, workspaceid);
   }
@@ -53,7 +50,7 @@ class _MemberConfirmState extends State<MemberConfirm> {
     token = await SharedPrefUtils.getStr("token");
     final response = await http.post(
         Uri.parse(
-            "http://10.0.2.2:8000/m_users?invite_workspaceid=$workspaceid"),
+            "https://slackapi-team1.onrender.com/m_users?invite_workspaceid=$workspaceid"),
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json; charset=UTF-8',
