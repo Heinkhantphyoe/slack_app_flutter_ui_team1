@@ -56,14 +56,13 @@ class _LoginState extends State<Login> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        iconTheme: const IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: Colors.amber),
         title: const Text(
-          'Slack App',
+          'スラックアプリ',
           style: TextStyle(
-            fontSize: 30,
-            color: Colors.white,
-          ),
+              fontSize: 30, color: Colors.amber, fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
         backgroundColor: Colors.black,
@@ -80,9 +79,9 @@ class _LoginState extends State<Login> {
               ),
               const Center(
                 child: Text(
-                  'Login',
+                  'ログイン',
                   style: TextStyle(
-                    fontSize: 28,
+                    fontSize: 30,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -108,12 +107,16 @@ class _LoginState extends State<Login> {
                 height: 30,
               ),
               const Text(
-                'Workspace Name',
-                style: TextStyle(fontSize: 18),
+                'ワークスペース名称',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               TextFormField(
                 controller: workspaceNameController,
                 decoration: const InputDecoration(
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                          color: Colors.amber), // Set your desired focus color
+                    ),
                     border: OutlineInputBorder(
                         borderRadius: BorderRadius.all(Radius.circular(5))),
                     contentPadding: EdgeInsets.all(5.0)),
@@ -122,12 +125,16 @@ class _LoginState extends State<Login> {
                 height: 10,
               ),
               const Text(
-                'Email',
-                style: TextStyle(fontSize: 18),
+                'メール',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               TextFormField(
                 controller: emailController,
                 decoration: const InputDecoration(
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                          color: Colors.amber), // Set your desired focus color
+                    ),
                     border: OutlineInputBorder(
                         borderRadius: BorderRadius.all(Radius.circular(5))),
                     contentPadding: EdgeInsets.all(5.0)),
@@ -136,59 +143,61 @@ class _LoginState extends State<Login> {
                 height: 10,
               ),
               const Text(
-                'Password',
-                style: TextStyle(fontSize: 18),
+                'パスワード',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               TextFormField(
                 controller: passwordController,
                 obscureText: true,
                 decoration: const InputDecoration(
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                          color: Colors.amber), // Set your desired focus color
+                    ),
                     border: OutlineInputBorder(
                         borderRadius: BorderRadius.all(Radius.circular(5))),
                     contentPadding: EdgeInsets.all(5.0)),
               ),
               const SizedBox(
-                height: 20,
+                height: 40,
               ),
               Center(
-                child: SizedBox(
-                  width: 100,
-                  child: TextButton(
-                    onPressed: () async {
-                      await CreateSignIn(
-                        workspaceNameController.text,
-                        emailController.text,
-                        passwordController.text,
-                      );
-                      if (error == '') {
-                        setState(() {
-                          _isTextBoxVisible = false;
-                        });
-                        Navigator.pushAndRemoveUntil(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => MyHomePage(
-                                      title: "Slack App",
-                                    )),
-                            (route) => false);
-                      } else {
-                        setState(() {
-                          _isTextBoxVisible = true;
-                        });
-                      }
-                    },
-                    style: TextButton.styleFrom(
-                        backgroundColor: const Color.fromRGBO(12, 109, 182, 1),
-                        shape: const RoundedRectangleBorder(
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(5)))),
-                    child: const Text(
-                      'Login',
-                      style: TextStyle(
-                        fontSize: 20,
-                        color: Colors.white,
-                      ),
-                    ),
+                child: TextButton(
+                  onPressed: () async {
+                    await CreateSignIn(
+                      workspaceNameController.text,
+                      emailController.text,
+                      passwordController.text,
+                    );
+                    if (error == '') {
+                      setState(() {
+                        _isTextBoxVisible = false;
+                      });
+                      Navigator.pushAndRemoveUntil(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => MyHomePage(
+                                    title: "Slack App",
+                                  )),
+                          (route) => false);
+                    } else {
+                      setState(() {
+                        _isTextBoxVisible = true;
+                      });
+                    }
+                  },
+                  style: ElevatedButton.styleFrom(
+                    padding: const EdgeInsets.fromLTRB(40, 10, 40, 10),
+                    backgroundColor: Colors.black,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(5)),
+                  ),
+                  child: const Text(
+                    'ログイン',
+                    style: TextStyle(
+                        fontSize: 22,
+                        color: Colors.amber,
+                        fontWeight: FontWeight.bold),
                   ),
                 ),
               ),

@@ -74,12 +74,13 @@ class _ChangePasswordState extends State<ChangePassword> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Padding(
-                  padding: const EdgeInsets.only(top: 20.0, bottom: 30.0),
-                  child: const Center(
+                const Padding(
+                  padding: EdgeInsets.only(top: 20.0, bottom: 30.0),
+                  child: Center(
                     child: Text(
-                      'Change Password',
-                      style: TextStyle(fontSize: 30),
+                      'パスワード変更',
+                      style:
+                          TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
                     ),
                   ),
                 ),
@@ -107,8 +108,11 @@ class _ChangePasswordState extends State<ChangePassword> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Text(
-                          'Email',
-                          style: TextStyle(fontSize: 20, color: Colors.black),
+                          'メール',
+                          style: TextStyle(
+                              fontSize: 20,
+                              color: Colors.black,
+                              fontWeight: FontWeight.bold),
                         ),
                         Text(
                           '${widget.userdata}',
@@ -122,13 +126,23 @@ class _ChangePasswordState extends State<ChangePassword> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text(
-                        'Password',
-                        style: TextStyle(fontSize: 20, color: Colors.black),
+                        'パスワード',
+                        style: TextStyle(
+                            fontSize: 20,
+                            color: Colors.black,
+                            fontWeight: FontWeight.bold),
                       ),
                       TextFormField(
                         controller: passwordController,
                         obscureText: true,
-                        decoration: InputDecoration(
+                        decoration: const InputDecoration(
+                          contentPadding: EdgeInsets.symmetric(
+                              vertical: 10, horizontal: 10),
+                          focusedBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                                color: Colors
+                                    .amber), // Set your desired focus color
+                          ),
                           border: OutlineInputBorder(),
                           // hintText: 'Enter a search term',
                           isDense: true,
@@ -144,13 +158,23 @@ class _ChangePasswordState extends State<ChangePassword> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text(
-                        'Password confirmation',
-                        style: TextStyle(fontSize: 20, color: Colors.black),
+                        'パスワード確認',
+                        style: TextStyle(
+                            fontSize: 20,
+                            color: Colors.black,
+                            fontWeight: FontWeight.bold),
                       ),
                       TextFormField(
                         controller: confirmController,
                         obscureText: true,
-                        decoration: InputDecoration(
+                        decoration: const InputDecoration(
+                          contentPadding: EdgeInsets.symmetric(
+                              vertical: 10, horizontal: 10),
+                          focusedBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                                color: Colors
+                                    .amber), // Set your desired focus color
+                          ),
                           border: OutlineInputBorder(),
                           isDense: true,
                         ),
@@ -161,13 +185,14 @@ class _ChangePasswordState extends State<ChangePassword> {
                 Padding(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
-                  child: Container(
-                    width: 375,
-                    child: ElevatedButton(
-                      style: ButtonStyle(
-                        backgroundColor:
-                            MaterialStateProperty.all<Color>(Colors.blue),
-                      ),
+                  child: Center(
+                    child: TextButton(
+                      style: TextButton.styleFrom(
+                          padding: const EdgeInsets.fromLTRB(53, 10, 53, 10),
+                          backgroundColor: Colors.black,
+                          shape: const RoundedRectangleBorder(
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(5)))),
                       onPressed: () async {
                         await changepassword(
                             passwordController.text, confirmController.text);
@@ -184,11 +209,11 @@ class _ChangePasswordState extends State<ChangePassword> {
                         }
                       },
                       child: const Text(
-                        'Update',
+                        '更新',
                         style: TextStyle(
-                          fontSize: 20,
-                          color: Colors.white,
-                        ),
+                            fontSize: 20,
+                            color: Colors.amber,
+                            fontWeight: FontWeight.bold),
                       ),
                     ),
                   ),

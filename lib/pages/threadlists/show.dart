@@ -75,10 +75,8 @@ class _ThreadState extends State<Thread> {
             const SizedBox(height: 20),
             const Center(
               child: Text(
-                'Thread Lists',
-                style: TextStyle(
-                  fontSize: 29,
-                ),
+                'スレッドリスト',
+                style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
               ),
             ),
             const SizedBox(height: 20),
@@ -88,11 +86,11 @@ class _ThreadState extends State<Thread> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'Direct Thread Lists',
+                    '直接スレッドリスト',
                     style: TextStyle(
-                      fontSize: 25,
-                      color: Colors.indigo,
-                    ),
+                        fontSize: 22,
+                        color: Colors.indigo,
+                        fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(
                     height: 10,
@@ -115,9 +113,9 @@ class _ThreadState extends State<Thread> {
                               Text(
                                 tDirect['name'],
                                 style: const TextStyle(
-                                  fontSize: 25,
-                                  color: Colors.indigo,
-                                ),
+                                    fontSize: 22,
+                                    color: Colors.indigo,
+                                    fontWeight: FontWeight.bold),
                               ),
                               Row(
                                 children: [
@@ -129,7 +127,7 @@ class _ThreadState extends State<Thread> {
                                   ),
                                   const SizedBox(width: 10),
                                   Expanded(
-                                    flex: 4,
+                                    flex: 2,
                                     child: Text(
                                       tDirect['name'],
                                       style: const TextStyle(
@@ -139,7 +137,7 @@ class _ThreadState extends State<Thread> {
                                   ),
                                   const SizedBox(width: 10.0),
                                   Expanded(
-                                    flex: 5,
+                                    flex: 3,
                                     child: Text(
                                       DateFormat('yyyy-MM-dd/ hh:mm a').format(
                                           DateTime.parse(
@@ -165,7 +163,7 @@ class _ThreadState extends State<Thread> {
                                     ),
                                   ),
                                   Expanded(
-                                    flex: 10,
+                                    flex: 8,
                                     child: Text(
                                       tDirect['directmsg'],
                                       style: const TextStyle(
@@ -182,7 +180,7 @@ class _ThreadState extends State<Thread> {
                                         icon: const Icon(
                                           Icons.star,
                                           size: 25,
-                                          color: Colors.indigo,
+                                          color: Colors.amber,
                                         ),
                                       ),
                                     ),
@@ -195,7 +193,7 @@ class _ThreadState extends State<Thread> {
                                         icon: const Icon(
                                           Icons.star_border_outlined,
                                           size: 25,
-                                          color: Colors.indigo,
+                                          color: Colors.amber,
                                         ),
                                       ),
                                     ),
@@ -207,11 +205,11 @@ class _ThreadState extends State<Thread> {
                             height: 10,
                           ),
                           const Text(
-                            'Reply',
+                            '返信',
                             style: TextStyle(
-                              fontSize: 22,
-                              color: Colors.indigo,
-                            ),
+                                fontSize: 22,
+                                color: Colors.indigo,
+                                fontWeight: FontWeight.bold),
                           ),
                           Column(
                             children: List.generate(t_direct_threads.length,
@@ -232,7 +230,7 @@ class _ThreadState extends State<Thread> {
                                         ),
                                         const SizedBox(width: 10),
                                         Expanded(
-                                          flex: 4,
+                                          flex: 2,
                                           child: Text(
                                             tThread['name'],
                                             style: const TextStyle(
@@ -242,7 +240,7 @@ class _ThreadState extends State<Thread> {
                                         ),
                                         const SizedBox(width: 5.0),
                                         Expanded(
-                                          flex: 5,
+                                          flex: 3,
                                           child: Text(
                                             DateFormat('yyyy-MM-dd/ hh:mm a')
                                                 .format(DateTime.parse(
@@ -268,7 +266,7 @@ class _ThreadState extends State<Thread> {
                                           ),
                                         ),
                                         Expanded(
-                                          flex: 10,
+                                          flex: 8,
                                           child: Text(
                                             tThread['directthreadmsg'],
                                             style: const TextStyle(
@@ -285,7 +283,7 @@ class _ThreadState extends State<Thread> {
                                               icon: const Icon(
                                                 Icons.star,
                                                 size: 25,
-                                                color: Colors.indigo,
+                                                color: Colors.amber,
                                               ),
                                             ),
                                           ),
@@ -298,7 +296,7 @@ class _ThreadState extends State<Thread> {
                                               icon: const Icon(
                                                 Icons.star_border_outlined,
                                                 size: 25,
-                                                color: Colors.indigo,
+                                                color: Colors.amber,
                                               ),
                                             ),
                                           ),
@@ -328,11 +326,11 @@ class _ThreadState extends State<Thread> {
                   ),
                   // ----------group lists-----------
                   const Text(
-                    'Group Thread Lists',
+                    'グループスレッドリスト',
                     style: TextStyle(
-                      fontSize: 25,
-                      color: Colors.indigo,
-                    ),
+                        fontSize: 22,
+                        color: Colors.indigo,
+                        fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(
                     height: 10,
@@ -352,9 +350,9 @@ class _ThreadState extends State<Thread> {
                           Text(
                             tGroup['channel_name'],
                             style: const TextStyle(
-                              fontSize: 22,
-                              color: Colors.indigo,
-                            ),
+                                fontSize: 22,
+                                color: Colors.indigo,
+                                fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(height: 10),
                           Row(
@@ -367,7 +365,7 @@ class _ThreadState extends State<Thread> {
                               ),
                               const SizedBox(width: 10),
                               Expanded(
-                                flex: 4,
+                                flex: 2,
                                 child: Text(
                                   tGroup['name'],
                                   style: const TextStyle(
@@ -377,7 +375,7 @@ class _ThreadState extends State<Thread> {
                               ),
                               const SizedBox(width: 5.0),
                               Expanded(
-                                flex: 5,
+                                flex: 3,
                                 child: Text(
                                   DateFormat('yyyy-MM-dd/ hh:mm a').format(
                                       DateTime.parse(tGroup['created_at'])),
@@ -402,7 +400,7 @@ class _ThreadState extends State<Thread> {
                                 ),
                               ),
                               Expanded(
-                                flex: 10,
+                                flex: 8,
                                 child: Text(
                                   tGroup['groupmsg'],
                                   style: const TextStyle(
@@ -418,7 +416,7 @@ class _ThreadState extends State<Thread> {
                                     icon: const Icon(
                                       Icons.star,
                                       size: 25,
-                                      color: Colors.indigo,
+                                      color: Colors.amber,
                                     ),
                                   ),
                                 ),
@@ -430,7 +428,7 @@ class _ThreadState extends State<Thread> {
                                     icon: const Icon(
                                       Icons.star_border_outlined,
                                       size: 25,
-                                      color: Colors.indigo,
+                                      color: Colors.amber,
                                     ),
                                   ),
                                 ),
@@ -440,11 +438,11 @@ class _ThreadState extends State<Thread> {
                             height: 10,
                           ),
                           const Text(
-                            'Reply',
+                            '返信',
                             style: TextStyle(
-                              fontSize: 22,
-                              color: Colors.indigo,
-                            ),
+                                fontSize: 22,
+                                color: Colors.indigo,
+                                fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(
                             height: 10,
@@ -468,7 +466,7 @@ class _ThreadState extends State<Thread> {
                                         ),
                                         const SizedBox(width: 10),
                                         Expanded(
-                                          flex: 4,
+                                          flex: 2,
                                           child: Text(
                                             tGroupThread['name'],
                                             style: const TextStyle(
@@ -478,7 +476,7 @@ class _ThreadState extends State<Thread> {
                                         ),
                                         const SizedBox(width: 5.0),
                                         Expanded(
-                                          flex: 5,
+                                          flex: 3,
                                           child: Text(
                                             DateFormat('yyyy-MM-dd/ hh:mm a')
                                                 .format(DateTime.parse(
@@ -505,7 +503,7 @@ class _ThreadState extends State<Thread> {
                                           ),
                                         ),
                                         Expanded(
-                                          flex: 10,
+                                          flex: 8,
                                           child: Text(
                                             tGroupThread['groupthreadmsg'],
                                             style: const TextStyle(
@@ -522,7 +520,7 @@ class _ThreadState extends State<Thread> {
                                               icon: const Icon(
                                                 Icons.star,
                                                 size: 25,
-                                                color: Colors.indigo,
+                                                color: Colors.amber,
                                               ),
                                             ),
                                           ),
@@ -535,7 +533,7 @@ class _ThreadState extends State<Thread> {
                                               icon: const Icon(
                                                 Icons.star_border_outlined,
                                                 size: 25,
-                                                color: Colors.indigo,
+                                                color: Colors.amber,
                                               ),
                                             ),
                                           ),

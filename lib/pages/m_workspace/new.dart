@@ -64,13 +64,11 @@ class _workspacenewState extends State<workspacenew> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        iconTheme: const IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: Colors.amber),
         title: const Text(
-          "Slack App",
+          "スラックアプリ",
           style: TextStyle(
-            color: Colors.white,
-            fontSize: 26,
-          ),
+              color: Colors.amber, fontSize: 22, fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
         backgroundColor: Colors.black,
@@ -85,12 +83,12 @@ class _workspacenewState extends State<workspacenew> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Center(
+              const Center(
                 child: Text(
-                  'Create Workspace',
+                  'ワークスペース作成',
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
-                    fontSize: 23.0,
+                    fontSize: 30.0,
                   ),
                 ),
               ),
@@ -141,11 +139,11 @@ class _workspacenewState extends State<workspacenew> {
                   },
                 ),
               ),
-              Text(
-                'Workspaces Name',
+              const Text(
+                'ワークスペース名称',
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  fontSize: 16.0,
+                  fontSize: 18.0,
                 ),
               ),
               SizedBox(
@@ -153,114 +151,10 @@ class _workspacenewState extends State<workspacenew> {
                 child: TextField(
                   controller: workspaceNameController,
                   decoration: const InputDecoration(
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                    border: OutlineInputBorder(),
-                    filled: true,
-                    fillColor: Colors.white,
-                  ),
-                ),
-              ),
-              SizedBox(height: 8.0),
-              Text(
-                'Channel Name',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16.0,
-                ),
-              ),
-              SizedBox(
-                height: 45,
-                child: TextField(
-                  controller: channelNameController,
-                  decoration: const InputDecoration(
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                    border: OutlineInputBorder(),
-                    filled: true,
-                    fillColor: Colors.white,
-                  ),
-                ),
-              ),
-              SizedBox(height: 8.0),
-              Text(
-                'Name',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16.0,
-                ),
-              ),
-              SizedBox(
-                height: 45,
-                child: TextField(
-                  controller: nameController,
-                  decoration: InputDecoration(
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                    border: const OutlineInputBorder(),
-                    filled: true,
-                    fillColor: Colors.white,
-                  ),
-                ),
-              ),
-              SizedBox(height: 8.0),
-              Text(
-                'Email',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16.0,
-                ),
-              ),
-              SizedBox(
-                height: 45,
-                child: TextField(
-                  controller: emailController,
-                  decoration: InputDecoration(
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                    border: const OutlineInputBorder(),
-                    filled: true,
-                    fillColor: Colors.white,
-                  ),
-                ),
-              ),
-              SizedBox(height: 8.0),
-              Text(
-                'Password',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16.0,
-                ),
-              ),
-              SizedBox(
-                height: 45,
-                child: TextField(
-                  obscureText: true,
-                  controller: passwordController,
-                  decoration: const InputDecoration(
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                    border: OutlineInputBorder(),
-                    filled: true,
-                    fillColor: Colors.white,
-                  ),
-                ),
-              ),
-              SizedBox(height: 8.0),
-              Text(
-                'Password Confirmation',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16.0,
-                ),
-              ),
-              SizedBox(height: 8.0),
-              SizedBox(
-                height: 45,
-                child: TextField(
-                  obscureText: true,
-                  controller: passwordConfirmController,
-                  decoration: const InputDecoration(
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                          color: Colors.amber), // Set your desired focus color
+                    ),
                     contentPadding:
                         EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                     border: OutlineInputBorder(),
@@ -270,6 +164,134 @@ class _workspacenewState extends State<workspacenew> {
                 ),
               ),
               const SizedBox(height: 8.0),
+              const Text(
+                'チャンネル名称',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18.0,
+                ),
+              ),
+              SizedBox(
+                height: 45,
+                child: TextField(
+                  controller: channelNameController,
+                  decoration: const InputDecoration(
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                          color: Colors.amber), // Set your desired focus color
+                    ),
+                    contentPadding:
+                        EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                    border: OutlineInputBorder(),
+                    filled: true,
+                    fillColor: Colors.white,
+                  ),
+                ),
+              ),
+              SizedBox(height: 8.0),
+              Text(
+                '名称',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18.0,
+                ),
+              ),
+              SizedBox(
+                height: 45,
+                child: TextField(
+                  controller: nameController,
+                  decoration: InputDecoration(
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                          color: Colors.amber), // Set your desired focus color
+                    ),
+                    contentPadding:
+                        EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                    border: const OutlineInputBorder(),
+                    filled: true,
+                    fillColor: Colors.white,
+                  ),
+                ),
+              ),
+              SizedBox(height: 8.0),
+              Text(
+                'メール',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18.0,
+                ),
+              ),
+              SizedBox(
+                height: 45,
+                child: TextField(
+                  controller: emailController,
+                  decoration: InputDecoration(
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                          color: Colors.amber), // Set your desired focus color
+                    ),
+                    contentPadding:
+                        EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                    border: const OutlineInputBorder(),
+                    filled: true,
+                    fillColor: Colors.white,
+                  ),
+                ),
+              ),
+              SizedBox(height: 8.0),
+              Text(
+                'パスワード',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18.0,
+                ),
+              ),
+              SizedBox(
+                height: 45,
+                child: TextField(
+                  obscureText: true,
+                  controller: passwordController,
+                  decoration: const InputDecoration(
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                          color: Colors.amber), // Set your desired focus color
+                    ),
+                    contentPadding:
+                        EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                    border: OutlineInputBorder(),
+                    filled: true,
+                    fillColor: Colors.white,
+                  ),
+                ),
+              ),
+              SizedBox(height: 8.0),
+              Text(
+                'パスワード確認',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18.0,
+                ),
+              ),
+              SizedBox(height: 8.0),
+              SizedBox(
+                height: 45,
+                child: TextField(
+                  obscureText: true,
+                  controller: passwordConfirmController,
+                  decoration: const InputDecoration(
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                          color: Colors.amber), // Set your desired focus color
+                    ),
+                    contentPadding:
+                        EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                    border: OutlineInputBorder(),
+                    filled: true,
+                    fillColor: Colors.white,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 25.0),
               Center(
                 child: ElevatedButton(
                   onPressed: () async {
@@ -287,16 +309,20 @@ class _workspacenewState extends State<workspacenew> {
                       _isTextBoxVisible = true;
                     }
                   },
-                  child: Text('Create my account'),
-                  style: ButtonStyle(
-                    backgroundColor: MaterialStateProperty.all<Color>(
-                      Colors.blue, // Set background color
-                    ),
-                    foregroundColor: MaterialStateProperty.all<Color>(
-                      Colors.black, // Set text color
-                    ),
-                    alignment: Alignment.center, // align the text at the center
+                  child: Text(
+                    'アカウントを作る',
+                    style: TextStyle(
+                        color: Colors.amber,
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold),
                   ),
+                  style: ElevatedButton.styleFrom(
+                    padding: const EdgeInsets.fromLTRB(40, 10, 40, 10),
+                    backgroundColor: Colors.black,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(5)),
+                  ),
+                  // align the text at the center
                 ),
               ),
             ],

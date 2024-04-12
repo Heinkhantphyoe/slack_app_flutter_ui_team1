@@ -119,56 +119,70 @@ class _ChannelUsersState extends State<ChannelUsers> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: MyAppBarWidget(),
-      drawer: Leftpannel(),
+      drawer: const Leftpannel(),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-              color: Colors.grey.shade400,
+              color: const Color.fromARGB(255, 66, 66, 66),
               padding: const EdgeInsets.all(20.0),
               child: Row(
                 children: [
                   Text(widget.channelData["channel_name"],
-                      style: const TextStyle(fontSize: 20.0)),
+                      style: const TextStyle(
+                          fontSize: 20.0,
+                          color: Colors.amber,
+                          fontWeight: FontWeight.bold)),
                 ],
               )),
           if (mChannelsIds.contains(sChannelId))
             Padding(
-              padding: const EdgeInsets.all(12.0),
+              padding: const EdgeInsets.fromLTRB(0, 12, 15, 12),
               child: Row(
                 children: [
-                  if (mChannelsIds.contains(sChannelId))
-                    const Text(
-                      "userlist:",
-                      style: TextStyle(fontSize: 22.0),
-                    ),
-                  const SizedBox(width: 15),
+                  const SizedBox(width: 10),
                   if (mChannelsIds.contains(sChannelId))
                     Expanded(
-                      child: DropdownButtonFormField(
-                        items: nameLists.map((String name) {
-                          return DropdownMenuItem(
+                      child: Material(
+                        borderRadius: BorderRadius.circular(
+                            8.0), // Adjust the border radius as needed
+                        elevation: 2, // Add elevation if desired
+                        borderOnForeground:
+                            true, // Ensures the border is drawn on top of the children
+                        child: DropdownButtonFormField(
+                          items: nameLists.map((String name) {
+                            return DropdownMenuItem(
                               value: name,
                               child: Row(
                                 children: <Widget>[
                                   Text(name),
                                 ],
-                              ));
-                        }).toList(),
-                        onChanged: (newValue) {
-                          // do other stuff with _category
-                          setState(() => _name = newValue!);
-                        },
-                        hint: const Text("select name"),
+                              ),
+                            );
+                          }).toList(),
+                          onChanged: (newValue) {
+                            // do other stuff with _category
+                            setState(() => _name = newValue!);
+                          },
+                          hint: const Text("名称を選択してください"),
+                          decoration: const InputDecoration(
+                            border:
+                                OutlineInputBorder(), // Customize the border as needed
+                            contentPadding: EdgeInsets.symmetric(
+                                horizontal: 10.0, vertical: 10.0),
+                          ),
+                        ),
                       ),
                     ),
                   const SizedBox(width: 5.0),
                   if (mChannelsIds.contains(sChannelId))
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.blue,
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(5))),
+                        padding: const EdgeInsets.fromLTRB(25, 10, 25, 10),
+                        backgroundColor: Colors.black,
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(5)),
+                      ),
                       onPressed: () async {
                         for (var wUser in wUsers) {
                           if (wUser["name"] == _name) {
@@ -185,8 +199,13 @@ class _ChannelUsersState extends State<ChannelUsers> {
                           );
                         }
                       },
-                      child: const Text("add",
-                          style: TextStyle(color: Colors.white)),
+                      child: const Text(
+                        "追加",
+                        style: TextStyle(
+                            fontSize: 22,
+                            color: Colors.amber,
+                            fontWeight: FontWeight.bold),
+                      ),
                     )
                 ],
               ),
@@ -195,13 +214,18 @@ class _ChannelUsersState extends State<ChannelUsers> {
             padding: EdgeInsets.fromLTRB(10, 30, 10, 0),
             child: Row(
               children: [
-                Text("No"),
-                SizedBox(width: 30),
-                Text("Name"),
-                SizedBox(width: 80),
-                Text("Email"),
-                SizedBox(width: 130),
-                Text("SetUp"),
+                Expanded(
+                    flex: 2,
+                    child: Text("名称",
+                        style: TextStyle(fontWeight: FontWeight.bold))),
+                Expanded(
+                    flex: 5,
+                    child: Text("メール",
+                        style: TextStyle(fontWeight: FontWeight.bold))),
+                Expanded(
+                    flex: 2,
+                    child: Text("セットアップ",
+                        style: TextStyle(fontWeight: FontWeight.bold))),
               ],
             ),
           ),
@@ -223,9 +247,8 @@ class _ChannelUsersState extends State<ChannelUsers> {
             padding: const EdgeInsets.all(8.0),
             child: Row(
               children: [
-                SizedBox(width: 40.0, child: Text((index + 1).toString())),
-                SizedBox(width: 90, child: Text(cUsers[index]["name"])),
-                SizedBox(width: 170, child: Text(cUsers[index]["email"])),
+                Expanded(flex: 2, child: Text(cUsers[index]["name"])),
+                Expanded(flex: 5, child: Text(cUsers[index]["email"])),
                 if (cUsers[index]["created_admin"] == false &&
                     mChannelsIds.contains(sChannelId))
                   TextButton(
@@ -241,11 +264,15 @@ class _ChannelUsersState extends State<ChannelUsers> {
                               (route) => false);
                         }
                       },
-                      child: const Text(
-                        "remove",
-                        style:
-                            TextStyle(color: Color.fromARGB(255, 27, 5, 228)),
+                      child: const Expanded(
+                        flex: 2,
+                        child: Text(
+                          "取り除く",
+                          style: TextStyle(color: Colors.red),
+                        ),
                       ))
+                else
+                  const Expanded(flex: 2, child: Text('')),
               ],
             ),
           );

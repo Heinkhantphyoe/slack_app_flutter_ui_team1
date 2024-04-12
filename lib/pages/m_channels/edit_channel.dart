@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:slack_app_ui/pages/layouts/appbar.dart';
 import 'package:slack_app_ui/pages/leftpannels/leftpannel.dart';
+import 'package:slack_app_ui/pages/m_channels/show_channel.dart';
 import 'package:slack_app_ui/pages/share_pref_utils.dart';
 import 'package:slack_app_ui/pages/static_pages/home.dart';
 
@@ -24,12 +25,13 @@ class _EditChannelState extends State<EditChannel> {
   String? token;
   int? user_id;
   int? workspace_id;
+  bool status = false;
 
   Future editChannel(String channelName, int channelStatus) async {
     user_id = await SharedPrefUtils.getInt("userid");
     token = await SharedPrefUtils.getStr("token");
     workspace_id = await SharedPrefUtils.getInt("workspaceid");
-    await http.put(
+    final response = await http.put(
         Uri.parse(
             "https://slackapi-team1.onrender.com/m_channels/channelupdate/${widget.channelData["id"]}"),
         headers: <String, String>{
@@ -42,6 +44,12 @@ class _EditChannelState extends State<EditChannel> {
             'channel_status': channelStatus
           }
         }));
+    if (response.statusCode == 200) {
+      setState(() {
+        status = true;
+        widget.channelData['channel_name'] = channelName;
+      });
+    }
   }
 
   @override
@@ -63,7 +71,7 @@ class _EditChannelState extends State<EditChannel> {
               const Padding(
                 padding: EdgeInsets.all(20.0),
                 child: Text(
-                  "Channel Edit",
+                  "チャンネル編集",
                   style: TextStyle(fontSize: 30.0),
                 ),
               ),
@@ -74,62 +82,87 @@ class _EditChannelState extends State<EditChannel> {
                     Radio(
                       value: 1,
                       groupValue: channel_status,
+                      fillColor: MaterialStateColor.resolveWith(
+                          (states) => Colors.amber),
                       onChanged: (value) {
                         setState(() {
                           channel_status = value;
                         });
                       },
                     ),
-                    const Text('Public'),
+                    const Text(
+                      '公共',
+                      style: TextStyle(fontSize: 20),
+                    ),
                     const SizedBox(
                         width: 20), // Add spacing between the radio buttons
                     Radio(
                       value: 0,
                       groupValue: channel_status,
+                      fillColor: MaterialStateColor.resolveWith(
+                          (states) => Colors.amber),
                       onChanged: (value) {
                         setState(() {
                           channel_status = value;
                         });
                       },
                     ),
-                    const Text('Private'),
+                    const Text(
+                      'プライベート',
+                      style: TextStyle(fontSize: 20),
+                    ),
                   ],
                 ),
               ),
               Padding(
                 padding: const EdgeInsets.all(10.0),
                 child: TextFormField(
+                    cursorColor: Colors.black,
                     validator: (String? value) {
-                      return value!.isEmpty ? 'Invalid ChannelName' : null;
+                      return value!.isEmpty ? '無効なチャンネル名です' : null;
                     },
                     controller: channelNameController,
                     decoration: InputDecoration(
+                      focusedBorder: const OutlineInputBorder(
+                        borderSide: BorderSide(
+                            color:
+                                Colors.amber), // Set your desired focus color
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                          vertical: 10, horizontal: 10),
                       border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(10)),
-                      labelText: 'channel name',
+                          borderRadius: BorderRadius.circular(5)),
+                      labelText: 'チャンネル名',
                     )),
               ),
               const SizedBox(height: 10.0),
               ElevatedButton(
-                  onPressed: () {
+                  onPressed: () async {
                     if (_formKey.currentState!.validate()) {
-                      setState(() {
-                        editChannel(
-                            channelNameController.text, channel_status!);
-                      });
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => MyHomePage(
-                                  title: 'SLACK APP',
-                                )),
-                      );
+                      await editChannel(
+                          channelNameController.text, channel_status!);
+                      if (status == true) {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) =>
+                                  ShowChannel(channelData: widget.channelData)),
+                        );
+                      }
                     }
                   },
-                  style: ElevatedButton.styleFrom(backgroundColor: Colors.blue),
+                  style: ElevatedButton.styleFrom(
+                    padding: const EdgeInsets.fromLTRB(40, 10, 40, 10),
+                    backgroundColor: Colors.black,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(5)),
+                  ),
                   child: const Text(
-                    "Update",
-                    style: TextStyle(fontSize: 24.0, color: Colors.white),
+                    "更新",
+                    style: TextStyle(
+                        fontSize: 22,
+                        color: Colors.amber,
+                        fontWeight: FontWeight.bold),
                   ))
             ],
           ),

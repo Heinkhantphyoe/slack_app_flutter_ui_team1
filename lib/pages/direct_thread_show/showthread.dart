@@ -215,8 +215,9 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
                           Text(
                             s_user_name,
                             style: const TextStyle(
-                              fontSize: 30,
-                            ),
+                                fontSize: 30,
+                                color: Colors.amber,
+                                fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(
                             height: 8,
@@ -225,17 +226,17 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
                             children: [
                               Icon(
                                 Icons.refresh,
-                                color: Colors.indigo,
-                                size: 22.0,
+                                color: Colors.black,
+                                size: 28.0,
                               ),
                               SizedBox(
                                 width: 10,
                               ),
                               Text(
-                                'load more',
+                                'もっと読み込む',
                                 style: TextStyle(
                                   fontSize: 22,
-                                  color: Colors.indigo,
+                                  color: Colors.black,
                                 ),
                               ),
                             ],
@@ -259,7 +260,7 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
                       style: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
-                        color: Colors.indigo,
+                        color: Colors.amber,
                       ),
                     ),
                     const SizedBox(
@@ -268,13 +269,13 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
                     Row(
                       children: [
                         const Text(
-                          '${1}',
+                          '${1}.',
                           style: TextStyle(
                             fontSize: 18,
                           ),
                         ),
                         const SizedBox(
-                          width: 8,
+                          width: 5,
                         ),
                         Text(
                           send_user_name,
@@ -290,7 +291,7 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
                     Row(
                       children: [
                         const SizedBox(
-                          width: 25,
+                          width: 15,
                         ),
                         const Text(
                           '--> ',
@@ -317,11 +318,14 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
         SliverList(
           delegate: SliverChildListDelegate(
             [
-              const Text(
-                'REPLY',
-                style: TextStyle(
-                  fontSize: 25,
-                  color: Colors.indigoAccent,
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+                child: const Text(
+                  '返信',
+                  style: TextStyle(
+                      fontSize: 22,
+                      color: Colors.amber,
+                      fontWeight: FontWeight.bold),
                 ),
               ),
               const SizedBox(
@@ -341,23 +345,26 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
                         style: const TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.bold,
-                          color: Colors.indigo,
+                          color: Colors.amber,
                         ),
                       ),
                       const SizedBox(height: 8),
                       Row(
                         children: [
                           Text(
-                            '${index + 1}',
+                            '${index + 1}.',
                             style: const TextStyle(
                               fontSize: 18,
                             ),
                           ),
-                          const SizedBox(width: 8),
-                          Text(
-                            send_user_name,
-                            style: const TextStyle(
-                              fontSize: 18,
+                          const SizedBox(width: 5),
+                          Expanded(
+                            flex: 4,
+                            child: Text(
+                              send_user_name,
+                              style: const TextStyle(
+                                fontSize: 18,
+                              ),
                             ),
                           ),
                           const SizedBox(width: 120),
@@ -371,7 +378,7 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
                               icon: const Icon(
                                 Icons.star,
                                 size: 25,
-                                color: Colors.indigo,
+                                color: Colors.amber,
                               ),
                             ),
                           if (!t_direct_star_thread_msgids
@@ -384,7 +391,7 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
                               icon: const Icon(
                                 Icons.star_border_outlined,
                                 size: 25,
-                                color: Colors.indigo,
+                                color: Colors.amber,
                               ),
                             ),
                           IconButton(
@@ -395,7 +402,7 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
                             icon: const Icon(
                               Icons.delete,
                               size: 25,
-                              color: Colors.indigo,
+                              color: Colors.amber,
                             ),
                           ),
                         ],
@@ -403,7 +410,7 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          const SizedBox(width: 25),
+                          const SizedBox(width: 15),
                           const Text(
                             '--> ',
                             style: TextStyle(
@@ -487,6 +494,10 @@ class _SendDirectThreadMessageState extends State<SendDirectThreadMessage> {
             child: TextFormField(
               controller: messageController,
               decoration: const InputDecoration(
+                  focusedBorder: OutlineInputBorder(
+                    borderSide: BorderSide(
+                        color: Colors.amber), // Set your desired focus color
+                  ),
                   border: OutlineInputBorder(
                       borderRadius: BorderRadius.all(Radius.circular(5))),
                   contentPadding: EdgeInsets.all(5)),
@@ -506,16 +517,18 @@ class _SendDirectThreadMessageState extends State<SendDirectThreadMessage> {
                     ));
               }
             },
-            style: TextButton.styleFrom(
-                backgroundColor: Colors.indigo,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(5))),
+            style: ElevatedButton.styleFrom(
+              padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
+              backgroundColor: Colors.black,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(5)),
+            ),
             child: const Text(
-              'send',
+              '送信',
               style: TextStyle(
-                color: Colors.white,
-                fontSize: 20,
-              ),
+                  fontSize: 20,
+                  color: Colors.amber,
+                  fontWeight: FontWeight.bold),
             ),
           ),
         ],

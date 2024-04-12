@@ -20,7 +20,6 @@ class _AllUnreadState extends State<AllUnread> {
   dynamic t_group_messages = [];
   String? token = "";
   int? user_id;
-  int number = 1;
 
   @override
   void initState() {
@@ -57,6 +56,7 @@ class _AllUnreadState extends State<AllUnread> {
 
   @override
   Widget build(BuildContext context) {
+    int number = 1;
     return Scaffold(
       appBar: MyAppBarWidget(),
       body: CustomScrollView(
@@ -68,19 +68,17 @@ class _AllUnreadState extends State<AllUnread> {
                 SizedBox(height: 25),
                 Center(
                   child: Text(
-                    'All Unread Lists',
-                    style: TextStyle(
-                      fontSize: 29,
-                    ),
+                    '未読リスト',
+                    style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
                   ),
                 ),
                 SizedBox(height: 25),
                 Text(
-                  'Direct Unread Messages',
+                  'ダイレクトの未読メッセージ',
                   style: TextStyle(
-                    fontSize: 26,
-                    color: Colors.indigo,
-                  ),
+                      fontSize: 22,
+                      color: Colors.indigo,
+                      fontWeight: FontWeight.bold),
                 ),
               ],
             ),
@@ -106,7 +104,7 @@ class _AllUnreadState extends State<AllUnread> {
                           ),
                           const SizedBox(width: 10),
                           Expanded(
-                            flex: 4,
+                            flex: 2,
                             child: Text(
                               tDirect['name'],
                               style: const TextStyle(
@@ -116,7 +114,7 @@ class _AllUnreadState extends State<AllUnread> {
                           ),
                           const SizedBox(width: 5),
                           Expanded(
-                            flex: 5,
+                            flex: 3,
                             child: Text(
                               DateFormat('yyyy-MM-dd/ hh:mm a').format(
                                   DateTime.parse(tDirect['created_at'])),
@@ -166,11 +164,11 @@ class _AllUnreadState extends State<AllUnread> {
           ),
           const SliverToBoxAdapter(
             child: Text(
-              'Direct Unread Threads',
+              '直接の未読スレッド',
               style: TextStyle(
-                fontSize: 26,
-                color: Colors.indigo,
-              ),
+                  fontSize: 22,
+                  color: Colors.indigo,
+                  fontWeight: FontWeight.bold),
             ),
           ),
           SliverList(
@@ -194,7 +192,7 @@ class _AllUnreadState extends State<AllUnread> {
                           ),
                           const SizedBox(width: 10),
                           Expanded(
-                            flex: 4,
+                            flex: 2,
                             child: Text(
                               tThread['name'],
                               style: const TextStyle(
@@ -204,7 +202,7 @@ class _AllUnreadState extends State<AllUnread> {
                           ),
                           const SizedBox(width: 5),
                           Expanded(
-                            flex: 5,
+                            flex: 3,
                             child: Text(
                               DateFormat('yyyy-MM-dd/ hh:mm a').format(
                                   DateTime.parse(tThread['created_at'])),
@@ -254,11 +252,11 @@ class _AllUnreadState extends State<AllUnread> {
           ),
           const SliverToBoxAdapter(
             child: Text(
-              'Group Unread Messages',
+              'グループ未読メッセージ',
               style: TextStyle(
-                fontSize: 26,
-                color: Colors.indigo,
-              ),
+                  fontSize: 22,
+                  color: Colors.indigo,
+                  fontWeight: FontWeight.bold),
             ),
           ),
           SliverList(
@@ -277,14 +275,14 @@ class _AllUnreadState extends State<AllUnread> {
                           Row(
                             children: [
                               Text(
-                                '${number++}',
+                                '${number++}.',
                                 style: const TextStyle(
                                   fontSize: 18,
                                 ),
                               ),
                               const SizedBox(width: 10),
                               Expanded(
-                                flex: 4,
+                                flex: 2,
                                 child: Text(
                                   tGroup['name'],
                                   style: const TextStyle(
@@ -294,7 +292,7 @@ class _AllUnreadState extends State<AllUnread> {
                               ),
                               const SizedBox(width: 5),
                               Expanded(
-                                flex: 5,
+                                flex: 3,
                                 child: Text(
                                   DateFormat('yyyy-MM-dd/ hh:mm a').format(
                                       DateTime.parse(tGroup['created_at'])),

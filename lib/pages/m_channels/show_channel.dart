@@ -167,20 +167,22 @@ class _ShowChannelState extends State<ShowChannel> {
       body: isLoading
           ? const Center(
               child: CircularProgressIndicator(
-                color: Colors.blue,
+                color: Colors.amber,
               ),
             )
           : Column(
               children: [
                 Container(
                   padding: const EdgeInsets.all(10.0),
-                  color: const Color.fromARGB(255, 77, 76, 76),
+                  color: const Color.fromARGB(255, 66, 66, 66),
                   child: Row(
                     children: [
                       Expanded(
                         child: Text(widget.channelData["channel_name"],
                             style: const TextStyle(
-                                color: Colors.white, fontSize: 20.0)),
+                                color: Colors.amber,
+                                fontSize: 20.0,
+                                fontWeight: FontWeight.bold)),
                       ),
                       const SizedBox(width: 10.0),
                       TextButton.icon(
@@ -192,74 +194,82 @@ class _ShowChannelState extends State<ShowChannel> {
                                       ChannelUsers(channelData: channelData)),
                               (route) => false);
                         },
-                        icon: const Icon(Icons.people, color: Colors.white),
+                        icon: const Icon(Icons.people, color: Colors.amber),
                         label: Text(userCount.toString(),
                             style: const TextStyle(
-                                color: Colors.white, fontSize: 20.0)),
+                                color: Colors.amber, fontSize: 20.0)),
                       ),
                       const SizedBox(width: 10.0),
                       Row(
                         children: [
                           if (mChannelIds.contains(channelId))
-                            ElevatedButton(
-                              onPressed: () {
-                                Navigator.pushAndRemoveUntil(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) => EditChannel(
-                                            channelData: widget.channelData)),
-                                    (route) => false);
-                              },
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color.fromARGB(255, 77,
-                                    76, 76), // Set the background color to gray
-                              ),
-                              child: const Row(
-                                children: [
-                                  Icon(Icons.edit,
-                                      color: Colors.white), // Edit icon
-                                  SizedBox(
-                                      width:
-                                          8), // Add spacing between icon and text
-                                  // Button text
-                                ],
-                              ),
-                            ),
+                            IconButton(
+                                onPressed: () {
+                                  Navigator.pushAndRemoveUntil(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => EditChannel(
+                                              channelData: widget.channelData)),
+                                      (route) => false);
+                                },
+                                icon: const Icon(
+                                  Icons.edit,
+                                  color: Colors.amber,
+                                )),
                           if (mChannelIds.contains(channelId))
-                            ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                  backgroundColor:
-                                      const Color.fromARGB(255, 77, 76, 76)),
-                              onPressed: () => showDialog<String>(
-                                context: context,
-                                builder: (BuildContext context) => AlertDialog(
-                                  title: const Text('Are you sure to delete'),
-                                  actions: <Widget>[
-                                    TextButton(
-                                      onPressed: () =>
-                                          Navigator.pop(context, 'Cancel'),
-                                      child: const Text('Cancel'),
+                            IconButton(
+                                onPressed: () {
+                                  showDialog<String>(
+                                    context: context,
+                                    builder: (BuildContext context) =>
+                                        AlertDialog(
+                                      backgroundColor: Colors.black,
+                                      title: const Text(
+                                        '削除してもよろしいですか？',
+                                        style: TextStyle(
+                                            fontSize: 18,
+                                            color: Colors.amber,
+                                            fontWeight: FontWeight.bold),
+                                      ),
+                                      actions: <Widget>[
+                                        TextButton(
+                                          onPressed: () =>
+                                              Navigator.pop(context, 'キャンセル'),
+                                          child: const Text(
+                                            'キャンセル',
+                                            style: TextStyle(
+                                                color: Colors.amber,
+                                                fontWeight: FontWeight.bold),
+                                          ),
+                                        ),
+                                        TextButton(
+                                          onPressed: () {
+                                            deleteChannel(
+                                                widget.channelData["id"]);
+                                            Navigator.pushAndRemoveUntil(
+                                                context,
+                                                MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        MyHomePage(
+                                                          title: 'SLACK APP',
+                                                        )),
+                                                (route) => false);
+                                          },
+                                          child: const Text(
+                                            'はい',
+                                            style: TextStyle(
+                                                color: Colors.amber,
+                                                fontWeight: FontWeight.bold),
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                    TextButton(
-                                      onPressed: () {
-                                        deleteChannel(widget.channelData["id"]);
-                                        Navigator.pushAndRemoveUntil(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) =>
-                                                    MyHomePage(
-                                                      title: 'SLACK APP',
-                                                    )),
-                                            (route) => false);
-                                      },
-                                      child: const Text('OK'),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              child:
-                                  const Icon(Icons.delete, color: Colors.white),
-                            )
+                                  );
+                                },
+                                icon: const Icon(
+                                  Icons.delete,
+                                  color: Colors.amber,
+                                ))
                         ],
                       ),
                     ],
@@ -286,109 +296,123 @@ class _ShowChannelState extends State<ShowChannel> {
                                 children: [
                                   Expanded(
                                     child: Container(
-                                      child: FlutterMentions(
-                                        onChanged: (value) {
-                                          sendText = value;
-                                        },
-                                        onMentionAdd: handleMentionAdd,
-                                        key: key,
-                                        suggestionPosition:
-                                            SuggestionPosition.Top,
-                                        maxLines: 1,
-                                        minLines: 1,
-                                        suggestionListDecoration: BoxDecoration(
-                                          color:
-                                              Colors.white, // Background color
-                                          borderRadius: BorderRadius.circular(
-                                              10.0), // Border radius
-                                          boxShadow: [
-                                            BoxShadow(
-                                                color: Colors.grey
-                                                    .withOpacity(0.2),
-                                                blurRadius: 5.0)
-                                          ], // Shadow
-                                        ),
-                                        decoration: const InputDecoration(
-                                            contentPadding:
-                                                EdgeInsets.symmetric(
-                                                    vertical: 10,
-                                                    horizontal: 10),
-                                            hintText: 'type message',
-                                            border: OutlineInputBorder()),
-                                        mentions: [
-                                          Mention(
-                                              trigger: '@',
-                                              style: const TextStyle(
-                                                color: Colors.blue,
+                                      child: Padding(
+                                        padding: const EdgeInsets.only(
+                                            bottom: 10, left: 5),
+                                        child: FlutterMentions(
+                                          onChanged: (value) {
+                                            sendText = value;
+                                          },
+                                          onMentionAdd: handleMentionAdd,
+                                          key: key,
+                                          suggestionPosition:
+                                              SuggestionPosition.Top,
+                                          maxLines: 1,
+                                          minLines: 1,
+                                          suggestionListDecoration:
+                                              BoxDecoration(
+                                            color: Colors
+                                                .white, // Background color
+                                            borderRadius: BorderRadius.circular(
+                                                10.0), // Border radius
+                                            boxShadow: [
+                                              BoxShadow(
+                                                  color: Colors.grey
+                                                      .withOpacity(0.2),
+                                                  blurRadius: 5.0)
+                                            ], // Shadow
+                                          ),
+                                          decoration: const InputDecoration(
+                                              focusedBorder: OutlineInputBorder(
+                                                borderSide: BorderSide(
+                                                    color: Colors
+                                                        .amber), // Set your desired focus color
                                               ),
-                                              data: channelUsers,
-                                              matchAll: false,
-                                              suggestionBuilder: (data) {
-                                                return Padding(
-                                                  padding:
-                                                      const EdgeInsets.fromLTRB(
-                                                          20, 0, 0, 0),
-                                                  child: Container(
-                                                    padding:
-                                                        const EdgeInsets.all(
-                                                            10.0),
-                                                    child: Row(
-                                                      children: <Widget>[
-                                                        const SizedBox(
-                                                          width: 20.0,
-                                                        ),
-                                                        Column(
-                                                          children: <Widget>[
-                                                            Text(
-                                                              data['display'],
-                                                              style:
-                                                                  const TextStyle(
-                                                                      fontSize:
-                                                                          20.0),
-                                                            ),
-                                                          ],
-                                                        )
-                                                      ],
+                                              enabledBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(
+                                                      color: Colors.amber)),
+                                              contentPadding:
+                                                  EdgeInsets.symmetric(
+                                                      vertical: 10,
+                                                      horizontal: 10),
+                                              hintText: 'メッセージ',
+                                              border: OutlineInputBorder()),
+                                          mentions: [
+                                            Mention(
+                                                trigger: '@',
+                                                style: const TextStyle(
+                                                  color: Colors.amber,
+                                                ),
+                                                data: channelUsers,
+                                                matchAll: false,
+                                                suggestionBuilder: (data) {
+                                                  return Padding(
+                                                    padding: const EdgeInsets
+                                                        .fromLTRB(20, 0, 0, 0),
+                                                    child: Container(
+                                                      padding:
+                                                          const EdgeInsets.all(
+                                                              10.0),
+                                                      child: Row(
+                                                        children: <Widget>[
+                                                          const SizedBox(
+                                                            width: 20.0,
+                                                          ),
+                                                          Column(
+                                                            children: <Widget>[
+                                                              Text(
+                                                                data['display'],
+                                                                style: const TextStyle(
+                                                                    fontSize:
+                                                                        20.0),
+                                                              ),
+                                                            ],
+                                                          )
+                                                        ],
+                                                      ),
                                                     ),
-                                                  ),
-                                                );
-                                              }),
-                                          Mention(
-                                            trigger: '#',
-                                            disableMarkup: true,
-                                            style: const TextStyle(
-                                              color: Colors.blue,
-                                            ),
-                                            matchAll: true,
-                                          )
-                                        ],
+                                                  );
+                                                }),
+                                          ],
+                                        ),
                                       ),
                                     ),
                                   ),
                                   const SizedBox(width: 5.0),
-                                  ElevatedButton(
-                                    style: ElevatedButton.styleFrom(
-                                        minimumSize: const Size(50, 50),
-                                        backgroundColor: Colors.blue,
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                        bottom: 10, left: 5),
+                                    child: ElevatedButton(
+                                      style: ElevatedButton.styleFrom(
+                                        padding: const EdgeInsets.fromLTRB(
+                                            20, 10, 20, 10),
+                                        backgroundColor: Colors.black,
                                         shape: RoundedRectangleBorder(
                                             borderRadius:
-                                                BorderRadius.circular(5))),
-                                    onPressed: () async {
-                                      await sendGroupMessage(
-                                          sendText, channelId);
-                                      if (status == true) {
-                                        Navigator.pushAndRemoveUntil(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) =>
-                                                    ShowChannel(
-                                                        channelData:
-                                                            channelData)),
-                                            (route) => false);
-                                      }
-                                    },
-                                    child: const Text("send",
-                                        style: TextStyle(color: Colors.white)),
+                                                BorderRadius.circular(5)),
+                                      ),
+                                      onPressed: () async {
+                                        await sendGroupMessage(
+                                            sendText, channelId);
+                                        if (status == true) {
+                                          Navigator.pushAndRemoveUntil(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      ShowChannel(
+                                                          channelData:
+                                                              channelData)),
+                                              (route) => false);
+                                        }
+                                      },
+                                      child: const Text(
+                                        "送信",
+                                        style: TextStyle(
+                                            fontSize: 20,
+                                            color: Colors.amber,
+                                            fontWeight: FontWeight.bold),
+                                      ),
+                                    ),
                                   )
                                 ],
                               )
@@ -405,10 +429,20 @@ class _ShowChannelState extends State<ShowChannel> {
                                   }
                                 },
                                 style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.blue),
-                                child: const Text("JOIN",
-                                    style: TextStyle(
-                                        fontSize: 20, color: Colors.white))))
+                                  padding:
+                                      const EdgeInsets.fromLTRB(40, 10, 40, 10),
+                                  backgroundColor: Colors.black,
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(5)),
+                                ),
+                                child: const Text(
+                                  "参加",
+                                  style: TextStyle(
+                                      fontSize: 22,
+                                      color: Colors.amber,
+                                      fontWeight: FontWeight.bold),
+                                ),
+                              ))
               ],
             ),
     );
@@ -547,9 +581,9 @@ Widget showMessages(
                   child: Text(
                     tGroupMessageDates[index1]["created_date"],
                     style: const TextStyle(
-                        fontSize: 25.0,
+                        fontSize: 22.0,
                         fontWeight: FontWeight.bold,
-                        color: Colors.blue),
+                        color: Colors.amber),
                   ),
                 ),
                 ListView.builder(
@@ -564,147 +598,131 @@ Widget showMessages(
                               tGroupMessage[index]["created_at"].toString())))
                         Column(
                           children: [
-                            Row(
-                              children: <Widget>[
-                                const SizedBox(
-                                  width: 5,
-                                ),
-                                Text("${index + 1}."),
-                                const SizedBox(width: 5),
-                                Expanded(
-                                    flex: 3,
-                                    child: Text(
-                                      tGroupMessage[index]["name"],
-                                      style: const TextStyle(fontSize: 16.0),
-                                    )),
-                                Expanded(
-                                  flex: 1,
-                                  child: Text(formatter.format(DateTime.parse(
-                                      tGroupMessage[index]["created_at"]))),
-                                ),
-                                Padding(
-                                  padding: EdgeInsets.zero,
-                                  child: Row(
-                                    children: [
-                                      TextButton.icon(
-                                          onPressed: () {
-                                            Navigator.push(
-                                              context,
-                                              MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      ShowGroupThread(
-                                                          message:
-                                                              tGroupMessage[
-                                                                  index],
-                                                          channelId:
-                                                              channelData[
-                                                                  "id"])),
-                                            );
-                                          },
-                                          icon: const Icon(
-                                            Icons.message,
-                                            size: 15,
-                                            color:
-                                                Color.fromARGB(255, 63, 6, 197),
-                                          ),
-                                          label: Text(
-                                            tGroupMessage[index]["count"]
-                                                .toString(),
-                                            style: const TextStyle(
-                                                color: Color.fromARGB(
-                                                    255, 63, 6, 197)),
-                                          )),
-                                      if (tGroupStarMsgids
-                                          .contains(tGroupMessage[index]["id"]))
-                                        IconButton(
-                                            onPressed: () async {
-                                              await destroyStar(
-                                                  tGroupMessage[index]["id"]);
-                                              if (status == true) {
-                                                Navigator.pushAndRemoveUntil(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                        builder: (context) =>
-                                                            ShowChannel(
-                                                                channelData:
-                                                                    channelData)),
-                                                    (route) => false);
-                                              }
-                                            },
-                                            icon: const Icon(Icons.star),
-                                            color: const Color.fromARGB(
-                                                255, 63, 6, 197))
-                                      else
-                                        IconButton(
-                                            onPressed: () async {
-                                              await createStar(
-                                                  tGroupMessage[index]["id"]);
-                                              if (status == true) {
-                                                Navigator.pushAndRemoveUntil(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                        builder: (context) =>
-                                                            ShowChannel(
-                                                                channelData:
-                                                                    channelData)),
-                                                    (route) => false);
-                                              }
-                                            },
-                                            icon:
-                                                const Icon(Icons.star_outline),
-                                            color: const Color.fromARGB(
-                                                255, 63, 6, 197)),
-                                      IconButton(
-                                        onPressed: () async {
-                                          await deleteGroupMessage(
-                                              tGroupMessage[index]["id"],
-                                              channelData["id"]);
-                                          if (status == true) {
-                                            Navigator.pushAndRemoveUntil(
-                                                context,
-                                                MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        ShowChannel(
-                                                            channelData:
-                                                                channelData)),
-                                                (route) => false);
-                                          }
-                                        },
-                                        icon: const Icon(Icons.delete_outline),
-                                        color: const Color.fromARGB(
-                                            255, 63, 6, 197),
-                                      )
-                                    ],
+                            Padding(
+                              padding: const EdgeInsets.only(left: 8),
+                              child: Row(
+                                children: <Widget>[
+                                  const SizedBox(
+                                    width: 5,
                                   ),
-                                ),
-                              ],
+                                  Text("${index + 1}."),
+                                  const SizedBox(width: 5),
+                                  Expanded(
+                                      flex: 4,
+                                      child: Text(
+                                        tGroupMessage[index]["name"],
+                                        style: const TextStyle(fontSize: 16.0),
+                                      )),
+                                  Expanded(
+                                    flex: 2,
+                                    child: Text(formatter.format(DateTime.parse(
+                                        tGroupMessage[index]["created_at"]))),
+                                  ),
+                                ],
+                              ),
                             ),
-                            Row(
-                              children: <Widget>[
-                                const Padding(
-                                  padding: EdgeInsets.fromLTRB(60, 0, 20, 20),
-                                  child: Icon(Icons.arrow_forward),
-                                ),
-                                Expanded(
-                                  child: Padding(
-                                    padding:
-                                        const EdgeInsets.fromLTRB(0, 0, 0, 20),
+                            Padding(
+                              padding: const EdgeInsets.fromLTRB(0, 10, 0, 0),
+                              child: Row(
+                                children: <Widget>[
+                                  const Padding(
+                                    padding: EdgeInsets.fromLTRB(10, 0, 20, 0),
+                                    child: Icon(Icons.arrow_forward),
+                                  ),
+                                  Expanded(
                                     child: Text(
                                         tGroupMessage[index]["groupmsg"],
                                         style: const TextStyle(fontSize: 18)),
                                   ),
+                                ],
+                              ),
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                IconButton(
+                                  onPressed: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => ShowGroupThread(
+                                              message: tGroupMessage[index],
+                                              channelId: channelData["id"])),
+                                    );
+                                  },
+                                  icon: const Icon(Icons.message),
+                                  color: Colors.amber,
                                 ),
+                                Text(
+                                  tGroupMessage[index]["count"].toString(),
+                                  style: const TextStyle(color: Colors.amber),
+                                ),
+                                if (tGroupStarMsgids
+                                    .contains(tGroupMessage[index]["id"]))
+                                  IconButton(
+                                      onPressed: () async {
+                                        await destroyStar(
+                                            tGroupMessage[index]["id"]);
+                                        if (status == true) {
+                                          Navigator.pushAndRemoveUntil(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      ShowChannel(
+                                                          channelData:
+                                                              channelData)),
+                                              (route) => false);
+                                        }
+                                      },
+                                      icon: const Icon(Icons.star,
+                                          color: Colors.amber))
+                                else
+                                  IconButton(
+                                      onPressed: () async {
+                                        await createStar(
+                                            tGroupMessage[index]["id"]);
+                                        if (status == true) {
+                                          Navigator.pushAndRemoveUntil(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      ShowChannel(
+                                                          channelData:
+                                                              channelData)),
+                                              (route) => false);
+                                        }
+                                      },
+                                      icon: const Icon(Icons.star_outline,
+                                          color: Colors.amber)),
+                                IconButton(
+                                  onPressed: () async {
+                                    await deleteGroupMessage(
+                                        tGroupMessage[index]["id"],
+                                        channelData["id"]);
+                                    if (status == true) {
+                                      Navigator.pushAndRemoveUntil(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) => ShowChannel(
+                                                  channelData: channelData)),
+                                          (route) => false);
+                                    }
+                                  },
+                                  icon: const Icon(
+                                    Icons.delete_outline,
+                                    color: Colors.amber,
+                                  ),
+                                )
                               ],
                             ),
                             Container(
-                                width: 370.0,
                                 margin: const EdgeInsets.symmetric(
                                     horizontal: 20, vertical: 10),
                                 decoration: const BoxDecoration(
                                   border: Border(
                                     bottom: BorderSide(
                                         color:
-                                            Color.fromARGB(255, 206, 205, 205),
+                                            Color.fromARGB(255, 182, 181, 181),
                                         width: 1.0),
                                   ),
                                 )),

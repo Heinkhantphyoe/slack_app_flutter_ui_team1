@@ -67,10 +67,8 @@ class _MentionListsState extends State<MentionLists> {
             const SizedBox(height: 20),
             const Center(
               child: Text(
-                'Mention Lists',
-                style: TextStyle(
-                  fontSize: 29,
-                ),
+                'メンションリスト',
+                style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
               ),
             ),
             const SizedBox(height: 20),
@@ -80,11 +78,11 @@ class _MentionListsState extends State<MentionLists> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'Group Mention Lists',
+                    'グループメンションリスト',
                     style: TextStyle(
-                      fontSize: 25,
-                      color: Colors.indigo,
-                    ),
+                        fontSize: 22,
+                        color: Colors.indigo,
+                        fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(
                     height: 10,
@@ -100,96 +98,88 @@ class _MentionListsState extends State<MentionLists> {
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                          Text(
+                            tGroup['channel_name'],
+                            style: const TextStyle(
+                                fontSize: 22,
+                                color: Colors.indigo,
+                                fontWeight: FontWeight.bold),
+                          ),
+                          Row(
                             children: [
                               Text(
-                                tGroup['channel_name'],
+                                '${index + 1}',
                                 style: const TextStyle(
-                                  fontSize: 25,
-                                  color: Colors.indigo,
+                                  fontSize: 18,
                                 ),
                               ),
-                              Row(
-                                children: [
-                                  Text(
-                                    '${index + 1}',
-                                    style: const TextStyle(
-                                      fontSize: 18,
-                                    ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                flex: 2,
+                                child: Text(
+                                  tGroup['name'],
+                                  style: const TextStyle(
+                                    fontSize: 18,
                                   ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    tGroup['name'],
-                                    style: const TextStyle(
-                                      fontSize: 18,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 60.0),
-                                  Text(
-                                    DateFormat('yyyy-MM-dd/ hh:mm a').format(
-                                        DateTime.parse(tGroup['created_at'])),
-                                    style: const TextStyle(
-                                      fontSize: 18,
-                                    ),
-                                  ),
-                                ],
+                                ),
                               ),
-                              const SizedBox(height: 7),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Column(
-                                    children: [
-                                      Row(
-                                        children: [
-                                          const SizedBox(width: 25),
-                                          const Text(
-                                            '--> ',
-                                            style: TextStyle(
-                                              fontSize: 18,
-                                            ),
-                                          ),
-                                          SizedBox(
-                                            width: 290,
-                                            child: Text(
-                                              tGroup['groupmsg'],
-                                              style: const TextStyle(
-                                                fontSize: 18,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
+                              const SizedBox(width: 5),
+                              Expanded(
+                                flex: 3,
+                                child: Text(
+                                  DateFormat('yyyy-MM-dd/ hh:mm a').format(
+                                      DateTime.parse(tGroup['created_at'])),
+                                  style: const TextStyle(
+                                    fontSize: 18,
                                   ),
-                                  Column(
-                                    children: [
-                                      if (t_group_star_msgids
-                                          .contains(tGroup['id']))
-                                        IconButton(
-                                          onPressed: () {},
-                                          icon: const Icon(
-                                            Icons.star,
-                                            size: 25,
-                                            color: Colors.indigo,
-                                          ),
-                                        ),
-                                      if (!t_group_star_msgids
-                                          .contains(tGroup['id']))
-                                        IconButton(
-                                          onPressed: () {},
-                                          icon: const Icon(
-                                            Icons.star_border_outlined,
-                                            size: 25,
-                                            color: Colors.indigo,
-                                          ),
-                                        ),
-                                    ],
-                                  ),
-                                ],
+                                ),
                               ),
+                            ],
+                          ),
+                          const SizedBox(height: 7),
+                          Row(
+                            children: [
+                              const SizedBox(width: 10),
+                              const Expanded(
+                                flex: 1,
+                                child: Text(
+                                  '--> ',
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                flex: 8,
+                                child: Text(
+                                  tGroup['groupmsg'],
+                                  style: const TextStyle(
+                                    fontSize: 18,
+                                  ),
+                                ),
+                              ),
+                              if (t_group_star_msgids.contains(tGroup['id']))
+                                Expanded(
+                                  child: IconButton(
+                                    onPressed: () {},
+                                    icon: const Icon(
+                                      Icons.star,
+                                      size: 25,
+                                      color: Colors.indigo,
+                                    ),
+                                  ),
+                                ),
+                              if (!t_group_star_msgids.contains(tGroup['id']))
+                                Expanded(
+                                  child: IconButton(
+                                    onPressed: () {},
+                                    icon: const Icon(
+                                      Icons.star_border_outlined,
+                                      size: 25,
+                                      color: Colors.amber,
+                                    ),
+                                  ),
+                                ),
                             ],
                           ),
                           const SizedBox(
@@ -208,11 +198,11 @@ class _MentionListsState extends State<MentionLists> {
                   ),
                   // ----------GROUP THREAD MENTION LISTS-----------
                   const Text(
-                    'Group Thread Mention Lists',
+                    'グループスレッドメンションリスト',
                     style: TextStyle(
-                      fontSize: 25,
-                      color: Colors.indigo,
-                    ),
+                        fontSize: 22,
+                        color: Colors.indigo,
+                        fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(
                     height: 10,
@@ -229,97 +219,92 @@ class _MentionListsState extends State<MentionLists> {
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                          Text(
+                            tGroupThread['channel_name'],
+                            style: const TextStyle(
+                                fontSize: 22,
+                                color: Colors.indigo,
+                                fontWeight: FontWeight.bold),
+                          ),
+                          Row(
                             children: [
                               Text(
-                                tGroupThread['channel_name'],
+                                '${index + 1}.',
                                 style: const TextStyle(
-                                  fontSize: 25,
-                                  color: Colors.indigo,
+                                  fontSize: 18,
                                 ),
                               ),
-                              Row(
-                                children: [
-                                  Text(
-                                    '${index + 1}',
-                                    style: const TextStyle(
-                                      fontSize: 18,
-                                    ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                flex: 2,
+                                child: Text(
+                                  tGroupThread['name'],
+                                  style: const TextStyle(
+                                    fontSize: 18,
                                   ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    tGroupThread['name'],
-                                    style: const TextStyle(
-                                      fontSize: 18,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 60.0),
-                                  Text(
-                                    DateFormat('yyyy-MM-dd/ hh:mm a').format(
-                                        DateTime.parse(
-                                            tGroupThread['created_at'])),
-                                    style: const TextStyle(
-                                      fontSize: 18,
-                                    ),
-                                  ),
-                                ],
+                                ),
                               ),
-                              const SizedBox(height: 7),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Column(
-                                    children: [
-                                      Row(
-                                        children: [
-                                          const SizedBox(width: 25),
-                                          const Text(
-                                            '--> ',
-                                            style: TextStyle(
-                                              fontSize: 18,
-                                            ),
-                                          ),
-                                          SizedBox(
-                                            width: 280,
-                                            child: Text(
-                                              tGroupThread['groupthreadmsg'],
-                                              style: const TextStyle(
-                                                fontSize: 18,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
+                              const SizedBox(width: 5.0),
+                              Expanded(
+                                flex: 3,
+                                child: Text(
+                                  DateFormat('yyyy-MM-dd/ hh:mm a').format(
+                                      DateTime.parse(
+                                          tGroupThread['created_at'])),
+                                  style: const TextStyle(
+                                    fontSize: 18,
                                   ),
-                                  Column(
-                                    children: [
-                                      if (t_group_star_thread_msgids
-                                          .contains(tGroupThread['id']))
-                                        IconButton(
-                                          onPressed: () {},
-                                          icon: const Icon(
-                                            Icons.star,
-                                            size: 25,
-                                            color: Colors.indigo,
-                                          ),
-                                        ),
-                                      if (!t_group_star_thread_msgids
-                                          .contains(tGroupThread['id']))
-                                        IconButton(
-                                          onPressed: () {},
-                                          icon: const Icon(
-                                            Icons.star_border_outlined,
-                                            size: 25,
-                                            color: Colors.indigo,
-                                          ),
-                                        ),
-                                    ],
-                                  ),
-                                ],
+                                ),
                               ),
+                            ],
+                          ),
+                          const SizedBox(height: 7),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              const SizedBox(width: 10),
+                              const Expanded(
+                                flex: 1,
+                                child: Text(
+                                  '--> ',
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                flex: 8,
+                                child: Text(
+                                  tGroupThread['groupthreadmsg'],
+                                  style: const TextStyle(
+                                    fontSize: 18,
+                                  ),
+                                ),
+                              ),
+                              if (t_group_star_thread_msgids
+                                  .contains(tGroupThread['id']))
+                                Expanded(
+                                  child: IconButton(
+                                    onPressed: () {},
+                                    icon: const Icon(
+                                      Icons.star,
+                                      size: 25,
+                                      color: Colors.amber,
+                                    ),
+                                  ),
+                                ),
+                              if (!t_group_star_thread_msgids
+                                  .contains(tGroupThread['id']))
+                                Expanded(
+                                  child: IconButton(
+                                    onPressed: () {},
+                                    icon: const Icon(
+                                      Icons.star_border_outlined,
+                                      size: 25,
+                                      color: Colors.amber,
+                                    ),
+                                  ),
+                                ),
                             ],
                           ),
                           const SizedBox(

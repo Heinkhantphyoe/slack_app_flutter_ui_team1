@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:slack_app_ui/pages/layouts/appbar.dart';
 import 'package:slack_app_ui/pages/leftpannels/leftpannel.dart';
 import "package:http/http.dart" as http;
+import 'package:slack_app_ui/pages/member_invitation/new.dart';
 import 'package:slack_app_ui/pages/share_pref_utils.dart';
 // import 'package:slack_app_ui/models/muser.dart';
 
@@ -20,6 +21,7 @@ class _MyHomePageState extends State<MyHomePage> {
   String? token = "";
   int? workspace_id;
   int? user_id;
+  String? workspaceName;
 
   @override
   void initState() {
@@ -44,6 +46,7 @@ class _MyHomePageState extends State<MyHomePage> {
     if (response.statusCode == 200) {
       setState(() {
         userName = '${body["m_user"]['name']}';
+        workspaceName = '${body["m_workspace"]["workspace_name"]}';
       });
     }
   }
@@ -57,20 +60,44 @@ class _MyHomePageState extends State<MyHomePage> {
           padding: EdgeInsets.only(top: 20.0),
           child: Column(
             children: [
-              Text(
-                'Home',
-                style: TextStyle(fontSize: 30, color: Colors.blue),
-              ),
-              SizedBox(
+              const SizedBox(
                 height: 200.0,
               ),
               Text(
                 'Hi! $userName',
-                style: TextStyle(fontSize: 25),
+                style: const TextStyle(
+                    fontSize: 25,
+                    color: Colors.amber,
+                    fontWeight: FontWeight.bold),
               ),
-              Text(
+              const Text(
                 'Welcome from Slack App.',
-                style: TextStyle(fontSize: 25),
+                style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(
+                height: 80,
+              ),
+              TextButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) =>
+                            MemberInvite(userworkspace: workspaceName)),
+                  );
+                },
+                style: TextButton.styleFrom(
+                    padding: const EdgeInsets.fromLTRB(53, 10, 53, 10),
+                    backgroundColor: Colors.black,
+                    shape: const RoundedRectangleBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(5)))),
+                child: const Text(
+                  'メンバー招待',
+                  style: TextStyle(
+                      fontSize: 22,
+                      color: Colors.amber,
+                      fontWeight: FontWeight.bold),
+                ),
               ),
             ],
           ),

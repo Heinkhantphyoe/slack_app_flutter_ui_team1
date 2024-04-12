@@ -69,19 +69,17 @@ class _StarListsState extends State<StarLists> {
                 SizedBox(height: 25),
                 Center(
                   child: Text(
-                    'Star Lists',
-                    style: TextStyle(
-                      fontSize: 29,
-                    ),
+                    'スターリスト',
+                    style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
                   ),
                 ),
                 SizedBox(height: 25),
                 Text(
-                  'Direct Star Lists',
+                  'ダイレクトスターリスト',
                   style: TextStyle(
-                    fontSize: 26,
-                    color: Colors.indigo,
-                  ),
+                      fontSize: 22,
+                      color: Colors.indigo,
+                      fontWeight: FontWeight.bold),
                 ),
               ],
             ),
@@ -107,7 +105,7 @@ class _StarListsState extends State<StarLists> {
                           ),
                           const SizedBox(width: 10),
                           Expanded(
-                            flex: 4,
+                            flex: 2,
                             child: Text(
                               tDirect['name'],
                               style: const TextStyle(
@@ -117,7 +115,7 @@ class _StarListsState extends State<StarLists> {
                           ),
                           const SizedBox(width: 5.0),
                           Expanded(
-                            flex: 5,
+                            flex: 3,
                             child: Text(
                               DateFormat('yyyy-MM-dd/ hh:mm a').format(
                                   DateTime.parse(tDirect['created_at'])),
@@ -142,7 +140,7 @@ class _StarListsState extends State<StarLists> {
                             ),
                           ),
                           Expanded(
-                            flex: 10,
+                            flex: 8,
                             child: Text(
                               tDirect['directmsg'],
                               style: const TextStyle(
@@ -157,7 +155,7 @@ class _StarListsState extends State<StarLists> {
                               icon: const Icon(
                                 Icons.star,
                                 size: 25,
-                                color: Colors.indigo,
+                                color: Colors.amber,
                               ),
                             ),
                           ),
@@ -178,11 +176,11 @@ class _StarListsState extends State<StarLists> {
           ),
           const SliverToBoxAdapter(
             child: Text(
-              'Direct Threads Star Lists',
+              'ダイレクトスレッドのスターリスト',
               style: TextStyle(
-                fontSize: 26,
-                color: Colors.indigo,
-              ),
+                  fontSize: 22,
+                  color: Colors.indigo,
+                  fontWeight: FontWeight.bold),
             ),
           ),
           SliverList(
@@ -206,7 +204,7 @@ class _StarListsState extends State<StarLists> {
                           ),
                           const SizedBox(width: 10),
                           Expanded(
-                            flex: 4,
+                            flex: 2,
                             child: Text(
                               tThread['name'],
                               style: const TextStyle(
@@ -216,7 +214,7 @@ class _StarListsState extends State<StarLists> {
                           ),
                           const SizedBox(width: 5.0),
                           Expanded(
-                            flex: 5,
+                            flex: 3,
                             child: Text(
                               DateFormat('yyyy-MM-dd/ hh:mm a').format(
                                   DateTime.parse(tThread['created_at'])),
@@ -241,7 +239,7 @@ class _StarListsState extends State<StarLists> {
                             ),
                           ),
                           Expanded(
-                            flex: 10,
+                            flex: 8,
                             child: Text(
                               tThread['directthreadmsg'],
                               style: const TextStyle(
@@ -256,7 +254,7 @@ class _StarListsState extends State<StarLists> {
                               icon: const Icon(
                                 Icons.star,
                                 size: 25,
-                                color: Colors.indigo,
+                                color: Colors.amber,
                               ),
                             ),
                           ),
@@ -277,11 +275,11 @@ class _StarListsState extends State<StarLists> {
           ),
           const SliverToBoxAdapter(
             child: Text(
-              'Group Star Lists',
+              'グループスターリスト',
               style: TextStyle(
-                fontSize: 26,
-                color: Colors.indigo,
-              ),
+                  fontSize: 22,
+                  color: Colors.indigo,
+                  fontWeight: FontWeight.bold),
             ),
           ),
           SliverList(
@@ -305,7 +303,7 @@ class _StarListsState extends State<StarLists> {
                           ),
                           const SizedBox(width: 10),
                           Expanded(
-                            flex: 4,
+                            flex: 2,
                             child: Text(
                               tGroup['name'],
                               style: const TextStyle(
@@ -315,7 +313,7 @@ class _StarListsState extends State<StarLists> {
                           ),
                           const SizedBox(width: 5.0),
                           Expanded(
-                            flex: 5,
+                            flex: 3,
                             child: Text(
                               DateFormat('yyyy-MM-dd/ hh:mm a')
                                   .format(DateTime.parse(tGroup['created_at'])),
@@ -340,7 +338,7 @@ class _StarListsState extends State<StarLists> {
                             ),
                           ),
                           Expanded(
-                            flex: 10,
+                            flex: 8,
                             child: Text(
                               tGroup['groupmsg'],
                               style: const TextStyle(
@@ -355,7 +353,7 @@ class _StarListsState extends State<StarLists> {
                               icon: const Icon(
                                 Icons.star,
                                 size: 25,
-                                color: Colors.indigo,
+                                color: Colors.amber,
                               ),
                             ),
                           ),
@@ -376,11 +374,11 @@ class _StarListsState extends State<StarLists> {
           ),
           const SliverToBoxAdapter(
             child: Text(
-              'Group Thread Star Lists',
+              'グループスレッドのスターリスト',
               style: TextStyle(
-                fontSize: 26,
-                color: Colors.indigo,
-              ),
+                  fontSize: 22,
+                  color: Colors.indigo,
+                  fontWeight: FontWeight.bold),
             ),
           ),
           SliverList(
@@ -404,7 +402,7 @@ class _StarListsState extends State<StarLists> {
                           ),
                           const SizedBox(width: 10),
                           Expanded(
-                            flex: 4,
+                            flex: 2,
                             child: Text(
                               tGroupThread['name'],
                               style: const TextStyle(
@@ -414,7 +412,7 @@ class _StarListsState extends State<StarLists> {
                           ),
                           const SizedBox(width: 5.0),
                           Expanded(
-                            flex: 5,
+                            flex: 3,
                             child: Text(
                               DateFormat('yyyy-MM-dd/ hh:mm a').format(
                                   DateTime.parse(tGroupThread['created_at'])),
@@ -432,14 +430,14 @@ class _StarListsState extends State<StarLists> {
                           const Expanded(
                             flex: 1,
                             child: Text(
-                              '--> ',
+                              '-->',
                               style: TextStyle(
                                 fontSize: 18,
                               ),
                             ),
                           ),
                           Expanded(
-                            flex: 10,
+                            flex: 8,
                             child: Text(
                               tGroupThread['groupthreadmsg'],
                               style: const TextStyle(
@@ -453,7 +451,7 @@ class _StarListsState extends State<StarLists> {
                               icon: const Icon(
                                 Icons.star,
                                 size: 25,
-                                color: Colors.indigo,
+                                color: Colors.amber,
                               ),
                             ),
                           ),

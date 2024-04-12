@@ -76,15 +76,14 @@ class _LeftpannelState extends State<Leftpannel> {
   Widget build(BuildContext context) {
     int count = 0;
     return Drawer(
+      backgroundColor: Colors.white,
       child: Scrollbar(
         child: ListView(
           // Important: Remove any padding from the ListView.
           padding: EdgeInsets.zero,
           children: [
             DrawerHeader(
-              decoration: const BoxDecoration(
-                color: Colors.black,
-              ),
+              decoration: const BoxDecoration(color: Colors.black),
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -94,20 +93,27 @@ class _LeftpannelState extends State<Leftpannel> {
                         workspaceName,
                         // child: Text('CMM',
                         style: const TextStyle(
-                            color: Colors.white, fontSize: 20.0),
+                            fontWeight: FontWeight.bold,
+                            color: Colors.amber,
+                            fontSize: 22.0),
                       ),
                     ),
                     Text(
                       userName,
-                      style:
-                          const TextStyle(color: Colors.white, fontSize: 20.0),
+                      style: const TextStyle(
+                          color: Colors.amber,
+                          fontSize: 22.0,
+                          fontWeight: FontWeight.bold),
                     ),
                   ]),
             ),
             ListTile(
-              leading: const Icon(Icons.menu),
+              leading: const Icon(Icons.menu, color: Colors.amber),
               title: const Text('全未読',
-                  style: TextStyle(color: Colors.black, fontSize: 16)),
+                  style: TextStyle(
+                      color: Colors.black,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold)),
               trailing: all_unread_count > 0
                   ? Text(
                       all_unread_count.toString(),
@@ -125,8 +131,9 @@ class _LeftpannelState extends State<Leftpannel> {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.message),
-              title: const Text('スレッド', style: TextStyle(fontSize: 16)),
+              leading: const Icon(Icons.message, color: Colors.amber),
+              title: const Text('スレッド',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
               onTap: () {
                 Navigator.push(
                   context,
@@ -135,8 +142,9 @@ class _LeftpannelState extends State<Leftpannel> {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.star),
-              title: const Text('スター', style: TextStyle(fontSize: 16)),
+              leading: const Icon(Icons.star, color: Colors.amber),
+              title: const Text('スター',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
               onTap: () {
                 Navigator.push(
                   context,
@@ -145,8 +153,12 @@ class _LeftpannelState extends State<Leftpannel> {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.alternate_email),
-              title: const Text('アクティピテイ', style: TextStyle(fontSize: 16)),
+              leading: const Icon(Icons.alternate_email, color: Colors.amber),
+              title: const Text('アクティピテイ',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  )),
               onTap: () {
                 Navigator.push(
                   context,
@@ -156,8 +168,10 @@ class _LeftpannelState extends State<Leftpannel> {
             ),
             if (admin == 'true')
               ListTile(
-                leading: const Icon(Icons.edit),
-                title: const Text('ユーザ管理', style: TextStyle(fontSize: 16)),
+                leading: const Icon(Icons.edit, color: Colors.amber),
+                title: const Text('ユーザ管理',
+                    style:
+                        TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                 onTap: () {
                   Navigator.push(
                     context,
@@ -165,27 +179,12 @@ class _LeftpannelState extends State<Leftpannel> {
                   );
                 },
               ),
-            ListTile(
-              leading: const Icon(Icons.add),
-              title: const Text(
-                'メンバーを招待する',
-                style: TextStyle(fontSize: 16),
-              ),
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) =>
-                          MemberInvite(userworkspace: workspaceName)),
-                );
-              },
-            ),
             SizedBox(
               child: ListTile(
-                leading: const Icon(Icons.add),
+                leading: const Icon(Icons.add, color: Colors.amber),
                 title: const Text(
                   'チャンネル',
-                  style: TextStyle(fontSize: 18),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 onTap: () {
                   Navigator.push(
@@ -210,10 +209,13 @@ class _LeftpannelState extends State<Leftpannel> {
                           style: TextStyle(fontSize: 20.0, color: Colors.red),
                         ),
                         leading: mChannels[index]["channel_status"]
-                            ? const Icon(Icons.public, size: 15)
-                            : const Icon(Icons.lock, size: 15),
+                            ? const Icon(Icons.public,
+                                size: 15, color: Colors.amber)
+                            : const Icon(Icons.lock,
+                                size: 15, color: Colors.amber),
                         title: Text(mChannels[index]["channel_name"],
-                            style: const TextStyle(fontSize: 16)),
+                            style: const TextStyle(
+                                fontSize: 16, fontWeight: FontWeight.bold)),
                         onTap: () {
                           Navigator.push(
                               context,
@@ -236,7 +238,8 @@ class _LeftpannelState extends State<Leftpannel> {
                       child: ListTile(
                         leading: const Icon(Icons.public, size: 15),
                         title: Text(mPublicChannels[index]["channel_name"],
-                            style: const TextStyle(fontSize: 16)),
+                            style: const TextStyle(
+                                fontSize: 16, fontWeight: FontWeight.bold)),
                         onTap: () {
                           Navigator.push(
                             context,
@@ -253,7 +256,12 @@ class _LeftpannelState extends State<Leftpannel> {
                   }
                 }),
             ListTile(
-              title: const Text('ダイレクトメッセージ', style: TextStyle(fontSize: 16)),
+              leading: const Icon(
+                Icons.messenger_rounded,
+                color: Colors.amber,
+              ),
+              title: const Text('ダイレクトメッセージ',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
               onTap: () {
                 Navigator.pop(context);
               },
@@ -266,7 +274,10 @@ class _LeftpannelState extends State<Leftpannel> {
                   color: Colors.green,
                 ),
                 title: Text('$userName (自分)',
-                    style: const TextStyle(fontSize: 16, color: Colors.green)),
+                    style: const TextStyle(
+                        fontSize: 16,
+                        color: Colors.green,
+                        fontWeight: FontWeight.bold)),
               ),
             ),
             Column(
@@ -277,10 +288,11 @@ class _LeftpannelState extends State<Leftpannel> {
                 return Container(
                   padding: const EdgeInsets.fromLTRB(40, 0, 0, 0),
                   child: ListTile(
-                    leading: const Icon(Icons.person),
+                    leading: const Icon(Icons.person, color: Colors.amber),
                     title: Text(
                       user["name"],
-                      style: const TextStyle(fontSize: 16),
+                      style: const TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.bold),
                     ),
                     onTap: () {
                       SharedPrefUtils.saveInt("s_user_id", user['id']);

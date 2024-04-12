@@ -111,18 +111,16 @@ class _MemberInviteState extends State<MemberInvite> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
+            const SizedBox(
               height: 30,
             ),
-            Center(
+            const Center(
               child: Text(
-                'メンバーを招待する',
-                style: TextStyle(
-                  fontSize: 28,
-                ),
+                'メンバー招待',
+                style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             Visibility(
@@ -142,23 +140,12 @@ class _MemberInviteState extends State<MemberInvite> {
                 ),
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
-            Text(
-              'Workspace Name : ${widget.userworkspace}',
-              style: TextStyle(
-                fontSize: 23,
-              ),
-            ),
-            SizedBox(
-              height: 20,
-            ),
-            Text(
-              'Channel Name : ',
-              style: TextStyle(
-                fontSize: 23,
-              ),
+            const Text(
+              ' チャンネル名: ',
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
             PopupMenuButton(
               itemBuilder: (context) {
@@ -181,43 +168,43 @@ class _MemberInviteState extends State<MemberInvite> {
               },
               child: ListTile(
                 title: Text(
-                  selectedItem ?? 'Select Channel',
-                  style: TextStyle(
-                    fontSize: 20,
+                  selectedItem ?? 'チャンネルを選択してください',
+                  style: const TextStyle(
+                    fontSize: 18,
                   ),
                 ),
-                trailing: Icon(Icons.arrow_drop_down),
+                trailing: const Icon(Icons.arrow_drop_down),
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: 30,
             ),
-            Text(
-              'Email',
-              style: TextStyle(
-                fontSize: 23,
-              ),
+            const Text(
+              'メール',
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
-            SizedBox(
+            const SizedBox(
               height: 5,
             ),
-            SizedBox(
-              width: 600,
-              child: TextFormField(
-                controller: emailController,
-                decoration: InputDecoration(
-                  border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(5)),
+            TextFormField(
+              cursorColor: Colors.black,
+              controller: emailController,
+              decoration: InputDecoration(
+                focusedBorder: const OutlineInputBorder(
+                  borderSide: BorderSide(
+                      color: Colors.amber), // Set your desired focus color
                 ),
+                contentPadding:
+                    const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                border:
+                    OutlineInputBorder(borderRadius: BorderRadius.circular(5)),
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
-            SizedBox(
-              width: 400,
-              height: 65,
-              child: TextButton(
+            Center(
+              child: ElevatedButton(
                 onPressed: () async {
                   await _postMemberData(
                       channelNameController.text, emailController.text);
@@ -239,17 +226,18 @@ class _MemberInviteState extends State<MemberInvite> {
                     });
                   }
                 },
-                child: const Text(
-                  'Invite Member',
-                  style: TextStyle(
-                    fontSize: 20,
-                    color: Colors.white,
-                  ),
-                ),
-                style: TextButton.styleFrom(
-                  backgroundColor: Colors.indigo,
+                style: ElevatedButton.styleFrom(
+                  padding: const EdgeInsets.fromLTRB(40, 10, 40, 10),
+                  backgroundColor: Colors.black,
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(5)),
+                ),
+                child: const Text(
+                  '招待',
+                  style: TextStyle(
+                      fontSize: 22,
+                      color: Colors.amber,
+                      fontWeight: FontWeight.bold),
                 ),
               ),
             ),

@@ -71,16 +71,20 @@ class _MyAppBarWidgetState extends State<MyAppBarWidget> {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      title: Text(
-        "Slack app",
-        style: TextStyle(fontSize: 20),
+      title: const Text(
+        "スラックアプリ",
+        style: TextStyle(
+            fontSize: 22, color: Colors.amber, fontWeight: FontWeight.bold),
       ),
-      iconTheme: IconThemeData(color: Colors.white),
-      titleTextStyle: TextStyle(color: Colors.white),
+      iconTheme: const IconThemeData(color: Colors.amber),
+      titleTextStyle: const TextStyle(color: Colors.amber),
       backgroundColor: Colors.black,
       actions: [
         IconButton(
-          icon: Icon(Icons.home),
+          icon: const Icon(
+            Icons.home,
+            color: Colors.amber,
+          ),
           onPressed: () {
             Navigator.push(
                 context,
@@ -91,7 +95,10 @@ class _MyAppBarWidgetState extends State<MyAppBarWidget> {
           },
         ),
         IconButton(
-          icon: Icon(Icons.lock),
+          icon: const Icon(
+            Icons.lock,
+            color: Colors.amber,
+          ),
           onPressed: () {
             Navigator.push(
               context,
@@ -103,7 +110,10 @@ class _MyAppBarWidgetState extends State<MyAppBarWidget> {
           },
         ),
         IconButton(
-          icon: const Icon(Icons.logout),
+          icon: const Icon(
+            Icons.logout,
+            color: Colors.amber,
+          ),
           onPressed: () {
             _Logout(user_id!);
           },

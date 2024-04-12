@@ -231,8 +231,9 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
               Text(
                 s_user_name,
                 style: const TextStyle(
-                  fontSize: 30,
-                ),
+                    fontSize: 30,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.amber),
               ),
               // const SizedBox(
               //   height: 3,
@@ -250,21 +251,15 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
                         _refreshDirectMessages();
                       });
                     },
-                    icon: Icon(
+                    icon: const Icon(
                       Icons.refresh,
-                      size: 22,
-                      color: Colors.indigo,
+                      size: 28,
+                      color: Color.fromARGB(255, 48, 47, 47),
                     ),
                   ),
-                  SizedBox(
-                    width: 10,
-                  ),
-                  Text(
-                    'load more',
-                    style: TextStyle(
-                      fontSize: 22,
-                      color: Colors.indigo,
-                    ),
+                  const Text(
+                    'もっと読み込む',
+                    style: TextStyle(fontSize: 22, color: Colors.black),
                   ),
                 ],
               ),
@@ -295,7 +290,7 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
                           style: const TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.bold,
-                            color: Colors.indigo,
+                            color: Colors.amber,
                           ),
                         ),
                         const SizedBox(
@@ -310,7 +305,7 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
                               ),
                             ),
                             const SizedBox(
-                              width: 10,
+                              width: 5,
                             ),
                             Expanded(
                               flex: 4,
@@ -329,12 +324,15 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
                                 _directmsgshow(tDirect['id']);
                               },
                               icon: const Icon(
-                                Icons.messenger,
+                                Icons.message,
                                 size: 25,
-                                color: Colors.indigo,
+                                color: Colors.amber,
                               ),
                             ),
-                            Text(tDirect['count'].toString()),
+                            Text(
+                              tDirect['count'].toString(),
+                              style: const TextStyle(color: Colors.amber),
+                            ),
                             if (t_direct_star_msgids.contains(tDirect['id']))
                               IconButton(
                                 onPressed: () {
@@ -343,7 +341,7 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
                                 icon: const Icon(
                                   Icons.star,
                                   size: 25,
-                                  color: Colors.indigo,
+                                  color: Colors.amber,
                                 ),
                               ),
                             if (!t_direct_star_msgids.contains(tDirect['id']))
@@ -354,7 +352,7 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
                                 icon: const Icon(
                                   Icons.star_border_outlined,
                                   size: 25,
-                                  color: Colors.indigo,
+                                  color: Colors.amber,
                                 ),
                               ),
                             IconButton(
@@ -364,7 +362,7 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
                               icon: const Icon(
                                 Icons.delete,
                                 size: 25,
-                                color: Colors.indigo,
+                                color: Colors.amber,
                               ),
                             ),
                           ],
@@ -375,7 +373,7 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
                         Row(
                           children: [
                             const SizedBox(
-                              width: 25,
+                              width: 15,
                             ),
                             const Text(
                               '--> ',
@@ -455,16 +453,24 @@ class _SendDirectMessageState extends State<SendDirectMessage> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(8.0),
+      padding: const EdgeInsets.all(10.0),
       child: Row(
         children: [
           Expanded(
             child: TextFormField(
               controller: _messageController,
               decoration: const InputDecoration(
-                  border: OutlineInputBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(5))),
-                  contentPadding: EdgeInsets.all(5)),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(
+                      color: Colors.amber), // Set your desired focus color
+                ),
+                enabledBorder: OutlineInputBorder(
+                    borderSide: BorderSide(color: Colors.amber)),
+                border: OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(5))),
+                contentPadding: EdgeInsets.all(5),
+                hintText: 'メッセージ',
+              ),
             ),
           ),
           const SizedBox(width: 10),
@@ -479,16 +485,18 @@ class _SendDirectMessageState extends State<SendDirectMessage> {
                 );
               }
             },
-            style: TextButton.styleFrom(
-                backgroundColor: Colors.indigo,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(5))),
+            style: ElevatedButton.styleFrom(
+              padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
+              backgroundColor: Colors.black,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(5)),
+            ),
             child: const Text(
-              'send',
+              "送信",
               style: TextStyle(
-                color: Colors.white,
-                fontSize: 20,
-              ),
+                  fontSize: 20,
+                  color: Colors.amber,
+                  fontWeight: FontWeight.bold),
             ),
           ),
         ],

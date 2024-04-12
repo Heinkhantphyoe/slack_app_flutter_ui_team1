@@ -65,8 +65,8 @@ class _ChannelCreateState extends State<ChannelCreate> {
               const Padding(
                 padding: EdgeInsets.all(20.0),
                 child: Text(
-                  "Channel Create",
-                  style: TextStyle(fontSize: 30.0),
+                  "チャンネル作成",
+                  style: TextStyle(fontSize: 30.0, fontWeight: FontWeight.bold),
                 ),
               ),
               Padding(
@@ -76,39 +76,54 @@ class _ChannelCreateState extends State<ChannelCreate> {
                     Radio(
                       value: 1,
                       groupValue: channel_status,
+                      fillColor: MaterialStateColor.resolveWith(
+                          (states) => Colors.amber),
                       onChanged: (value) {
                         setState(() {
                           channel_status = value;
                         });
                       },
                     ),
-                    const Text('Public'),
+                    const Text(
+                      '公共',
+                      style: TextStyle(fontSize: 20),
+                    ),
                     const SizedBox(
                         width: 20), // Add spacing between the radio buttons
                     Radio(
                       value: 0,
                       groupValue: channel_status,
+                      fillColor: MaterialStateColor.resolveWith(
+                          (states) => Colors.amber),
                       onChanged: (value) {
                         setState(() {
                           channel_status = value;
                         });
                       },
                     ),
-                    const Text('Private'),
+                    const Text('プライベート', style: TextStyle(fontSize: 20)),
                   ],
                 ),
               ),
               Padding(
                 padding: const EdgeInsets.all(10.0),
                 child: TextFormField(
+                    cursorColor: Colors.black,
                     validator: (String? value) {
                       return value!.isEmpty ? 'Invalid channelName' : null;
                     },
                     controller: channelNameController,
                     decoration: InputDecoration(
+                      focusedBorder: const OutlineInputBorder(
+                        borderSide: BorderSide(
+                            color:
+                                Colors.amber), // Set your desired focus color
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                          vertical: 10, horizontal: 10),
                       border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(10)),
-                      labelText: 'channel name',
+                          borderRadius: BorderRadius.circular(5)),
+                      labelText: 'チャンネル名',
                     )),
               ),
               const SizedBox(height: 10.0),
@@ -128,10 +143,18 @@ class _ChannelCreateState extends State<ChannelCreate> {
                       );
                     }
                   },
-                  style: ElevatedButton.styleFrom(backgroundColor: Colors.blue),
+                  style: ElevatedButton.styleFrom(
+                    padding: const EdgeInsets.fromLTRB(40, 10, 40, 10),
+                    backgroundColor: Colors.black,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(5)),
+                  ),
                   child: const Text(
-                    "create",
-                    style: TextStyle(fontSize: 24.0, color: Colors.white),
+                    "作成",
+                    style: TextStyle(
+                        fontSize: 22,
+                        color: Colors.amber,
+                        fontWeight: FontWeight.bold),
                   ))
             ],
           ),
