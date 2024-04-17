@@ -152,7 +152,7 @@ class _ChannelCreateState extends State<ChannelCreate> {
                   child: const Text(
                     "作成",
                     style: TextStyle(
-                        fontSize: 22,
+                        fontSize: 18,
                         color: Colors.amber,
                         fontWeight: FontWeight.bold),
                   ))

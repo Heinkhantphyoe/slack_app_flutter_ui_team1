@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:slack_app_ui/pages/m_workspace/new.dart';
 import 'package:slack_app_ui/pages/sessions/new.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:lottie/lottie.dart';
+
 
 class Welcome extends StatefulWidget {
   const Welcome({super.key});
@@ -19,20 +22,22 @@ class _WelcomeState extends State<Welcome> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // Image.asset(
-            //   'assets/msg.png', // Replace 'image.png' with the path to your image file
-            //   width: 300, // Adjust width as needed
-            //   height: 400, // Adjust height as needed
-            //   fit: BoxFit.cover, // Adjust fit as needed
-            // ),
-            const Center(
-              child: Text(
-                'スラックアプリ',
-                style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black),
-              ),
+            Container(
+              width: 300,
+              height: 300,
+              child:Lottie.asset('assets/send.json',fit: BoxFit.fitWidth),
+            ),
+             Center(
+              child: Animate(
+                child: Text(
+                  'スラックアプリ',
+                  style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black),
+                )
+
+              )
             ),
             const Center(
               child: Text(
@@ -63,7 +68,7 @@ class _WelcomeState extends State<Welcome> {
               child: const Text(
                 'サインイン',
                 style: TextStyle(
-                    fontSize: 22,
+                    fontSize: 18,
                     color: Colors.white,
                     fontWeight: FontWeight.bold),
               ),
@@ -81,14 +86,14 @@ class _WelcomeState extends State<Welcome> {
                 );
               },
               style: TextButton.styleFrom(
-                  padding: const EdgeInsets.fromLTRB(11, 10, 11, 10),
+                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
                   backgroundColor: Colors.black,
                   shape: const RoundedRectangleBorder(
                       borderRadius: BorderRadius.all(Radius.circular(5)))),
               child: const Text(
                 'ワークスペース作成',
                 style: TextStyle(
-                    fontSize: 22,
+                    fontSize: 18,
                     color: Colors.white,
                     fontWeight: FontWeight.bold),
               ),

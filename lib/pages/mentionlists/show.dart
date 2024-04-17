@@ -130,7 +130,7 @@ class _MentionListsState extends State<MentionLists> {
                                   DateFormat('yyyy-MM-dd/ hh:mm a').format(
                                       DateTime.parse(tGroup['created_at'])),
                                   style: const TextStyle(
-                                    fontSize: 18,
+                                    fontSize: 16,
                                   ),
                                 ),
                               ),
@@ -252,7 +252,7 @@ class _MentionListsState extends State<MentionLists> {
                                       DateTime.parse(
                                           tGroupThread['created_at'])),
                                   style: const TextStyle(
-                                    fontSize: 18,
+                                    fontSize: 16,
                                   ),
                                 ),
                               ),

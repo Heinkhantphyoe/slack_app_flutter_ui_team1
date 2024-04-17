@@ -143,7 +143,7 @@ class _ThreadState extends State<Thread> {
                                           DateTime.parse(
                                               tDirect['created_at'])),
                                       style: const TextStyle(
-                                        fontSize: 18,
+                                        fontSize: 16,
                                       ),
                                     ),
                                   ),
@@ -246,7 +246,7 @@ class _ThreadState extends State<Thread> {
                                                 .format(DateTime.parse(
                                                     tThread['created_at'])),
                                             style: const TextStyle(
-                                              fontSize: 18,
+                                              fontSize: 16,
                                             ),
                                           ),
                                         ),
@@ -380,7 +380,7 @@ class _ThreadState extends State<Thread> {
                                   DateFormat('yyyy-MM-dd/ hh:mm a').format(
                                       DateTime.parse(tGroup['created_at'])),
                                   style: const TextStyle(
-                                    fontSize: 18,
+                                    fontSize: 16,
                                   ),
                                 ),
                               ),
@@ -483,7 +483,7 @@ class _ThreadState extends State<Thread> {
                                                     tGroupThread[
                                                         'created_at'])),
                                             style: const TextStyle(
-                                              fontSize: 18,
+                                              fontSize: 16,
                                             ),
                                           ),
                                         ),

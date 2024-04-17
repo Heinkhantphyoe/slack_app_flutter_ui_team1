@@ -298,7 +298,7 @@ class _ShowChannelState extends State<ShowChannel> {
                                     child: Container(
                                       child: Padding(
                                         padding: const EdgeInsets.only(
-                                            bottom: 10, left: 5),
+                                            bottom: 0, left: 5),
                                         child: FlutterMentions(
                                           onChanged: (value) {
                                             sendText = value;
@@ -380,8 +380,7 @@ class _ShowChannelState extends State<ShowChannel> {
                                   ),
                                   const SizedBox(width: 5.0),
                                   Padding(
-                                    padding: const EdgeInsets.only(
-                                        bottom: 10, left: 5),
+                                    padding: const EdgeInsets.symmetric(vertical: 10,horizontal: 10),
                                     child: ElevatedButton(
                                       style: ElevatedButton.styleFrom(
                                         padding: const EdgeInsets.fromLTRB(

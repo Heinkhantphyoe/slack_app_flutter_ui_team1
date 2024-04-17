@@ -94,7 +94,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 child: const Text(
                   'メンバー招待',
                   style: TextStyle(
-                      fontSize: 22,
+                      fontSize: 18,
                       color: Colors.amber,
                       fontWeight: FontWeight.bold),
                 ),

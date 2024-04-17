@@ -1,4 +1,4 @@
-import 'dart:convert';
+ import 'dart:convert';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -119,7 +119,7 @@ class _AllUnreadState extends State<AllUnread> {
                               DateFormat('yyyy-MM-dd/ hh:mm a').format(
                                   DateTime.parse(tDirect['created_at'])),
                               style: const TextStyle(
-                                fontSize: 18,
+                                fontSize: 15,
                               ),
                             ),
                           ),
@@ -207,7 +207,7 @@ class _AllUnreadState extends State<AllUnread> {
                               DateFormat('yyyy-MM-dd/ hh:mm a').format(
                                   DateTime.parse(tThread['created_at'])),
                               style: const TextStyle(
-                                fontSize: 18,
+                                fontSize: 16,
                               ),
                             ),
                           ),
@@ -297,7 +297,7 @@ class _AllUnreadState extends State<AllUnread> {
                                   DateFormat('yyyy-MM-dd/ hh:mm a').format(
                                       DateTime.parse(tGroup['created_at'])),
                                   style: const TextStyle(
-                                    fontSize: 18,
+                                    fontSize: 16,
                                   ),
                                 ),
                               ),

@@ -370,7 +370,7 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
       children: [
         Expanded(
           child: Padding(
-            padding: const EdgeInsets.only(bottom: 10, left: 5),
+            padding: const EdgeInsets.only(bottom: 5, left: 5),
             child: FlutterMentions(
               onChanged: (value) {
                 threadMsg = value;
@@ -426,7 +426,7 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
         ),
         const SizedBox(width: 5.0),
         Padding(
-          padding: const EdgeInsets.only(bottom: 10, right: 5),
+          padding: const EdgeInsets.only(bottom:5, right: 5),
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),

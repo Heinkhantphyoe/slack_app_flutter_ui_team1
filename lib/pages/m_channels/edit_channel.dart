@@ -160,7 +160,7 @@ class _EditChannelState extends State<EditChannel> {
                   child: const Text(
                     "更新",
                     style: TextStyle(
-                        fontSize: 22,
+                        fontSize: 18,
                         color: Colors.amber,
                         fontWeight: FontWeight.bold),
                   ))
