@@ -87,7 +87,10 @@ class _MemberInviteState extends State<MemberInvite> {
       _isTextBoxVisible = false;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Invitation sent successfully'),
+          content: Text(
+            '招待状が正常に送信されました',
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
         ),
       );
     } else {
@@ -145,7 +148,7 @@ class _MemberInviteState extends State<MemberInvite> {
             ),
             const Text(
               ' チャンネル名: ',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             PopupMenuButton(
               itemBuilder: (context) {
@@ -170,7 +173,7 @@ class _MemberInviteState extends State<MemberInvite> {
                 title: Text(
                   selectedItem ?? 'チャンネルを選択してください',
                   style: const TextStyle(
-                    fontSize: 18,
+                    fontSize: 16,
                   ),
                 ),
                 trailing: const Icon(Icons.arrow_drop_down),
@@ -181,7 +184,7 @@ class _MemberInviteState extends State<MemberInvite> {
             ),
             const Text(
               'メール',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(
               height: 5,
@@ -235,7 +238,7 @@ class _MemberInviteState extends State<MemberInvite> {
                 child: const Text(
                   '招待',
                   style: TextStyle(
-                      fontSize: 22,
+                      fontSize: 18,
                       color: Colors.amber,
                       fontWeight: FontWeight.bold),
                 ),

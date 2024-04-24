@@ -78,7 +78,7 @@ class _ChangePasswordState extends State<ChangePassword> {
                   padding: EdgeInsets.only(top: 20.0, bottom: 30.0),
                   child: Center(
                     child: Text(
-                      'パスワード変更',
+                      'パスワード更新',
                       style:
                           TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
                     ),
@@ -110,7 +110,7 @@ class _ChangePasswordState extends State<ChangePassword> {
                         const Text(
                           'メール',
                           style: TextStyle(
-                              fontSize: 20,
+                              fontSize: 18,
                               color: Colors.black,
                               fontWeight: FontWeight.bold),
                         ),
@@ -128,7 +128,7 @@ class _ChangePasswordState extends State<ChangePassword> {
                       const Text(
                         'パスワード',
                         style: TextStyle(
-                            fontSize: 20,
+                            fontSize: 18,
                             color: Colors.black,
                             fontWeight: FontWeight.bold),
                       ),
@@ -160,7 +160,7 @@ class _ChangePasswordState extends State<ChangePassword> {
                       const Text(
                         'パスワード確認',
                         style: TextStyle(
-                            fontSize: 20,
+                            fontSize: 18,
                             color: Colors.black,
                             fontWeight: FontWeight.bold),
                       ),
@@ -211,7 +211,7 @@ class _ChangePasswordState extends State<ChangePassword> {
                       child: const Text(
                         '更新',
                         style: TextStyle(
-                            fontSize: 20,
+                            fontSize: 18,
                             color: Colors.amber,
                             fontWeight: FontWeight.bold),
                       ),
@@ -232,8 +232,14 @@ void showSuccessDialog(BuildContext context) {
     context: context,
     builder: (BuildContext context) {
       return AlertDialog(
-        title: Text('Change Password Success'),
-        content: Text('Congratulations! Your password changing is successful.'),
+        backgroundColor: Colors.black,
+        content: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Text(
+            'おめでとう！パスワードの更新は成功しました。',
+            style: TextStyle(color: Colors.amber, fontWeight: FontWeight.bold),
+          ),
+        ),
         actions: [
           TextButton(
             onPressed: () {
@@ -247,7 +253,11 @@ void showSuccessDialog(BuildContext context) {
                           )),
                   (route) => false);
             },
-            child: Text('OK'),
+            child: Text(
+              'OK',
+              style:
+                  TextStyle(color: Colors.amber, fontWeight: FontWeight.bold),
+            ),
           ),
         ],
       );

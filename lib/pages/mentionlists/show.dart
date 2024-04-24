@@ -81,7 +81,7 @@ class _MentionListsState extends State<MentionLists> {
                     'グループメンションリスト',
                     style: TextStyle(
                         fontSize: 22,
-                        color: Colors.indigo,
+                        color: Colors.amber,
                         fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(
@@ -102,7 +102,7 @@ class _MentionListsState extends State<MentionLists> {
                             tGroup['channel_name'],
                             style: const TextStyle(
                                 fontSize: 22,
-                                color: Colors.indigo,
+                                color: Colors.amber,
                                 fontWeight: FontWeight.bold),
                           ),
                           Row(
@@ -165,7 +165,7 @@ class _MentionListsState extends State<MentionLists> {
                                     icon: const Icon(
                                       Icons.star,
                                       size: 25,
-                                      color: Colors.indigo,
+                                      color: Colors.amber,
                                     ),
                                   ),
                                 ),
@@ -201,7 +201,7 @@ class _MentionListsState extends State<MentionLists> {
                     'グループスレッドメンションリスト',
                     style: TextStyle(
                         fontSize: 22,
-                        color: Colors.indigo,
+                        color: Colors.amber,
                         fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(
@@ -223,7 +223,7 @@ class _MentionListsState extends State<MentionLists> {
                             tGroupThread['channel_name'],
                             style: const TextStyle(
                                 fontSize: 22,
-                                color: Colors.indigo,
+                                color: Colors.amber,
                                 fontWeight: FontWeight.bold),
                           ),
                           Row(

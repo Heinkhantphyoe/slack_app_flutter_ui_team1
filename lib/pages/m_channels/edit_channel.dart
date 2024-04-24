@@ -71,8 +71,8 @@ class _EditChannelState extends State<EditChannel> {
               const Padding(
                 padding: EdgeInsets.all(20.0),
                 child: Text(
-                  "チャンネル編集",
-                  style: TextStyle(fontSize: 30.0),
+                  "チャンネル更新",
+                  style: TextStyle(fontSize: 30.0, fontWeight: FontWeight.bold),
                 ),
               ),
               Padding(
@@ -92,7 +92,8 @@ class _EditChannelState extends State<EditChannel> {
                     ),
                     const Text(
                       '公共',
-                      style: TextStyle(fontSize: 20),
+                      style:
+                          TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(
                         width: 20), // Add spacing between the radio buttons
@@ -109,7 +110,8 @@ class _EditChannelState extends State<EditChannel> {
                     ),
                     const Text(
                       'プライベート',
-                      style: TextStyle(fontSize: 20),
+                      style:
+                          TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                     ),
                   ],
                 ),
@@ -119,7 +121,7 @@ class _EditChannelState extends State<EditChannel> {
                 child: TextFormField(
                     cursorColor: Colors.black,
                     validator: (String? value) {
-                      return value!.isEmpty ? '無効なチャンネル名です' : null;
+                      return value!.isEmpty ? 'チャンネル名を入力してください。' : null;
                     },
                     controller: channelNameController,
                     decoration: InputDecoration(
@@ -136,34 +138,62 @@ class _EditChannelState extends State<EditChannel> {
                     )),
               ),
               const SizedBox(height: 10.0),
-              ElevatedButton(
-                  onPressed: () async {
-                    if (_formKey.currentState!.validate()) {
-                      await editChannel(
-                          channelNameController.text, channel_status!);
-                      if (status == true) {
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  ElevatedButton(
+                      onPressed: () async {
+                        if (_formKey.currentState!.validate()) {
+                          await editChannel(
+                              channelNameController.text, channel_status!);
+                          if (status == true) {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => ShowChannel(
+                                      channelData: widget.channelData)),
+                            );
+                          }
+                        }
+                      },
+                      style: ElevatedButton.styleFrom(
+                        padding: const EdgeInsets.fromLTRB(40, 10, 40, 10),
+                        backgroundColor: Colors.black,
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(5)),
+                      ),
+                      child: const Text(
+                        "更新",
+                        style: TextStyle(
+                            fontSize: 18,
+                            color: Colors.amber,
+                            fontWeight: FontWeight.bold),
+                      )),
+                  SizedBox(width: 10),
+                  ElevatedButton(
+                      onPressed: () async {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
                               builder: (context) =>
                                   ShowChannel(channelData: widget.channelData)),
                         );
-                      }
-                    }
-                  },
-                  style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.fromLTRB(40, 10, 40, 10),
-                    backgroundColor: Colors.black,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(5)),
-                  ),
-                  child: const Text(
-                    "更新",
-                    style: TextStyle(
-                        fontSize: 18,
-                        color: Colors.amber,
-                        fontWeight: FontWeight.bold),
-                  ))
+                      },
+                      style: ElevatedButton.styleFrom(
+                        padding: const EdgeInsets.fromLTRB(40, 10, 40, 10),
+                        backgroundColor: Colors.black,
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(5)),
+                      ),
+                      child: const Text(
+                        "戻る",
+                        style: TextStyle(
+                            fontSize: 18,
+                            color: Colors.amber,
+                            fontWeight: FontWeight.bold),
+                      ))
+                ],
+              ),
             ],
           ),
         ));

@@ -86,7 +86,8 @@ class _ChannelCreateState extends State<ChannelCreate> {
                     ),
                     const Text(
                       '公共',
-                      style: TextStyle(fontSize: 20),
+                      style:
+                          TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(
                         width: 20), // Add spacing between the radio buttons
@@ -101,7 +102,9 @@ class _ChannelCreateState extends State<ChannelCreate> {
                         });
                       },
                     ),
-                    const Text('プライベート', style: TextStyle(fontSize: 20)),
+                    const Text('プライベート',
+                        style: TextStyle(
+                            fontSize: 18, fontWeight: FontWeight.bold)),
                   ],
                 ),
               ),
@@ -110,7 +113,7 @@ class _ChannelCreateState extends State<ChannelCreate> {
                 child: TextFormField(
                     cursorColor: Colors.black,
                     validator: (String? value) {
-                      return value!.isEmpty ? 'Invalid channelName' : null;
+                      return value!.isEmpty ? 'チャネル名を入力してください。' : null;
                     },
                     controller: channelNameController,
                     decoration: InputDecoration(

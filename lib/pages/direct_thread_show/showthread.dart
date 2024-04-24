@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
@@ -57,17 +59,23 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
   int? s_user_id;
   String directMsg = "";
   String directMsgDate = "";
+  Timer? timer;
 
   // Map<String,dynamic>? t_direct;
 
   @override
   void initState() {
     super.initState();
-    _fetchDirectThreadMsg(widget.id);
+    timer = Timer.periodic(
+        Duration(seconds: 2),
+        (Timer t) => setState(() {
+              _fetchDirectThreadMsg(widget.id);
+            }));
   }
 
   @override
   void dispose() {
+    timer?.cancel();
     super.dispose();
   }
 
@@ -85,17 +93,17 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
       },
     );
     if (response.statusCode == 200) {
-      setState(() {
-        final data = jsonDecode(response.body);
-        s_user_name = data['s_user']['name'];
-        t_direct_msg = data['t_direct_message'];
-        t_direct_thread = data['t_direct_threads'];
-        t_direct_star_thread_msgids = data['t_direct_star_thread_msgids'];
-        send_user_name = data['send_user']["name"];
-        directMsg = data['t_direct_message']["directmsg"];
-        directMsgDate = DateFormat('yyyy-MM-dd hh:m a')
-            .format(DateTime.parse(t_direct_msg['created_at'].toString()));
-      });
+      //setState(() {
+      final data = jsonDecode(response.body);
+      s_user_name = data['s_user']['name'];
+      t_direct_msg = data['t_direct_message'];
+      t_direct_thread = data['t_direct_threads'];
+      t_direct_star_thread_msgids = data['t_direct_star_thread_msgids'];
+      send_user_name = data['send_user']["name"];
+      directMsg = data['t_direct_message']["directmsg"];
+      directMsgDate = DateFormat('yyyy-MM-dd hh:m a')
+          .format(DateTime.parse(t_direct_msg['created_at'].toString()));
+      // });
     } else {
       throw Exception("Failed to load data");
     }
@@ -116,15 +124,15 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
           'Content-Type': 'application/json; charset=UTF-8',
         },
       );
-      if (response.statusCode == 200) {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-              builder: (context) => DirectThreadShow(id: sDirectMessageId)),
-        );
-      } else {
-        throw Exception('Failed to delete data');
-      }
+      // if (response.statusCode == 200) {
+      //   Navigator.push(
+      //     context,
+      //     MaterialPageRoute(
+      //         builder: (context) => DirectThreadShow(id: sDirectMessageId)),
+      //   );
+      // } else {
+      //   throw Exception('Failed to delete data');
+      // }
     } catch (error) {
       print(error);
     }
@@ -147,17 +155,17 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
           body: jsonEncode(<String, dynamic>{
             't_direct_message_id': tDirectMessageId,
           }));
-      if (response.statusCode == 200) {
-        setState(() {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (context) => DirectThreadShow(id: tDirectMessageId)),
-          );
-        });
-      } else {
-        throw Exception('Failed to star message');
-      }
+      // if (response.statusCode == 200) {
+      //   setState(() {
+      //     Navigator.push(
+      //       context,
+      //       MaterialPageRoute(
+      //           builder: (context) => DirectThreadShow(id: tDirectMessageId)),
+      //     );
+      //   });
+      // } else {
+      //   throw Exception('Failed to star message');
+      // }
     } catch (error) {
       print(error);
     }
@@ -180,17 +188,17 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
           body: jsonEncode(<String, dynamic>{
             't_direct_message_id': tDirectMessageId,
           }));
-      if (response.statusCode == 200) {
-        setState(() {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (context) => DirectThreadShow(id: tDirectMessageId)),
-          );
-        });
-      } else {
-        throw Exception('Failed to unstar message');
-      }
+      // if (response.statusCode == 200) {
+      //   setState(() {
+      //     Navigator.push(
+      //       context,
+      //       MaterialPageRoute(
+      //           builder: (context) => DirectThreadShow(id: tDirectMessageId)),
+      //     );
+      //   });
+      // } else {
+      //   throw Exception('Failed to unstar message');
+      // }
     } catch (error) {
       print(error);
     }
@@ -526,7 +534,7 @@ class _SendDirectThreadMessageState extends State<SendDirectThreadMessage> {
             child: const Text(
               '送信',
               style: TextStyle(
-                  fontSize: 20,
+                  fontSize: 18,
                   color: Colors.amber,
                   fontWeight: FontWeight.bold),
             ),

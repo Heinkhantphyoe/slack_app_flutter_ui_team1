@@ -62,7 +62,7 @@ class _LoginState extends State<Login> {
         title: const Text(
           'スラックアプリ',
           style: TextStyle(
-              fontSize: 30, color: Colors.amber, fontWeight: FontWeight.bold),
+              fontSize: 18, color: Colors.amber, fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
         backgroundColor: Colors.black,
@@ -195,7 +195,7 @@ class _LoginState extends State<Login> {
                   child: const Text(
                     'ログイン',
                     style: TextStyle(
-                        fontSize: 22,
+                        fontSize: 18,
                         color: Colors.amber,
                         fontWeight: FontWeight.bold),
                   ),

@@ -78,7 +78,7 @@ class _StarListsState extends State<StarLists> {
                   'ダイレクトスターリスト',
                   style: TextStyle(
                       fontSize: 22,
-                      color: Colors.indigo,
+                      color: Colors.amber,
                       fontWeight: FontWeight.bold),
                 ),
               ],
@@ -179,7 +179,7 @@ class _StarListsState extends State<StarLists> {
               'ダイレクトスレッドのスターリスト',
               style: TextStyle(
                   fontSize: 22,
-                  color: Colors.indigo,
+                  color: Colors.amber,
                   fontWeight: FontWeight.bold),
             ),
           ),
@@ -278,7 +278,7 @@ class _StarListsState extends State<StarLists> {
               'グループスターリスト',
               style: TextStyle(
                   fontSize: 22,
-                  color: Colors.indigo,
+                  color: Colors.amber,
                   fontWeight: FontWeight.bold),
             ),
           ),
@@ -377,7 +377,7 @@ class _StarListsState extends State<StarLists> {
               'グループスレッドのスターリスト',
               style: TextStyle(
                   fontSize: 22,
-                  color: Colors.indigo,
+                  color: Colors.amber,
                   fontWeight: FontWeight.bold),
             ),
           ),

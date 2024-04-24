@@ -102,7 +102,7 @@ class _UserManageState extends State<UserManage> {
             child: Center(
               child: Container(
                 child: const Text(
-                  'User Manage',
+                  'ユーザー管理',
                   style: TextStyle(
                     fontSize: 30,
                     fontWeight: FontWeight.bold,
@@ -177,6 +177,7 @@ class _UserManageState extends State<UserManage> {
                                             child: Text(
                                               '-',
                                               style: TextStyle(
+                                                color: Colors.amber,
                                                 fontWeight: FontWeight.bold,
                                                 fontSize: 25,
                                               ),
@@ -188,20 +189,17 @@ class _UserManageState extends State<UserManage> {
                                   ),
                                   Row(
                                     children: [
-                                      SizedBox(
-                                        width: 250,
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              adminActive['email'],
-                                              style: TextStyle(
-                                                fontSize: 16,
-                                              ),
+                                      Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            adminActive['email'],
+                                            style: TextStyle(
+                                              fontSize: 16,
                                             ),
-                                          ],
-                                        ),
+                                          ),
+                                        ],
                                       ),
                                     ],
                                   ),
@@ -264,10 +262,8 @@ class _UserManageState extends State<UserManage> {
                                             child: Text(
                                               '解除',
                                               style: TextStyle(
-                                                decoration:
-                                                    TextDecoration.underline,
-                                                decorationThickness: 2,
-                                                fontSize: 20,
+                                                color: Colors.red,
+                                                fontSize: 18,
                                                 fontWeight: FontWeight.bold,
                                               ),
                                             ),
@@ -278,20 +274,17 @@ class _UserManageState extends State<UserManage> {
                                   ),
                                   Row(
                                     children: [
-                                      SizedBox(
-                                        width: 250,
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              userActive['email'],
-                                              style: TextStyle(
-                                                fontSize: 16,
-                                              ),
+                                      Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            userActive['email'],
+                                            style: TextStyle(
+                                              fontSize: 16,
                                             ),
-                                          ],
-                                        ),
+                                          ),
+                                        ],
                                       ),
                                     ],
                                   ),
@@ -355,10 +348,8 @@ class _UserManageState extends State<UserManage> {
                                             child: Text(
                                               '有効',
                                               style: TextStyle(
-                                                decoration:
-                                                    TextDecoration.underline,
-                                                decorationThickness: 2,
-                                                fontSize: 20,
+                                                color: Colors.amber,
+                                                fontSize: 18,
                                                 fontWeight: FontWeight.bold,
                                               ),
                                             ),

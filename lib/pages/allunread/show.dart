@@ -1,4 +1,4 @@
- import 'dart:convert';
+import 'dart:convert';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -77,7 +77,7 @@ class _AllUnreadState extends State<AllUnread> {
                   'ダイレクトの未読メッセージ',
                   style: TextStyle(
                       fontSize: 22,
-                      color: Colors.indigo,
+                      color: Colors.amber,
                       fontWeight: FontWeight.bold),
                 ),
               ],
@@ -167,7 +167,7 @@ class _AllUnreadState extends State<AllUnread> {
               '直接の未読スレッド',
               style: TextStyle(
                   fontSize: 22,
-                  color: Colors.indigo,
+                  color: Colors.amber,
                   fontWeight: FontWeight.bold),
             ),
           ),
@@ -255,7 +255,7 @@ class _AllUnreadState extends State<AllUnread> {
               'グループ未読メッセージ',
               style: TextStyle(
                   fontSize: 22,
-                  color: Colors.indigo,
+                  color: Colors.amber,
                   fontWeight: FontWeight.bold),
             ),
           ),

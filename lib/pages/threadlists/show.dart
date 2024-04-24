@@ -89,7 +89,7 @@ class _ThreadState extends State<Thread> {
                     '直接スレッドリスト',
                     style: TextStyle(
                         fontSize: 22,
-                        color: Colors.indigo,
+                        color: Colors.amber,
                         fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(
@@ -114,7 +114,7 @@ class _ThreadState extends State<Thread> {
                                 tDirect['name'],
                                 style: const TextStyle(
                                     fontSize: 22,
-                                    color: Colors.indigo,
+                                    color: Colors.amber,
                                     fontWeight: FontWeight.bold),
                               ),
                               Row(
@@ -208,7 +208,7 @@ class _ThreadState extends State<Thread> {
                             '返信',
                             style: TextStyle(
                                 fontSize: 22,
-                                color: Colors.indigo,
+                                color: Colors.amber,
                                 fontWeight: FontWeight.bold),
                           ),
                           Column(
@@ -329,7 +329,7 @@ class _ThreadState extends State<Thread> {
                     'グループスレッドリスト',
                     style: TextStyle(
                         fontSize: 22,
-                        color: Colors.indigo,
+                        color: Colors.amber,
                         fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(
@@ -351,7 +351,7 @@ class _ThreadState extends State<Thread> {
                             tGroup['channel_name'],
                             style: const TextStyle(
                                 fontSize: 22,
-                                color: Colors.indigo,
+                                color: Colors.amber,
                                 fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(height: 10),
@@ -441,7 +441,7 @@ class _ThreadState extends State<Thread> {
                             '返信',
                             style: TextStyle(
                                 fontSize: 22,
-                                color: Colors.indigo,
+                                color: Colors.amber,
                                 fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(

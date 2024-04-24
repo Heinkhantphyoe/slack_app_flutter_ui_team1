@@ -1,5 +1,6 @@
 // ignore_for_file: avoid_unnecessary_containers
 
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -36,13 +37,14 @@ class _ShowChannelState extends State<ShowChannel> {
   int channelId = 0;
   dynamic channelData = [];
   dynamic channelUsersLists = [];
-  List<Map<String, dynamic>> channelUsers = [];
   int? user_id;
   int? workspace_id;
   String? token = "";
   dynamic mChannelIds = [];
   bool isLoading = true;
   List<String> mentionedNameList = [];
+  Timer? timer;
+  int? r_group_size;
 
   Future<void> fetchData() async {
     token = await SharedPrefUtils.getStr("token");
@@ -60,9 +62,9 @@ class _ShowChannelState extends State<ShowChannel> {
     final dynamic body = json.decode(response.body);
 
     if (response.statusCode == 200) {
-      setState(() {
-        mChannelIds = body["m_channelsids"];
-      });
+      // setState(() {
+      mChannelIds = body["m_channelsids"];
+      // });
     }
   }
 
@@ -70,9 +72,11 @@ class _ShowChannelState extends State<ShowChannel> {
     token = await SharedPrefUtils.getStr("token");
     user_id = await SharedPrefUtils.getInt("userid");
     workspace_id = await SharedPrefUtils.getInt("workspaceid");
+    r_group_size = await SharedPrefUtils.getInt("rgroupsize");
+
     final response = await http.get(
       Uri.parse(
-          "https://slackapi-team1.onrender.com/m_channels/channelshow?id=${widget.channelData["id"]}&user_id=$user_id&workspace_id=$workspace_id"),
+          "https://slackapi-team1.onrender.com/m_channels/channelshow?id=${widget.channelData["id"]}&user_id=$user_id&workspace_id=$workspace_id&r_group_size=$r_group_size"),
       headers: {
         'Authorization': 'Bearer $token',
         'Content-Type': 'application/json; charset=UTF-8',
@@ -80,87 +84,78 @@ class _ShowChannelState extends State<ShowChannel> {
     );
     final dynamic data = json.decode(response.body);
     if (response.statusCode == 200) {
-      setState(() {
-        isLoading = false;
-        userCount = data["retrieveGroupMessage"]["u_count"];
-        tGroupMessageDates =
-            data["retrieveGroupMessage"]["t_group_message_dates"];
-        tGroupMessageDatesSizes =
-            data["retrieveGroupMessage"]["t_group_message_datesize"];
-        tGroupMessage = data["retrieveGroupMessage"]["t_group_messages"];
-        channelId = data["retrieveGroupMessage"]["s_channel"]["id"];
-        channelData = data["retrieveGroupMessage"]["s_channel"];
-        tGroupStarMsgids = data["retrieveGroupMessage"]["t_group_star_msgids"];
-        channelUsersLists = data["retrieveGroupMessage"]["m_channel_users"];
-        for (var user in channelUsersLists) {
-          channelUsers
-              .add({"id": user["id"].toString(), "display": user["name"]});
-        }
-      });
+      // setState(() {
+      isLoading = false;
+      userCount = data["retrieveGroupMessage"]["u_count"];
+      tGroupMessageDates =
+          data["retrieveGroupMessage"]["t_group_message_dates"];
+      tGroupMessageDatesSizes =
+          data["retrieveGroupMessage"]["t_group_message_datesize"];
+      tGroupMessage = data["retrieveGroupMessage"]["t_group_messages"];
+      channelId = data["retrieveGroupMessage"]["s_channel"]["id"];
+      channelData = data["retrieveGroupMessage"]["s_channel"];
+      tGroupStarMsgids = data["retrieveGroupMessage"]["t_group_star_msgids"];
+      channelUsersLists = data["retrieveGroupMessage"]["m_channel_users"];
+
+      // });
     }
   }
 
-  Future sendGroupMessage(String message, int channelId) async {
-    String? token;
-    int? userId;
-    int? workspaceId;
-
+  Future<void> _refreshGroupMessages() async {
+    r_group_size = await SharedPrefUtils.getInt("rgroupsize");
     token = await SharedPrefUtils.getStr("token");
-    userId = await SharedPrefUtils.getInt("userid");
-    workspaceId = await SharedPrefUtils.getInt("workspaceid");
-    // List sendMessageWords = message.split(" ");
 
-    // for (var word in sendMessageWords) {
-    //   if (word.startsWith("@")) {
-    //     mentionedNameList.add(word);
-    //   }
-    // }
-
-    if (message.isEmpty) {
-      return;
-    } else {
-      final response = await http.post(
-          Uri.parse("https://slackapi-team1.onrender.com/groupmsg"),
-          headers: <String, String>{
+    try {
+      final response = await http.get(
+          Uri.parse(
+              "https://slackapi-team1.onrender.com/refresh_group?r_group_size=$r_group_size"),
+          headers: {
             'Authorization': 'Bearer $token',
             'Content-Type': 'application/json; charset=UTF-8',
-          },
-          body: jsonEncode(<String, dynamic>{
-            'message': message,
-            'workspace_id': workspaceId,
-            'user_id': userId,
-            's_channel_id': channelId,
-            'mention_name': mentionedNameList
-          }));
-      setState(() {
-        if (response.statusCode == 200) {
-          status = true;
-        }
-      });
+          });
+      if (response.statusCode == 200) {
+        setState(() {
+          final data = jsonDecode(response.body);
+          SharedPrefUtils.saveInt("rgroupsize", data);
+          retrieveGroupMessage();
+          // s_user_name = data['refresh_direct']['s_user']['name'];
+          // t_direct_msg = data['refresh_direct']['t_direct_messages'];
+          // t_direct_star_msgids = data['refresh_direct']['t_direct_star_msgids'];
+          // if (showLastTen) {
+          //   t_direct_msg = t_direct_msg.reversed.take(10).toList(); // Reversed
+          // } else {
+          //   t_direct_msg = t_direct_msg.reversed.toList(); // Unreversed
+          // }
+          // showLastTen = !showLastTen; // Toggle showLastTen state
+        });
+      } else {
+        throw Exception("Failed to refresh group messages");
+      }
+    } catch (error) {
+      print(error);
     }
   }
 
   @override
   void initState() {
     super.initState();
-    retrieveGroupMessage();
     fetchData();
+    timer = Timer.periodic(
+        Duration(seconds: 2),
+        (Timer t) => setState(() {
+              retrieveGroupMessage();
+            }));
+  }
+
+  @override
+  void dispose() {
+    print("#####");
+    timer?.cancel();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    String sendText = "";
-    GlobalKey<FlutterMentionsState> key = GlobalKey<FlutterMentionsState>();
-
-    void handleMentionAdd(Map<String, dynamic> mentionData) {
-      // Extract relevant information from mentionData
-      //final String mentionId = mentionData['id'];
-      //final String mentionDisplay = mentionData['display'];
-
-      // Handle the mention as needed (e.g., add it to a list, update UI, etc.)
-      mentionedNameList.add(mentionData['display']);
-    }
-
     return Scaffold(
       appBar: MyAppBarWidget(),
       drawer: const Leftpannel(),
@@ -187,12 +182,12 @@ class _ShowChannelState extends State<ShowChannel> {
                       const SizedBox(width: 10.0),
                       TextButton.icon(
                         onPressed: () {
-                          Navigator.pushAndRemoveUntil(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) =>
-                                      ChannelUsers(channelData: channelData)),
-                              (route) => false);
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) =>
+                                    ChannelUsers(channelData: channelData)),
+                          );
                         },
                         icon: const Icon(Icons.people, color: Colors.amber),
                         label: Text(userCount.toString(),
@@ -205,12 +200,12 @@ class _ShowChannelState extends State<ShowChannel> {
                           if (mChannelIds.contains(channelId))
                             IconButton(
                                 onPressed: () {
-                                  Navigator.pushAndRemoveUntil(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) => EditChannel(
-                                              channelData: widget.channelData)),
-                                      (route) => false);
+                                  Navigator.pushReplacement(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) => EditChannel(
+                                            channelData: widget.channelData)),
+                                  );
                                 },
                                 icon: const Icon(
                                   Icons.edit,
@@ -219,6 +214,7 @@ class _ShowChannelState extends State<ShowChannel> {
                           if (mChannelIds.contains(channelId))
                             IconButton(
                                 onPressed: () {
+                                  timer?.cancel();
                                   showDialog<String>(
                                     context: context,
                                     builder: (BuildContext context) =>
@@ -244,16 +240,17 @@ class _ShowChannelState extends State<ShowChannel> {
                                         ),
                                         TextButton(
                                           onPressed: () {
+                                            timer?.cancel();
                                             deleteChannel(
                                                 widget.channelData["id"]);
-                                            Navigator.pushAndRemoveUntil(
-                                                context,
-                                                MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        MyHomePage(
-                                                          title: 'SLACK APP',
-                                                        )),
-                                                (route) => false);
+                                            Navigator.pushReplacement(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      MyHomePage(
+                                                        title: 'SLACK APP',
+                                                      )),
+                                            );
                                           },
                                           child: const Text(
                                             'はい',
@@ -276,6 +273,31 @@ class _ShowChannelState extends State<ShowChannel> {
                   ),
                 ),
                 const SizedBox(height: 15.0),
+                Row(
+                  children: [
+                    IconButton(
+                      onPressed: () {
+                        // Load more items when the button is clicked
+                        setState(() {
+                          // _refreshDirectMessages();
+                          if (r_group_size! > tGroupMessage.length) {
+                            SharedPrefUtils.saveInt("rgroupsize", 0);
+                          }
+                          _refreshGroupMessages();
+                        });
+                      },
+                      icon: const Icon(
+                        Icons.refresh,
+                        size: 28,
+                        color: Color.fromARGB(255, 48, 47, 47),
+                      ),
+                    ),
+                    const Text(
+                      'もっと読み込む',
+                      style: TextStyle(fontSize: 22, color: Colors.black),
+                    ),
+                  ],
+                ),
                 Expanded(
                     flex: 3,
                     child: showMessages(
@@ -288,160 +310,11 @@ class _ShowChannelState extends State<ShowChannel> {
                         channelData)),
                 isLoading
                     ? const Text("")
-                    : Card(
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(15)),
-                        child: mChannelIds.contains(channelId)
-                            ? Row(
-                                children: [
-                                  Expanded(
-                                    child: Container(
-                                      child: Padding(
-                                        padding: const EdgeInsets.only(
-                                            bottom: 0, left: 5),
-                                        child: FlutterMentions(
-                                          onChanged: (value) {
-                                            sendText = value;
-                                          },
-                                          onMentionAdd: handleMentionAdd,
-                                          key: key,
-                                          suggestionPosition:
-                                              SuggestionPosition.Top,
-                                          maxLines: 1,
-                                          minLines: 1,
-                                          suggestionListDecoration:
-                                              BoxDecoration(
-                                            color: Colors
-                                                .white, // Background color
-                                            borderRadius: BorderRadius.circular(
-                                                10.0), // Border radius
-                                            boxShadow: [
-                                              BoxShadow(
-                                                  color: Colors.grey
-                                                      .withOpacity(0.2),
-                                                  blurRadius: 5.0)
-                                            ], // Shadow
-                                          ),
-                                          decoration: const InputDecoration(
-                                              focusedBorder: OutlineInputBorder(
-                                                borderSide: BorderSide(
-                                                    color: Colors
-                                                        .amber), // Set your desired focus color
-                                              ),
-                                              enabledBorder: OutlineInputBorder(
-                                                  borderSide: BorderSide(
-                                                      color: Colors.amber)),
-                                              contentPadding:
-                                                  EdgeInsets.symmetric(
-                                                      vertical: 10,
-                                                      horizontal: 10),
-                                              hintText: 'メッセージ',
-                                              border: OutlineInputBorder()),
-                                          mentions: [
-                                            Mention(
-                                                trigger: '@',
-                                                style: const TextStyle(
-                                                  color: Colors.amber,
-                                                ),
-                                                data: channelUsers,
-                                                matchAll: false,
-                                                suggestionBuilder: (data) {
-                                                  return Padding(
-                                                    padding: const EdgeInsets
-                                                        .fromLTRB(20, 0, 0, 0),
-                                                    child: Container(
-                                                      padding:
-                                                          const EdgeInsets.all(
-                                                              10.0),
-                                                      child: Row(
-                                                        children: <Widget>[
-                                                          const SizedBox(
-                                                            width: 20.0,
-                                                          ),
-                                                          Column(
-                                                            children: <Widget>[
-                                                              Text(
-                                                                data['display'],
-                                                                style: const TextStyle(
-                                                                    fontSize:
-                                                                        20.0),
-                                                              ),
-                                                            ],
-                                                          )
-                                                        ],
-                                                      ),
-                                                    ),
-                                                  );
-                                                }),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 5.0),
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(vertical: 10,horizontal: 10),
-                                    child: ElevatedButton(
-                                      style: ElevatedButton.styleFrom(
-                                        padding: const EdgeInsets.fromLTRB(
-                                            20, 10, 20, 10),
-                                        backgroundColor: Colors.black,
-                                        shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(5)),
-                                      ),
-                                      onPressed: () async {
-                                        await sendGroupMessage(
-                                            sendText, channelId);
-                                        if (status == true) {
-                                          Navigator.pushAndRemoveUntil(
-                                              context,
-                                              MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      ShowChannel(
-                                                          channelData:
-                                                              channelData)),
-                                              (route) => false);
-                                        }
-                                      },
-                                      child: const Text(
-                                        "送信",
-                                        style: TextStyle(
-                                            fontSize: 20,
-                                            color: Colors.amber,
-                                            fontWeight: FontWeight.bold),
-                                      ),
-                                    ),
-                                  )
-                                ],
-                              )
-                            : ElevatedButton(
-                                onPressed: () async {
-                                  await channelJoin(channelId);
-                                  if (status == true) {
-                                    Navigator.pushAndRemoveUntil(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) => ShowChannel(
-                                                channelData: channelData)),
-                                        (route) => false);
-                                  }
-                                },
-                                style: ElevatedButton.styleFrom(
-                                  padding:
-                                      const EdgeInsets.fromLTRB(40, 10, 40, 10),
-                                  backgroundColor: Colors.black,
-                                  shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(5)),
-                                ),
-                                child: const Text(
-                                  "参加",
-                                  style: TextStyle(
-                                      fontSize: 22,
-                                      color: Colors.amber,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                              ))
+                    : sendGroupMessageInput(
+                        mChannelIds: mChannelIds,
+                        channelId: channelId,
+                        channelData: channelData,
+                        channelUsersLists: channelUsersLists)
               ],
             ),
     );
@@ -484,9 +357,9 @@ Future createStar(int msgId) async {
         'user_id': userId,
       }));
 
-  if (response.statusCode == 201) {
-    status = true;
-  }
+  // if (response.statusCode == 201) {
+  //   status = true;
+  // }
 }
 
 Future destroyStar(int msgId) async {
@@ -504,9 +377,9 @@ Future destroyStar(int msgId) async {
         'msgid': msgId,
         'user_id': userId,
       }));
-  if (response.statusCode == 200) {
-    status = true;
-  }
+  // if (response.statusCode == 200) {
+  //   status = true;
+  // }
 }
 
 Future deleteGroupMessage(int msgId, int channelId) async {
@@ -526,15 +399,15 @@ Future deleteGroupMessage(int msgId, int channelId) async {
         'channel_id': channelId
       }));
 
-  if (request.statusCode == 200) {
-    status = true;
-  }
+  // if (request.statusCode == 200) {
+  //   status = true;
+  // }
 }
 
 Future deleteChannel(int channelId) async {
   String? token;
   token = await SharedPrefUtils.getStr("token");
-  await http.post(
+  final response = await http.post(
       Uri.parse("https://slackapi-team1.onrender.com/delete_channel"),
       headers: <String, String>{
         'Authorization': 'Bearer $token',
@@ -554,13 +427,13 @@ Widget showMessages(
   ScrollController groupMessageDateScroller = ScrollController();
   ScrollController groupMessageScroller = ScrollController();
 
-  SchedulerBinding.instance.addPostFrameCallback((_) {
-    groupMessageDateScroller.animateTo(
-      groupMessageDateScroller.position.maxScrollExtent,
-      duration: const Duration(milliseconds: 1000),
-      curve: Curves.linear,
-    );
-  });
+  // SchedulerBinding.instance.addPostFrameCallback((_) {
+  //   groupMessageDateScroller.animateTo(
+  //     groupMessageDateScroller.position.maxScrollExtent,
+  //     duration: const Duration(milliseconds: 1000),
+  //     curve: Curves.linear,
+  //   );
+  // });
 
   return Scrollbar(
     child: ListView.builder(
@@ -641,7 +514,7 @@ Widget showMessages(
                               children: [
                                 IconButton(
                                   onPressed: () {
-                                    Navigator.push(
+                                    Navigator.pushReplacement(
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) => ShowGroupThread(
@@ -662,16 +535,16 @@ Widget showMessages(
                                       onPressed: () async {
                                         await destroyStar(
                                             tGroupMessage[index]["id"]);
-                                        if (status == true) {
-                                          Navigator.pushAndRemoveUntil(
-                                              context,
-                                              MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      ShowChannel(
-                                                          channelData:
-                                                              channelData)),
-                                              (route) => false);
-                                        }
+                                        // if (status == true) {
+                                        //   Navigator.pushAndRemoveUntil(
+                                        //       context,
+                                        //       MaterialPageRoute(
+                                        //           builder: (context) =>
+                                        //               ShowChannel(
+                                        //                   channelData:
+                                        //                       channelData)),
+                                        //       (route) => false);
+                                        // }
                                       },
                                       icon: const Icon(Icons.star,
                                           color: Colors.amber))
@@ -680,16 +553,16 @@ Widget showMessages(
                                       onPressed: () async {
                                         await createStar(
                                             tGroupMessage[index]["id"]);
-                                        if (status == true) {
-                                          Navigator.pushAndRemoveUntil(
-                                              context,
-                                              MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      ShowChannel(
-                                                          channelData:
-                                                              channelData)),
-                                              (route) => false);
-                                        }
+                                        // if (status == true) {
+                                        //   Navigator.pushAndRemoveUntil(
+                                        //       context,
+                                        //       MaterialPageRoute(
+                                        //           builder: (context) =>
+                                        //               ShowChannel(
+                                        //                   channelData:
+                                        //                       channelData)),
+                                        //       (route) => false);
+                                        // }
                                       },
                                       icon: const Icon(Icons.star_outline,
                                           color: Colors.amber)),
@@ -698,14 +571,14 @@ Widget showMessages(
                                     await deleteGroupMessage(
                                         tGroupMessage[index]["id"],
                                         channelData["id"]);
-                                    if (status == true) {
-                                      Navigator.pushAndRemoveUntil(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (context) => ShowChannel(
-                                                  channelData: channelData)),
-                                          (route) => false);
-                                    }
+                                    // if (status == true) {
+                                    //   Navigator.pushAndRemoveUntil(
+                                    //       context,
+                                    //       MaterialPageRoute(
+                                    //           builder: (context) => ShowChannel(
+                                    //               channelData: channelData)),
+                                    //       (route) => false);
+                                    // }
                                   },
                                   icon: const Icon(
                                     Icons.delete_outline,
@@ -732,10 +605,226 @@ Widget showMessages(
                 ),
               ],
             )
-          else
-            const Text("Error"),
         ],
       ),
     ),
   );
+}
+
+class sendGroupMessageInput extends StatefulWidget {
+  sendGroupMessageInput(
+      {super.key,
+      required this.mChannelIds,
+      required this.channelId,
+      required this.channelData,
+      required this.channelUsersLists});
+
+  dynamic mChannelIds;
+  int channelId;
+  dynamic channelData;
+  dynamic channelUsersLists;
+  List<Map<String, dynamic>> channelUsers = [];
+
+  @override
+  State<sendGroupMessageInput> createState() => _sendGroupMessageInputState();
+}
+
+class _sendGroupMessageInputState extends State<sendGroupMessageInput> {
+  String sendText = "";
+  GlobalKey<FlutterMentionsState> key = GlobalKey<FlutterMentionsState>();
+  List<String> mentionedNameList = [];
+
+  void handleMentionAdd(Map<String, dynamic> mentionData) {
+    // Extract relevant information from mentionData
+    //final String mentionId = mentionData['id'];
+    //final String mentionDisplay = mentionData['display'];
+
+    // Handle the mention as needed (e.g., add it to a list, update UI, etc.)
+    mentionedNameList.add(mentionData['display']);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    for (var user in widget.channelUsersLists) {
+      widget.channelUsers
+          .add({"id": user["id"].toString(), "display": user["name"]});
+    }
+    return Card(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+        child: widget.mChannelIds.contains(widget.channelId)
+            ? Row(
+                children: [
+                  Expanded(
+                    child: Container(
+                      child: Padding(
+                        padding: const EdgeInsets.only(bottom: 0, left: 5),
+                        child: FlutterMentions(
+                          onChanged: (value) {
+                            sendText = value;
+                          },
+                          onMentionAdd: handleMentionAdd,
+                          key: key,
+                          suggestionPosition: SuggestionPosition.Top,
+                          maxLines: 1,
+                          minLines: 1,
+                          suggestionListDecoration: BoxDecoration(
+                            color: Colors.white, // Background color
+                            borderRadius:
+                                BorderRadius.circular(10.0), // Border radius
+                            boxShadow: [
+                              BoxShadow(
+                                  color: Colors.grey.withOpacity(0.2),
+                                  blurRadius: 5.0)
+                            ], // Shadow
+                          ),
+                          decoration: const InputDecoration(
+                              focusedBorder: OutlineInputBorder(
+                                borderSide: BorderSide(
+                                    color: Colors
+                                        .amber), // Set your desired focus color
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(color: Colors.amber)),
+                              contentPadding: EdgeInsets.symmetric(
+                                  vertical: 10, horizontal: 10),
+                              hintText: 'メッセージ',
+                              border: OutlineInputBorder()),
+                          mentions: [
+                            Mention(
+                                trigger: '@',
+                                style: const TextStyle(
+                                  color: Colors.amber,
+                                ),
+                                data: widget.channelUsers,
+                                matchAll: false,
+                                suggestionBuilder: (data) {
+                                  return Padding(
+                                    padding:
+                                        const EdgeInsets.fromLTRB(20, 0, 0, 0),
+                                    child: Container(
+                                      padding: const EdgeInsets.all(10.0),
+                                      child: Row(
+                                        children: <Widget>[
+                                          const SizedBox(
+                                            width: 20.0,
+                                          ),
+                                          Column(
+                                            children: <Widget>[
+                                              Text(
+                                                data['display'],
+                                                style: const TextStyle(
+                                                    fontSize: 20.0),
+                                              ),
+                                            ],
+                                          )
+                                        ],
+                                      ),
+                                    ),
+                                  );
+                                }),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 5.0),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 10, horizontal: 10),
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
+                        backgroundColor: Colors.black,
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(5)),
+                      ),
+                      onPressed: () async {
+                        await sendGroupMessage(sendText, widget.channelId);
+                        if (status == true) {
+                          Navigator.pushAndRemoveUntil(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => ShowChannel(
+                                      channelData: widget.channelData)),
+                              (route) => false);
+                        }
+                      },
+                      child: const Text(
+                        "送信",
+                        style: TextStyle(
+                            fontSize: 18,
+                            color: Colors.amber,
+                            fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  )
+                ],
+              )
+            : ElevatedButton(
+                onPressed: () async {
+                  await channelJoin(widget.channelId);
+                  if (status == true) {
+                    Navigator.pushAndRemoveUntil(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) =>
+                                ShowChannel(channelData: widget.channelData)),
+                        (route) => false);
+                  }
+                },
+                style: ElevatedButton.styleFrom(
+                  padding: const EdgeInsets.fromLTRB(40, 10, 40, 10),
+                  backgroundColor: Colors.black,
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(5)),
+                ),
+                child: const Text(
+                  "参加",
+                  style: TextStyle(
+                      fontSize: 18,
+                      color: Colors.amber,
+                      fontWeight: FontWeight.bold),
+                ),
+              ));
+  }
+
+  Future sendGroupMessage(String message, int channelId) async {
+    String? token;
+    int? userId;
+    int? workspaceId;
+
+    token = await SharedPrefUtils.getStr("token");
+    userId = await SharedPrefUtils.getInt("userid");
+    workspaceId = await SharedPrefUtils.getInt("workspaceid");
+    // List sendMessageWords = message.split(" ");
+
+    // for (var word in sendMessageWords) {
+    //   if (word.startsWith("@")) {
+    //     mentionedNameList.add(word);
+    //   }
+    // }
+
+    if (message.isEmpty) {
+      return;
+    } else {
+      final response = await http.post(
+          Uri.parse("https://slackapi-team1.onrender.com/groupmsg"),
+          headers: <String, String>{
+            'Authorization': 'Bearer $token',
+            'Content-Type': 'application/json; charset=UTF-8',
+          },
+          body: jsonEncode(<String, dynamic>{
+            'message': message,
+            'workspace_id': workspaceId,
+            'user_id': userId,
+            's_channel_id': channelId,
+            'mention_name': mentionedNameList
+          }));
+      setState(() {
+        if (response.statusCode == 200) {
+          status = true;
+        }
+      });
+    }
+  }
 }

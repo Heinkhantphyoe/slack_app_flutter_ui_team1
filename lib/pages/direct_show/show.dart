@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:http/http.dart' as http;
@@ -54,17 +56,23 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
   int? s_user_id;
   int? r_direct_size;
   int? workspace_id;
+  Timer? timer;
 
   // Map<String,dynamic>? t_direct;
 
   @override
   void initState() {
     super.initState();
-    _fetchDirectMsgLists();
+    timer = Timer.periodic(
+        Duration(seconds: 2),
+        (Timer t) => setState(() {
+              _fetchDirectMsgLists();
+            }));
   }
 
   @override
   void dispose() {
+    timer?.cancel();
     super.dispose();
   }
 
@@ -73,7 +81,6 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
     s_user_id = await SharedPrefUtils.getInt("s_user_id");
     user_id = await SharedPrefUtils.getInt("userid");
     r_direct_size = await SharedPrefUtils.getInt("rdirectsize");
-
     final response = await http.get(
       Uri.parse(
           "https://slackapi-team1.onrender.com/m_users/$s_user_id?user_id=$user_id&r_direct_size=$r_direct_size"),
@@ -82,14 +89,13 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
         'Content-Type': 'application/json; charset=UTF-8',
       },
     );
-
     if (response.statusCode == 200) {
-      setState(() {
-        final data = jsonDecode(response.body);
-        s_user_name = data['s_user']['name'];
-        t_direct_msg = data['t_direct_messages'];
-        t_direct_star_msgids = data['t_direct_star_msgids'];
-      });
+      // setState(() {
+      final data = jsonDecode(response.body);
+      s_user_name = data['s_user']['name'];
+      t_direct_msg = data['t_direct_messages'];
+      t_direct_star_msgids = data['t_direct_star_msgids'];
+      // });
     } else {
       throw Exception("Failed to load data");
     }
@@ -103,14 +109,14 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
             'Authorization': 'Bearer $token',
             'Content-Type': 'application/json; charset=UTF-8',
           });
-      if (response.statusCode == 200) {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => const directmsgshow()),
-        );
-      } else {
-        throw Exception('Failed to delete data');
-      }
+      // if (response.statusCode == 200) {
+      //   Navigator.push(
+      //     context,
+      //     MaterialPageRoute(builder: (context) => const directmsgshow()),
+      //   );
+      // } else {
+      //   throw Exception('Failed to delete data');
+      // }
     } catch (error) {
       print(error);
     }
@@ -125,14 +131,14 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
             'Authorization': 'Bearer $token',
             'Content-Type': 'application/json; charset=UTF-8',
           });
-      if (response.statusCode == 200) {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => const directmsgshow()),
-        );
-      } else {
-        throw Exception('Failed to star message');
-      }
+      // if (response.statusCode == 200) {
+      //   Navigator.push(
+      //     context,
+      //     MaterialPageRoute(builder: (context) => const directmsgshow()),
+      //   );
+      // } else {
+      //   throw Exception('Failed to star message');
+      // }
     } catch (error) {
       print(error);
     }
@@ -147,16 +153,16 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
             'Authorization': 'Bearer $token',
             'Content-Type': 'application/json; charset=UTF-8',
           });
-      if (response.statusCode == 200) {
-        setState(() {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const directmsgshow()),
-          );
-        });
-      } else {
-        throw Exception('Failed to unstar message');
-      }
+      // if (response.statusCode == 200) {
+      //   setState(() {
+      //     Navigator.push(
+      //       context,
+      //       MaterialPageRoute(builder: (context) => const directmsgshow()),
+      //     );
+      //   });
+      // } else {
+      //   throw Exception('Failed to unstar message');
+      // }
     } catch (error) {
       print(error);
     }
@@ -164,7 +170,7 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
 
   Future<void> _directmsgshow(int id) async {
     setState(() {
-      Navigator.push(
+      Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => DirectThreadShow(id: id)),
       );
@@ -212,13 +218,13 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
   @override
   Widget build(BuildContext context) {
     ScrollController directMessageScroller = ScrollController();
-    SchedulerBinding.instance.addPostFrameCallback((_) {
-      directMessageScroller.animateTo(
-        directMessageScroller.position.maxScrollExtent,
-        duration: const Duration(milliseconds: 60),
-        curve: Curves.easeOut,
-      );
-    });
+    // SchedulerBinding.instance.addPostFrameCallback((_) {
+    //   directMessageScroller.animateTo(
+    //     directMessageScroller.position.maxScrollExtent,
+    //     duration: const Duration(milliseconds: 60),
+    //     curve: Curves.easeOut,
+    //   );
+    // });
 
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       SizedBox(
@@ -494,7 +500,7 @@ class _SendDirectMessageState extends State<SendDirectMessage> {
             child: const Text(
               "送信",
               style: TextStyle(
-                  fontSize: 20,
+                  fontSize: 18,
                   color: Colors.amber,
                   fontWeight: FontWeight.bold),
             ),

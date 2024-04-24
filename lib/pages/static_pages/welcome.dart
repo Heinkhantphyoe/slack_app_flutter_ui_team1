@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:slack_app_ui/pages/m_workspace/new.dart';
 import 'package:slack_app_ui/pages/sessions/new.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:lottie/lottie.dart';
-
 
 class Welcome extends StatefulWidget {
   const Welcome({super.key});
@@ -22,23 +20,21 @@ class _WelcomeState extends State<Welcome> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
+            SizedBox(height: 170.0),
             Container(
-              width: 300,
-              height: 300,
-              child:Lottie.asset('assets/send.json',fit: BoxFit.fitWidth),
-            ),
-             Center(
-              child: Animate(
-                child: Text(
-                  'スラックアプリ',
-                  style: TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black),
-                )
-
-              )
-            ),
+                width: 140,
+                height: 140,
+                child: Image.asset("assets/chat.png")),
+            SizedBox(height: 50.0),
+            Center(
+                child: Animate(
+                    child: Text(
+              'スラックアプリ',
+              style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black),
+            ))),
             const Center(
               child: Text(
                 'からようこそ',
@@ -66,7 +62,7 @@ class _WelcomeState extends State<Welcome> {
                   shape: const RoundedRectangleBorder(
                       borderRadius: BorderRadius.all(Radius.circular(5)))),
               child: const Text(
-                'サインイン',
+                'ログイン',
                 style: TextStyle(
                     fontSize: 18,
                     color: Colors.white,

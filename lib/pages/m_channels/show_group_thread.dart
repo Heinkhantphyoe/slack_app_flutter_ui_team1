@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter_mentions/flutter_mentions.dart';
 import 'package:http/http.dart' as http;
@@ -35,12 +36,13 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
   dynamic tGroupThread = [];
   dynamic tGroupThreadStarMsgids = [];
   dynamic channelUsersLists = [];
-  List<Map<String, dynamic>> channelUsers = [];
   String? token;
   int? user_id;
   int? workspace_id;
   bool isLoading = true;
   List mentionedNameList = [];
+  Timer? timer;
+  dynamic channelData;
 
   Future showThreadMessage(int channelId, int messageId) async {
     token = await SharedPrefUtils.getStr("token");
@@ -58,22 +60,22 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
     final dynamic data = json.decode(respone.body);
 
     if (respone.statusCode == 200) {
-      setState(() {
-        isLoading = false;
-        channelName = data["retrieveGroupThread"]["s_channel"]["channel_name"];
-        userCount = data["retrieveGroupThread"]["u_count"];
-        tGroupMessage =
-            data["retrieveGroupThread"]["t_group_message"]["groupmsg"];
-        tGroupMessageId = data["retrieveGroupThread"]["t_group_message"]["id"];
-        tGroupMessageUsername = widget.message["name"];
-        dynamic tGroupMessageTime = widget.message["created_at"];
-        DateTime time = DateTime.parse(tGroupMessageTime);
-        tGroupMessageSendHour = formatter.format(time);
-        tGroupMessageYMD = ymd.format(time);
-        tGroupThread = data["retrieveGroupThread"]["t_group_threads"];
-        tGroupThreadStarMsgids =
-            data["retrieveGroupThread"]["t_group_star_thread_msgids"];
-      });
+      //setState(() {
+      isLoading = false;
+      channelName = data["retrieveGroupThread"]["s_channel"]["channel_name"];
+      userCount = data["retrieveGroupThread"]["u_count"];
+      tGroupMessage =
+          data["retrieveGroupThread"]["t_group_message"]["groupmsg"];
+      tGroupMessageId = data["retrieveGroupThread"]["t_group_message"]["id"];
+      tGroupMessageUsername = widget.message["name"];
+      dynamic tGroupMessageTime = widget.message["created_at"];
+      DateTime time = DateTime.parse(tGroupMessageTime);
+      tGroupMessageSendHour = formatter.format(time);
+      tGroupMessageYMD = ymd.format(time);
+      tGroupThread = data["retrieveGroupThread"]["t_group_threads"];
+      tGroupThreadStarMsgids =
+          data["retrieveGroupThread"]["t_group_star_thread_msgids"];
+      //});
     } else {
       throw Exception("failed to load");
     }
@@ -92,21 +94,29 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
         });
     final dynamic data = json.decode(response.body);
     if (response.statusCode == 200) {
-      setState(() {
-        channelUsersLists = data["retrieveGroupMessage"]["m_channel_users"];
-        for (var user in channelUsersLists) {
-          channelUsers
-              .add({"id": user["id"].toString(), "display": user["name"]});
-        }
-      });
+      //setState(() {
+      channelData = data["retrieveGroupMessage"]["s_channel"];
+      channelUsersLists = data["retrieveGroupMessage"]["m_channel_users"];
+
+      // });
     }
   }
 
   @override
   void initState() {
     super.initState();
-    showThreadMessage(widget.channelId, widget.message["id"]);
-    retrieveGroupMessage();
+    timer = Timer.periodic(
+        Duration(seconds: 2),
+        (Timer t) => setState(() {
+              showThreadMessage(widget.channelId, widget.message["id"]);
+              retrieveGroupMessage();
+            }));
+  }
+
+  @override
+  void dispose() {
+    timer?.cancel();
+    super.dispose();
   }
 
   @override
@@ -124,10 +134,24 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
-                  padding: const EdgeInsets.all(20.0),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 10, horizontal: 0),
                   color: const Color.fromARGB(255, 66, 66, 66),
                   child: Row(
-                    children: [
+                    children: [                   
+                      IconButton(
+                          onPressed: () {
+                             Navigator.pushAndRemoveUntil(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => ShowChannel(
+                                      channelData:channelData )),
+                              (route) => false);
+                          },
+                          icon: Icon(
+                            Icons.arrow_back_rounded,
+                            color: Colors.amber,
+                          )),
                       Expanded(
                         child: Text(channelName,
                             style: const TextStyle(
@@ -199,7 +223,7 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
                   padding: EdgeInsets.fromLTRB(20, 0, 20, 10),
                   child: Text("返事",
                       style: TextStyle(
-                          fontSize: 22.0,
+                          fontSize: 18.0,
                           color: Colors.amber,
                           fontWeight: FontWeight.bold)),
                 ),
@@ -273,17 +297,17 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
                                     onPressed: () async {
                                       await destroyThreadStar(
                                           tGroupThread[index]["id"]);
-                                      if (status == true) {
-                                        Navigator.pushAndRemoveUntil(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) =>
-                                                    ShowGroupThread(
-                                                        message: widget.message,
-                                                        channelId:
-                                                            widget.channelId)),
-                                            (route) => false);
-                                      }
+                                      // if (status == true) {
+                                      //   Navigator.pushAndRemoveUntil(
+                                      //       context,
+                                      //       MaterialPageRoute(
+                                      //           builder: (context) =>
+                                      //               ShowGroupThread(
+                                      //                   message: widget.message,
+                                      //                   channelId:
+                                      //                       widget.channelId)),
+                                      //       (route) => false);
+                                      // }
                                     },
                                     icon: const Icon(
                                       Icons.star,
@@ -295,17 +319,17 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
                                     onPressed: () async {
                                       await createThreadStar(
                                           tGroupThread[index]["id"]);
-                                      if (status == true) {
-                                        Navigator.pushAndRemoveUntil(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) =>
-                                                    ShowGroupThread(
-                                                        message: widget.message,
-                                                        channelId:
-                                                            widget.channelId)),
-                                            (route) => false);
-                                      }
+                                      // if (status == true) {
+                                      //   Navigator.pushAndRemoveUntil(
+                                      //       context,
+                                      //       MaterialPageRoute(
+                                      //           builder: (context) =>
+                                      //               ShowGroupThread(
+                                      //                   message: widget.message,
+                                      //                   channelId:
+                                      //                       widget.channelId)),
+                                      //       (route) => false);
+                                      // }
                                     },
                                     icon: const Icon(
                                       Icons.star_outline,
@@ -317,17 +341,17 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
                                       await deleteGroupThreadMessage(
                                           tGroupThread[index]["id"],
                                           widget.channelId);
-                                      if (status == true) {
-                                        Navigator.pushAndRemoveUntil(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) =>
-                                                    ShowGroupThread(
-                                                        message: widget.message,
-                                                        channelId:
-                                                            widget.channelId)),
-                                            (route) => false);
-                                      }
+                                      // if (status == true) {
+                                      //   Navigator.pushAndRemoveUntil(
+                                      //       context,
+                                      //       MaterialPageRoute(
+                                      //           builder: (context) =>
+                                      //               ShowGroupThread(
+                                      //                   message: widget.message,
+                                      //                   channelId:
+                                      //                       widget.channelId)),
+                                      //       (route) => false);
+                                      // }
                                     },
                                     icon: const Icon(
                                       Icons.delete_outline_outlined,
@@ -345,25 +369,117 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
                     },
                   ),
                 ),
-                sendGroupThreadMessageInput(widget.message["id"], context,
-                    widget.message, widget.channelId)
+                SendGroupThreadMessage(
+                    channelUsersLists: channelUsersLists,
+                    sGroupMessageId: widget.message["id"],
+                    message: widget.message,
+                    channelId: widget.channelId)
               ],
             ),
     );
   }
+}
 
-  Widget sendGroupThreadMessageInput(int sGroupMessageId, BuildContext context,
-      dynamic message, int channelId) {
-    String threadMsg = "";
-    GlobalKey<FlutterMentionsState> key = GlobalKey<FlutterMentionsState>();
-    void handleMentionAdd(Map<String, dynamic> mentionData) {
-      // Extract relevant information from mentionData
-      //final String mentionId = mentionData['id'];
-      //final String mentionDisplay = mentionData['display'];
+Future createThreadStar(int msgId) async {
+  String? token;
+  int? user_id;
+  token = await SharedPrefUtils.getStr("token");
+  user_id = await SharedPrefUtils.getInt("userid");
+  final request = await http.post(
+      Uri.parse("https://slackapi-team1.onrender.com/groupstarthread"),
+      headers: <String, String>{
+        'Authorization': 'Bearer $token',
+        'Content-Type': 'application/json; charset=UTF-8',
+      },
+      body: jsonEncode(<String, dynamic>{
+        'threadmsgid': msgId,
+        'user_id': user_id,
+      }));
 
-      // Handle the mention as needed (e.g., add it to a list, update UI, etc.)
+  // if (request.statusCode == 201) {
+  //   status = true;
+  // }
+}
 
-      mentionedNameList.add(mentionData['display']);
+Future destroyThreadStar(int msgId) async {
+  String? token;
+  int? user_id;
+  int? workspace_id;
+  token = await SharedPrefUtils.getStr("token");
+  user_id = await SharedPrefUtils.getInt("userid");
+  workspace_id = await SharedPrefUtils.getInt("workspaceid");
+
+  final request = await http.post(
+      Uri.parse("https://slackapi-team1.onrender.com/groupunstarthread"),
+      headers: <String, String>{
+        'Authorization': 'Bearer $token',
+        'Content-Type': 'application/json; charset=UTF-8',
+      },
+      body: jsonEncode(<String, dynamic>{
+        'threadmsgid': msgId,
+        'user_id': user_id,
+      }));
+
+  // if (request.statusCode == 201) {
+  //   status = true;
+  // }
+}
+
+Future deleteGroupThreadMessage(int msgId, int channelId) async {
+  String? token;
+  int? user_id;
+  token = await SharedPrefUtils.getStr("token");
+  user_id = await SharedPrefUtils.getInt("userid");
+
+  final request = await http.post(
+      Uri.parse("https://slackapi-team1.onrender.com/delete_groupthread"),
+      headers: <String, String>{
+        'Authorization': 'Bearer $token',
+        'Content-Type': 'application/json; charset=UTF-8',
+      },
+      body: jsonEncode(<String, dynamic>{
+        'threadmsgid': msgId,
+        'user_id': user_id,
+        's_channel_id': channelId
+      }));
+
+  // if (request.statusCode == 200) {
+  //   status = true;
+  // }
+}
+
+class SendGroupThreadMessage extends StatefulWidget {
+  SendGroupThreadMessage(
+      {super.key,
+      required this.channelUsersLists,
+      required this.sGroupMessageId,
+      required this.message,
+      required this.channelId});
+
+  int sGroupMessageId;
+  dynamic channelUsersLists;
+  dynamic message;
+  int channelId;
+  List<Map<String, dynamic>> channelUsers = [];
+
+  @override
+  State<SendGroupThreadMessage> createState() => _SendGroupThreadMessageState();
+}
+
+class _SendGroupThreadMessageState extends State<SendGroupThreadMessage> {
+  String threadMsg = "";
+  List mentionedNameList = [];
+
+  GlobalKey<FlutterMentionsState> key = GlobalKey<FlutterMentionsState>();
+  void handleMentionAdd(Map<String, dynamic> mentionData) {
+    mentionedNameList.add(mentionData['display']);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    for (var user in widget.channelUsersLists) {
+      widget.channelUsers
+          .add({"id": user["id"].toString(), "display": user["name"]});
     }
 
     return Row(
@@ -395,7 +511,7 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
                 Mention(
                     trigger: '@',
                     style: const TextStyle(color: Colors.amber, fontSize: 18),
-                    data: channelUsers,
+                    data: widget.channelUsers,
                     matchAll: false,
                     suggestionBuilder: (data) {
                       return Padding(
@@ -426,7 +542,7 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
         ),
         const SizedBox(width: 5.0),
         Padding(
-          padding: const EdgeInsets.only(bottom:5, right: 5),
+          padding: const EdgeInsets.only(bottom: 5, right: 5),
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
@@ -436,13 +552,14 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
             ),
             onPressed: () async {
               await sendGroupThreadMessage(
-                  threadMsg, sGroupMessageId, mentionedNameList);
+                  threadMsg, widget.sGroupMessageId, mentionedNameList);
               if (status == true) {
                 Navigator.pushAndRemoveUntil(
                     context,
                     MaterialPageRoute(
                         builder: (context) => ShowGroupThread(
-                            message: message, channelId: channelId)),
+                            message: widget.message,
+                            channelId: widget.channelId)),
                     (route) => false);
               }
             },
@@ -458,103 +575,35 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
       ],
     );
   }
-}
 
-Future sendGroupThreadMessage(
-    String message, int sGroupMessageId, List mentionedNameList) async {
-  String? token;
-  int? user_id;
-  int? workspace_id;
-  token = await SharedPrefUtils.getStr("token");
-  user_id = await SharedPrefUtils.getInt("userid");
-  workspace_id = await SharedPrefUtils.getInt("workspaceid");
+  Future sendGroupThreadMessage(
+      String message, int sGroupMessageId, List mentionedNameList) async {
+    String? token;
+    int? user_id;
+    int? workspace_id;
+    token = await SharedPrefUtils.getStr("token");
+    user_id = await SharedPrefUtils.getInt("userid");
+    workspace_id = await SharedPrefUtils.getInt("workspaceid");
 
-  if (message.isEmpty) {
-    return;
-  } else {
-    final request = await http.post(
-        Uri.parse("https://slackapi-team1.onrender.com/groupthreadmsg"),
-        headers: <String, String>{
-          'Authorization': 'Bearer $token',
-          'Content-Type': 'application/json; charset=UTF-8',
-        },
-        body: jsonEncode(<String, dynamic>{
-          'threadmsg': message,
-          'workspace_id': workspace_id,
-          'user_id': user_id,
-          's_group_message_id': sGroupMessageId,
-          'mention_name': mentionedNameList
-        }));
-    if (request.statusCode == 201) {
-      status = true;
+    if (message.isEmpty) {
+      return;
+    } else {
+      final request = await http.post(
+          Uri.parse("https://slackapi-team1.onrender.com/groupthreadmsg"),
+          headers: <String, String>{
+            'Authorization': 'Bearer $token',
+            'Content-Type': 'application/json; charset=UTF-8',
+          },
+          body: jsonEncode(<String, dynamic>{
+            'threadmsg': message,
+            'workspace_id': workspace_id,
+            'user_id': user_id,
+            's_group_message_id': sGroupMessageId,
+            'mention_name': mentionedNameList
+          }));
+      if (request.statusCode == 201) {
+        status = true;
+      }
     }
-  }
-}
-
-Future createThreadStar(int msgId) async {
-  String? token;
-  int? user_id;
-  token = await SharedPrefUtils.getStr("token");
-  user_id = await SharedPrefUtils.getInt("userid");
-  final request = await http.post(
-      Uri.parse("https://slackapi-team1.onrender.com/groupstarthread"),
-      headers: <String, String>{
-        'Authorization': 'Bearer $token',
-        'Content-Type': 'application/json; charset=UTF-8',
-      },
-      body: jsonEncode(<String, dynamic>{
-        'threadmsgid': msgId,
-        'user_id': user_id,
-      }));
-
-  if (request.statusCode == 201) {
-    status = true;
-  }
-}
-
-Future destroyThreadStar(int msgId) async {
-  String? token;
-  int? user_id;
-  int? workspace_id;
-  token = await SharedPrefUtils.getStr("token");
-  user_id = await SharedPrefUtils.getInt("userid");
-  workspace_id = await SharedPrefUtils.getInt("workspaceid");
-
-  final request = await http.post(
-      Uri.parse("https://slackapi-team1.onrender.com/groupunstarthread"),
-      headers: <String, String>{
-        'Authorization': 'Bearer $token',
-        'Content-Type': 'application/json; charset=UTF-8',
-      },
-      body: jsonEncode(<String, dynamic>{
-        'threadmsgid': msgId,
-        'user_id': user_id,
-      }));
-
-  if (request.statusCode == 201) {
-    status = true;
-  }
-}
-
-Future deleteGroupThreadMessage(int msgId, int channelId) async {
-  String? token;
-  int? user_id;
-  token = await SharedPrefUtils.getStr("token");
-  user_id = await SharedPrefUtils.getInt("userid");
-
-  final request = await http.post(
-      Uri.parse("https://slackapi-team1.onrender.com/delete_groupthread"),
-      headers: <String, String>{
-        'Authorization': 'Bearer $token',
-        'Content-Type': 'application/json; charset=UTF-8',
-      },
-      body: jsonEncode(<String, dynamic>{
-        'threadmsgid': msgId,
-        'user_id': user_id,
-        's_channel_id': channelId
-      }));
-
-  if (request.statusCode == 200) {
-    status = true;
   }
 }

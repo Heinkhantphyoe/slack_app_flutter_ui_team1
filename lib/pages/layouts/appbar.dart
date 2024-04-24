@@ -58,7 +58,7 @@ class _MyAppBarWidgetState extends State<MyAppBarWidget> {
         .delete(Uri.parse("https://slackapi-team1.onrender.com/logout"));
     if (response.statusCode == 200) {
       setState(() {
-        Navigator.push(
+        Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (context) => Welcome()),
         );
@@ -74,7 +74,7 @@ class _MyAppBarWidgetState extends State<MyAppBarWidget> {
       title: const Text(
         "スラックアプリ",
         style: TextStyle(
-            fontSize: 22, color: Colors.amber, fontWeight: FontWeight.bold),
+            fontSize: 18, color: Colors.amber, fontWeight: FontWeight.bold),
       ),
       iconTheme: const IconThemeData(color: Colors.amber),
       titleTextStyle: const TextStyle(color: Colors.amber),
@@ -86,7 +86,7 @@ class _MyAppBarWidgetState extends State<MyAppBarWidget> {
             color: Colors.amber,
           ),
           onPressed: () {
-            Navigator.push(
+            Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(
                     builder: (context) => MyHomePage(
@@ -100,7 +100,7 @@ class _MyAppBarWidgetState extends State<MyAppBarWidget> {
             color: Colors.amber,
           ),
           onPressed: () {
-            Navigator.push(
+            Navigator.pushReplacement(
               context,
               MaterialPageRoute(
                   builder: (context) => ChangePassword(

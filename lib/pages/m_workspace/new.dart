@@ -68,7 +68,7 @@ class _workspacenewState extends State<workspacenew> {
         title: const Text(
           "スラックアプリ",
           style: TextStyle(
-              color: Colors.amber, fontSize: 22, fontWeight: FontWeight.bold),
+              color: Colors.amber, fontSize: 18, fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
         backgroundColor: Colors.black,
@@ -313,7 +313,7 @@ class _workspacenewState extends State<workspacenew> {
                     'アカウントを作る',
                     style: TextStyle(
                         color: Colors.amber,
-                        fontSize: 22,
+                        fontSize: 18,
                         fontWeight: FontWeight.bold),
                   ),
                   style: ElevatedButton.styleFrom(

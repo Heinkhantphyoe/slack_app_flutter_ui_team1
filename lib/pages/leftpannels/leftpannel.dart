@@ -49,7 +49,6 @@ class _LeftpannelState extends State<Leftpannel> {
     );
 
     final dynamic body = json.decode(response.body);
-
     if (response.statusCode == 200) {
       setState(() {
         userName = '${body["m_user"]['name']}';
@@ -89,21 +88,44 @@ class _LeftpannelState extends State<Leftpannel> {
                   children: [
                     Padding(
                       padding: const EdgeInsets.only(top: 30.0),
-                      child: Text(
-                        workspaceName,
-                        // child: Text('CMM',
-                        style: const TextStyle(
-                            fontWeight: FontWeight.bold,
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.workspaces_filled,
                             color: Colors.amber,
-                            fontSize: 22.0),
+                          ),
+                          SizedBox(width: 10),
+                          Text(
+                            workspaceName,
+                            // child: Text('CMM',
+                            style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                color: Colors.amber,
+                                fontSize: 20.0),
+                          ),
+                        ],
                       ),
                     ),
-                    Text(
-                      userName,
-                      style: const TextStyle(
+                    SizedBox(
+                      height: 10,
+                    ),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.person,
                           color: Colors.amber,
-                          fontSize: 22.0,
-                          fontWeight: FontWeight.bold),
+                        ),
+                        SizedBox(
+                          width: 10,
+                        ),
+                        Text(
+                          userName,
+                          style: const TextStyle(
+                              color: Colors.amber,
+                              fontSize: 20.0,
+                              fontWeight: FontWeight.bold),
+                        ),
+                      ],
                     ),
                   ]),
             ),
@@ -124,7 +146,7 @@ class _LeftpannelState extends State<Leftpannel> {
                     )
                   : const Text(""),
               onTap: () {
-                Navigator.push(
+                Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(builder: (context) => const AllUnread()),
                 );
@@ -135,7 +157,7 @@ class _LeftpannelState extends State<Leftpannel> {
               title: const Text('スレッド',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
               onTap: () {
-                Navigator.push(
+                Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(builder: (context) => const Thread()),
                 );
@@ -146,7 +168,7 @@ class _LeftpannelState extends State<Leftpannel> {
               title: const Text('スター',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
               onTap: () {
-                Navigator.push(
+                Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(builder: (context) => const StarLists()),
                 );
@@ -160,7 +182,7 @@ class _LeftpannelState extends State<Leftpannel> {
                     fontWeight: FontWeight.bold,
                   )),
               onTap: () {
-                Navigator.push(
+                Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(builder: (context) => const MentionLists()),
                 );
@@ -173,7 +195,7 @@ class _LeftpannelState extends State<Leftpannel> {
                     style:
                         TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                 onTap: () {
-                  Navigator.push(
+                  Navigator.pushReplacement(
                     context,
                     MaterialPageRoute(builder: (context) => const UserManage()),
                   );
@@ -187,7 +209,7 @@ class _LeftpannelState extends State<Leftpannel> {
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 onTap: () {
-                  Navigator.push(
+                  Navigator.pushReplacement(
                     context,
                     MaterialPageRoute(builder: (context) => ChannelCreate()),
                   );
@@ -217,7 +239,7 @@ class _LeftpannelState extends State<Leftpannel> {
                             style: const TextStyle(
                                 fontSize: 16, fontWeight: FontWeight.bold)),
                         onTap: () {
-                          Navigator.push(
+                          Navigator.pushReplacement(
                               context,
                               MaterialPageRoute(
                                   builder: (context) => ShowChannel(
@@ -236,12 +258,16 @@ class _LeftpannelState extends State<Leftpannel> {
                     return Container(
                       padding: const EdgeInsets.fromLTRB(40, 0, 0, 0),
                       child: ListTile(
-                        leading: const Icon(Icons.public, size: 15),
+                        leading: const Icon(
+                          Icons.public,
+                          size: 15,
+                          color: Colors.amber,
+                        ),
                         title: Text(mPublicChannels[index]["channel_name"],
                             style: const TextStyle(
                                 fontSize: 16, fontWeight: FontWeight.bold)),
                         onTap: () {
-                          Navigator.push(
+                          Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(
                                 builder: (context) => ShowChannel(
@@ -262,9 +288,6 @@ class _LeftpannelState extends State<Leftpannel> {
               ),
               title: const Text('ダイレクトメッセージ',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-              onTap: () {
-                Navigator.pop(context);
-              },
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(40, 0, 0, 0),
@@ -273,11 +296,21 @@ class _LeftpannelState extends State<Leftpannel> {
                   Icons.person,
                   color: Colors.green,
                 ),
-                title: Text('$userName (自分)',
-                    style: const TextStyle(
-                        fontSize: 16,
-                        color: Colors.green,
-                        fontWeight: FontWeight.bold)),
+                title: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('$userName',
+                        style: const TextStyle(
+                            fontSize: 16,
+                            color: Colors.green,
+                            fontWeight: FontWeight.bold)),
+                    Text('(自分)',
+                        style: const TextStyle(
+                            fontSize: 16,
+                            color: Colors.green,
+                            fontWeight: FontWeight.bold)),
+                  ],
+                ),
               ),
             ),
             Column(
@@ -289,14 +322,30 @@ class _LeftpannelState extends State<Leftpannel> {
                   padding: const EdgeInsets.fromLTRB(40, 0, 0, 0),
                   child: ListTile(
                     leading: const Icon(Icons.person, color: Colors.amber),
-                    title: Text(
-                      user["name"],
-                      style: const TextStyle(
-                          fontSize: 16, fontWeight: FontWeight.bold),
-                    ),
+                    title: user["active_status"]
+                        ? Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                user["name"],
+                                style: const TextStyle(fontSize: 14),
+                              ),
+                              const Padding(
+                                padding: EdgeInsets.fromLTRB(10, 1.5, 10, 0),
+                                child: Icon(Icons.circle,
+                                    size: 11,
+                                    color: Color.fromARGB(255, 32, 203, 38)),
+                              )
+                            ],
+                          )
+                        : Text(
+                            user["name"],
+                            style: const TextStyle(fontSize: 14),
+                          ),
+                    dense: true,
                     onTap: () {
                       SharedPrefUtils.saveInt("s_user_id", user['id']);
-                      Navigator.push(
+                      Navigator.pushReplacement(
                           context,
                           MaterialPageRoute(
                               builder: (context) => const directmsgshow()));

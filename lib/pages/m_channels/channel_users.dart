@@ -6,6 +6,7 @@ import 'package:slack_app_ui/pages/layouts/appbar.dart';
 import 'package:slack_app_ui/pages/leftpannels/leftpannel.dart';
 import 'package:slack_app_ui/pages/m_channels/show_channel.dart';
 import 'package:slack_app_ui/pages/share_pref_utils.dart';
+import 'package:slack_app_ui/pages/static_pages/home.dart';
 
 class ChannelUsers extends StatefulWidget {
   ChannelUsers({super.key, required this.channelData});
@@ -125,9 +126,22 @@ class _ChannelUsersState extends State<ChannelUsers> {
         children: [
           Container(
               color: const Color.fromARGB(255, 66, 66, 66),
-              padding: const EdgeInsets.all(20.0),
+              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 0),
               child: Row(
                 children: [
+                  IconButton(
+                      onPressed: () {
+                        Navigator.pushAndRemoveUntil(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => ShowChannel(
+                                    channelData: widget.channelData)),
+                            (route) => false);
+                      },
+                      icon: Icon(
+                        Icons.arrow_back_rounded,
+                        color: Colors.amber,
+                      )),
                   Text(widget.channelData["channel_name"],
                       style: const TextStyle(
                           fontSize: 20.0,
@@ -202,7 +216,7 @@ class _ChannelUsersState extends State<ChannelUsers> {
                       child: const Text(
                         "追加",
                         style: TextStyle(
-                            fontSize: 22,
+                            fontSize: 18,
                             color: Colors.amber,
                             fontWeight: FontWeight.bold),
                       ),
@@ -251,26 +265,37 @@ class _ChannelUsersState extends State<ChannelUsers> {
                 Expanded(flex: 5, child: Text(cUsers[index]["email"])),
                 if (cUsers[index]["created_admin"] == false &&
                     mChannelsIds.contains(sChannelId))
-                  TextButton(
-                      onPressed: () async {
-                        await removeChannelUser(
-                            sChannelId, cUsers[index]["id"]);
-                        if (status == true) {
-                          Navigator.pushAndRemoveUntil(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => ChannelUsers(
-                                      channelData: widget.channelData)),
-                              (route) => false);
-                        }
-                      },
-                      child: const Expanded(
-                        flex: 2,
+                  Expanded(
+                    flex: 2,
+                    child: TextButton(
+                        onPressed: () async {
+                          await removeChannelUser(
+                              sChannelId, cUsers[index]["id"]);
+                          if (status == true &&
+                              cUsers[index]["id"] != user_id) {
+                            Navigator.pushAndRemoveUntil(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => ChannelUsers(
+                                        channelData: widget.channelData)),
+                                (route) => false);
+                          } else {
+                            Navigator.pushAndRemoveUntil(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) =>
+                                        MyHomePage(title: "slack app")),
+                                (route) => false);
+                          }
+                        },
                         child: Text(
-                          "取り除く",
-                          style: TextStyle(color: Colors.red),
-                        ),
-                      ))
+                          "解除",
+                          style: TextStyle(
+                              color: Colors.red,
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold),
+                        )),
+                  )
                 else
                   const Expanded(flex: 2, child: Text('')),
               ],

@@ -27,6 +27,24 @@ class _MyHomePageState extends State<MyHomePage> {
   void initState() {
     super.initState();
     fetchData();
+    refresh();
+  }
+
+  Future<void> refresh() async {
+    token = await SharedPrefUtils.getStr("token");
+    user_id = await SharedPrefUtils.getInt("userid");
+    final response = await http.get(
+      Uri.parse("https://slackapi-team1.onrender.com/refresh?user_id=$user_id"),
+      headers: {
+        'Authorization': 'Bearer $token',
+        'Content-Type': 'application/json; charset=UTF-8',
+      },
+    );
+    if (response.statusCode == 200) {
+      print("Changed");
+    } else {
+      print("Not yet");
+    }
   }
 
   Future<void> fetchData() async {
@@ -60,8 +78,12 @@ class _MyHomePageState extends State<MyHomePage> {
           padding: EdgeInsets.only(top: 20.0),
           child: Column(
             children: [
+              Container(
+                  width: 400,
+                  height: 300,
+                  child: Image.asset("assets/welcomee.png")),
               const SizedBox(
-                height: 200.0,
+                height: 80.0,
               ),
               Text(
                 'Hi! $userName',
