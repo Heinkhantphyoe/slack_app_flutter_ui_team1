@@ -86,7 +86,7 @@ class _ThreadState extends State<Thread> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    '直接スレッドリスト',
+                    'ダイレクトスレッドリスト',
                     style: TextStyle(
                         fontSize: 22,
                         color: Colors.amber,

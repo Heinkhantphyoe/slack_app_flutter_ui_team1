@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:intl/intl.dart';
+import 'package:slack_app_ui/pages/direct_show/show.dart';
 import 'package:slack_app_ui/pages/layouts/appbar.dart';
 import 'package:slack_app_ui/pages/leftpannels/leftpannel.dart';
 import 'package:slack_app_ui/pages/share_pref_utils.dart';
@@ -60,6 +61,7 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
   String directMsg = "";
   String directMsgDate = "";
   Timer? timer;
+  bool isLoading = true;
 
   // Map<String,dynamic>? t_direct;
 
@@ -94,6 +96,7 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
     );
     if (response.statusCode == 200) {
       //setState(() {
+      isLoading = false;
       final data = jsonDecode(response.body);
       s_user_name = data['s_user']['name'];
       t_direct_msg = data['t_direct_message'];
@@ -206,20 +209,48 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
 
   @override
   Widget build(BuildContext context) {
-    return CustomScrollView(
-      slivers: <Widget>[
-        SliverList(
-          delegate: SliverChildListDelegate(
-            [
-              SizedBox(
-                height: 100,
-                child: Column(
-                  children: [
+    return isLoading
+        ? const Center(
+            child: CircularProgressIndicator(
+              color: Colors.amber,
+            ),
+          )
+        : CustomScrollView(
+            slivers: <Widget>[
+              SliverList(
+                delegate: SliverChildListDelegate(
+                  [
                     Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 0, horizontal: 0),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
+                          IconButton(
+                            onPressed: () {
+                              Navigator.pushReplacement(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => directmsgshow()),
+                              );
+                            },
+                            icon: Icon(Icons.arrow_back_ios_new_outlined),
+                            color: Colors.amber,
+                          ),
+                          SizedBox(width: 10),
+                          Container(
+                            width: 40,
+                            height: 40,
+                            child: Icon(
+                              Icons.person,
+                              size: 35,
+                            ),
+                            decoration: BoxDecoration(
+                                shape: BoxShape.circle, color: Colors.amber),
+                          ),
+                          SizedBox(
+                            width: 10,
+                          ),
                           Text(
                             s_user_name,
                             style: const TextStyle(
@@ -230,219 +261,198 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
                           const SizedBox(
                             height: 8,
                           ),
-                          const Row(
+                        ],
+                      ),
+                    ),
+                    SizedBox(
+                        child: Container(
+                      margin: const EdgeInsets.all(8.0),
+                      color: const Color.fromARGB(226, 233, 238, 239),
+                      padding: const EdgeInsets.all(8.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            directMsgDate,
+                            style: const TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.amber,
+                            ),
+                          ),
+                          const SizedBox(
+                            height: 8,
+                          ),
+                          Row(
                             children: [
-                              Icon(
-                                Icons.refresh,
-                                color: Colors.black,
-                                size: 28.0,
+                              const Text(
+                                '${1}.',
+                                style: TextStyle(
+                                  fontSize: 18,
+                                ),
                               ),
-                              SizedBox(
-                                width: 10,
+                              const SizedBox(
+                                width: 5,
                               ),
                               Text(
-                                'もっと読み込む',
+                                send_user_name,
+                                style: const TextStyle(
+                                  fontSize: 18,
+                                ),
+                              ),
+                              const SizedBox(
+                                width: 120,
+                              ),
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              const SizedBox(
+                                width: 15,
+                              ),
+                              const Text(
+                                '--> ',
                                 style: TextStyle(
-                                  fontSize: 22,
-                                  color: Colors.black,
+                                  fontSize: 18,
+                                ),
+                              ),
+                              Expanded(
+                                child: Text(
+                                  directMsg,
+                                  style: const TextStyle(
+                                    fontSize: 18,
+                                  ),
                                 ),
                               ),
                             ],
                           ),
                         ],
                       ),
-                    ),
+                    )),
                   ],
                 ),
               ),
-              SizedBox(
-                  child: Container(
-                margin: const EdgeInsets.all(8.0),
-                color: const Color.fromARGB(226, 233, 238, 239),
-                padding: const EdgeInsets.all(8.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      directMsgDate,
-                      style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.amber,
+              SliverList(
+                delegate: SliverChildListDelegate(
+                  [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+                      child: const Text(
+                        '返信',
+                        style: TextStyle(
+                            fontSize: 22,
+                            color: Colors.amber,
+                            fontWeight: FontWeight.bold),
                       ),
                     ),
                     const SizedBox(
-                      height: 8,
-                    ),
-                    Row(
-                      children: [
-                        const Text(
-                          '${1}.',
-                          style: TextStyle(
-                            fontSize: 18,
-                          ),
-                        ),
-                        const SizedBox(
-                          width: 5,
-                        ),
-                        Text(
-                          send_user_name,
-                          style: const TextStyle(
-                            fontSize: 18,
-                          ),
-                        ),
-                        const SizedBox(
-                          width: 120,
-                        ),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        const SizedBox(
-                          width: 15,
-                        ),
-                        const Text(
-                          '--> ',
-                          style: TextStyle(
-                            fontSize: 18,
-                          ),
-                        ),
-                        Expanded(
-                          child: Text(
-                            directMsg,
-                            style: const TextStyle(
-                              fontSize: 18,
+                        height:
+                            5), // Add some space between "Reply" and the list items
+                    for (int index = 0; index < t_direct_thread.length; index++)
+                      Container(
+                        margin: const EdgeInsets.all(8.0),
+                        color: const Color.fromARGB(226, 233, 238, 239),
+                        padding: const EdgeInsets.all(8.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              DateFormat('yyyy-MM-dd hh:m a').format(
+                                  DateTime.parse(
+                                      t_direct_thread[index]['created_at'])),
+                              style: const TextStyle(
+                                fontSize: 22,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.amber,
+                              ),
                             ),
-                          ),
+                            const SizedBox(height: 8),
+                            Row(
+                              children: [
+                                Text(
+                                  '${index + 1}.',
+                                  style: const TextStyle(
+                                    fontSize: 18,
+                                  ),
+                                ),
+                                const SizedBox(width: 5),
+                                Expanded(
+                                  flex: 4,
+                                  child: Text(
+                                    send_user_name,
+                                    style: const TextStyle(
+                                      fontSize: 18,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 120),
+                                if (t_direct_star_thread_msgids
+                                    .contains(t_direct_thread[index]['id']))
+                                  IconButton(
+                                    onPressed: () {
+                                      _deleteStarDirectThreadMsg(
+                                          t_direct_thread[index]['id']);
+                                    },
+                                    icon: const Icon(
+                                      Icons.star,
+                                      size: 25,
+                                      color: Colors.amber,
+                                    ),
+                                  ),
+                                if (!t_direct_star_thread_msgids
+                                    .contains(t_direct_thread[index]['id']))
+                                  IconButton(
+                                    onPressed: () {
+                                      _createStarDirectThreadMsg(
+                                          t_direct_thread[index]['id']);
+                                    },
+                                    icon: const Icon(
+                                      Icons.star_border_outlined,
+                                      size: 25,
+                                      color: Colors.amber,
+                                    ),
+                                  ),
+                                IconButton(
+                                  onPressed: () {
+                                    _deleteDirectThreadMsg(
+                                        t_direct_thread[index]['id']);
+                                  },
+                                  icon: const Icon(
+                                    Icons.delete,
+                                    size: 25,
+                                    color: Colors.amber,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            Row(
+                              children: [
+                                const SizedBox(width: 15),
+                                const Text(
+                                  '--> ',
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Text(
+                                    t_direct_thread[index]['directthreadmsg'],
+                                    style: const TextStyle(
+                                      fontSize: 18,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
+                      ),
                   ],
                 ),
-              )),
-            ],
-          ),
-        ),
-        SliverList(
-          delegate: SliverChildListDelegate(
-            [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
-                child: const Text(
-                  '返信',
-                  style: TextStyle(
-                      fontSize: 22,
-                      color: Colors.amber,
-                      fontWeight: FontWeight.bold),
-                ),
               ),
-              const SizedBox(
-                  height:
-                      5), // Add some space between "Reply" and the list items
-              for (int index = 0; index < t_direct_thread.length; index++)
-                Container(
-                  margin: const EdgeInsets.all(8.0),
-                  color: const Color.fromARGB(226, 233, 238, 239),
-                  padding: const EdgeInsets.all(8.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        DateFormat('yyyy-MM-dd hh:m a').format(DateTime.parse(
-                            t_direct_thread[index]['created_at'])),
-                        style: const TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.amber,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          Text(
-                            '${index + 1}.',
-                            style: const TextStyle(
-                              fontSize: 18,
-                            ),
-                          ),
-                          const SizedBox(width: 5),
-                          Expanded(
-                            flex: 4,
-                            child: Text(
-                              send_user_name,
-                              style: const TextStyle(
-                                fontSize: 18,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 120),
-                          if (t_direct_star_thread_msgids
-                              .contains(t_direct_thread[index]['id']))
-                            IconButton(
-                              onPressed: () {
-                                _deleteStarDirectThreadMsg(
-                                    t_direct_thread[index]['id']);
-                              },
-                              icon: const Icon(
-                                Icons.star,
-                                size: 25,
-                                color: Colors.amber,
-                              ),
-                            ),
-                          if (!t_direct_star_thread_msgids
-                              .contains(t_direct_thread[index]['id']))
-                            IconButton(
-                              onPressed: () {
-                                _createStarDirectThreadMsg(
-                                    t_direct_thread[index]['id']);
-                              },
-                              icon: const Icon(
-                                Icons.star_border_outlined,
-                                size: 25,
-                                color: Colors.amber,
-                              ),
-                            ),
-                          IconButton(
-                            onPressed: () {
-                              _deleteDirectThreadMsg(
-                                  t_direct_thread[index]['id']);
-                            },
-                            icon: const Icon(
-                              Icons.delete,
-                              size: 25,
-                              color: Colors.amber,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          const SizedBox(width: 15),
-                          const Text(
-                            '--> ',
-                            style: TextStyle(
-                              fontSize: 18,
-                            ),
-                          ),
-                          Expanded(
-                            child: Text(
-                              t_direct_thread[index]['directthreadmsg'],
-                              style: const TextStyle(
-                                fontSize: 18,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
             ],
-          ),
-        ),
-      ],
-    );
+          );
   }
 }
 

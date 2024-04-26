@@ -48,6 +48,8 @@ class _AllUnreadState extends State<AllUnread> {
           t_user_channelids = data['t_user_channelids'];
           t_group_messages = data['t_group_messages'];
         });
+        print("###############");
+        print(t_user_channelids);
       } else {
         throw Exception("Failed to load data");
       }
@@ -164,7 +166,7 @@ class _AllUnreadState extends State<AllUnread> {
           ),
           const SliverToBoxAdapter(
             child: Text(
-              '直接の未読スレッド',
+              'ダイレクトの未読スレッド',
               style: TextStyle(
                   fontSize: 22,
                   color: Colors.amber,

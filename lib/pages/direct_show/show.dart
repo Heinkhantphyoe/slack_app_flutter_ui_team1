@@ -57,6 +57,7 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
   int? r_direct_size;
   int? workspace_id;
   Timer? timer;
+  bool isLoading = true;
 
   // Map<String,dynamic>? t_direct;
 
@@ -91,6 +92,7 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
     );
     if (response.statusCode == 200) {
       // setState(() {
+      isLoading = false;
       final data = jsonDecode(response.body);
       s_user_name = data['s_user']['name'];
       t_direct_msg = data['t_direct_messages'];
@@ -226,185 +228,176 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
     //   );
     // });
 
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      SizedBox(
-        height: 110,
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                s_user_name,
-                style: const TextStyle(
-                    fontSize: 30,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.amber),
-              ),
-              // const SizedBox(
-              //   height: 3,
-              // ),
-              Row(
+    return isLoading
+        ? const Center(
+            child: CircularProgressIndicator(
+              color: Colors.amber,
+            ),
+          )
+        : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  IconButton(
-                    onPressed: () {
-                      // Load more items when the button is clicked
-                      setState(() {
-                        // _refreshDirectMessages();
-                        if (r_direct_size! > t_direct_msg.length) {
-                          SharedPrefUtils.saveInt("rdirectsize", 0);
-                        }
-                        _refreshDirectMessages();
-                      });
-                    },
-                    icon: const Icon(
-                      Icons.refresh,
-                      size: 28,
-                      color: Color.fromARGB(255, 48, 47, 47),
+                  Container(
+                    width: 40,
+                    height: 40,
+                    child: Icon(
+                      Icons.person,
+                      size: 35,
                     ),
+                    decoration: BoxDecoration(
+                        shape: BoxShape.circle, color: Colors.amber),
                   ),
-                  const Text(
-                    'もっと読み込む',
-                    style: TextStyle(fontSize: 22, color: Colors.black),
+                  SizedBox(width: 10),
+                  Text(
+                    s_user_name,
+                    style: const TextStyle(
+                        fontSize: 30,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.amber),
                   ),
+                  // const SizedBox(
+                  //   height: 3,
+                  // ),
                 ],
               ),
-            ],
-          ),
-        ),
-      ),
-      Expanded(
-        child: Scrollbar(
-          child: SizedBox(
-            height: 550,
-            child: ListView.builder(
-                controller: directMessageScroller,
-                itemCount: t_direct_msg.length,
-                scrollDirection: Axis.vertical,
-                itemBuilder: (context, index) {
-                  final tDirect = t_direct_msg[index];
-                  return Container(
-                    margin: const EdgeInsets.all(8.0),
-                    color: const Color.fromARGB(226, 233, 238, 239),
-                    padding: const EdgeInsets.all(8.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          DateFormat('yyyy-MM-dd hh:m a')
-                              .format(DateTime.parse(tDirect['created_at'])),
-                          style: const TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.amber,
+            ),
+            Expanded(
+              child: Scrollbar(
+                child: SizedBox(
+                  height: 550,
+                  child: ListView.builder(
+                      controller: directMessageScroller,
+                      itemCount: t_direct_msg.length,
+                      scrollDirection: Axis.vertical,
+                      itemBuilder: (context, index) {
+                        final tDirect = t_direct_msg[index];
+                        return Container(
+                          margin: const EdgeInsets.all(8.0),
+                          color: const Color.fromARGB(226, 233, 238, 239),
+                          padding: const EdgeInsets.all(8.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                DateFormat('yyyy-MM-dd hh:m a').format(
+                                    DateTime.parse(tDirect['created_at'])),
+                                style: const TextStyle(
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.amber,
+                                ),
+                              ),
+                              const SizedBox(
+                                height: 8,
+                              ),
+                              Row(
+                                children: [
+                                  Text(
+                                    '${index + 1}.',
+                                    style: const TextStyle(
+                                      fontSize: 18,
+                                    ),
+                                  ),
+                                  const SizedBox(
+                                    width: 5,
+                                  ),
+                                  Expanded(
+                                    flex: 4,
+                                    child: Text(
+                                      tDirect['name'],
+                                      style: const TextStyle(
+                                        fontSize: 18,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(
+                                    width: 5,
+                                  ),
+                                  IconButton(
+                                    onPressed: () {
+                                      _directmsgshow(tDirect['id']);
+                                    },
+                                    icon: const Icon(
+                                      Icons.message,
+                                      size: 25,
+                                      color: Colors.amber,
+                                    ),
+                                  ),
+                                  Text(
+                                    tDirect['count'].toString(),
+                                    style: const TextStyle(color: Colors.amber),
+                                  ),
+                                  if (t_direct_star_msgids
+                                      .contains(tDirect['id']))
+                                    IconButton(
+                                      onPressed: () {
+                                        _deleteStarDirectMsg(tDirect['id']);
+                                      },
+                                      icon: const Icon(
+                                        Icons.star,
+                                        size: 25,
+                                        color: Colors.amber,
+                                      ),
+                                    ),
+                                  if (!t_direct_star_msgids
+                                      .contains(tDirect['id']))
+                                    IconButton(
+                                      onPressed: () {
+                                        _createStarDirectMsg(tDirect['id']);
+                                      },
+                                      icon: const Icon(
+                                        Icons.star_border_outlined,
+                                        size: 25,
+                                        color: Colors.amber,
+                                      ),
+                                    ),
+                                  IconButton(
+                                    onPressed: () {
+                                      _deleteDirectMsg(tDirect['id']);
+                                    },
+                                    icon: const Icon(
+                                      Icons.delete,
+                                      size: 25,
+                                      color: Colors.amber,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(
+                                height: 8,
+                              ),
+                              Row(
+                                children: [
+                                  const SizedBox(
+                                    width: 15,
+                                  ),
+                                  const Text(
+                                    '--> ',
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Text(
+                                      tDirect['directmsg'],
+                                      style: const TextStyle(
+                                        fontSize: 18,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
                           ),
-                        ),
-                        const SizedBox(
-                          height: 8,
-                        ),
-                        Row(
-                          children: [
-                            Text(
-                              '${index + 1}.',
-                              style: const TextStyle(
-                                fontSize: 18,
-                              ),
-                            ),
-                            const SizedBox(
-                              width: 5,
-                            ),
-                            Expanded(
-                              flex: 4,
-                              child: Text(
-                                tDirect['name'],
-                                style: const TextStyle(
-                                  fontSize: 18,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(
-                              width: 5,
-                            ),
-                            IconButton(
-                              onPressed: () {
-                                _directmsgshow(tDirect['id']);
-                              },
-                              icon: const Icon(
-                                Icons.message,
-                                size: 25,
-                                color: Colors.amber,
-                              ),
-                            ),
-                            Text(
-                              tDirect['count'].toString(),
-                              style: const TextStyle(color: Colors.amber),
-                            ),
-                            if (t_direct_star_msgids.contains(tDirect['id']))
-                              IconButton(
-                                onPressed: () {
-                                  _deleteStarDirectMsg(tDirect['id']);
-                                },
-                                icon: const Icon(
-                                  Icons.star,
-                                  size: 25,
-                                  color: Colors.amber,
-                                ),
-                              ),
-                            if (!t_direct_star_msgids.contains(tDirect['id']))
-                              IconButton(
-                                onPressed: () {
-                                  _createStarDirectMsg(tDirect['id']);
-                                },
-                                icon: const Icon(
-                                  Icons.star_border_outlined,
-                                  size: 25,
-                                  color: Colors.amber,
-                                ),
-                              ),
-                            IconButton(
-                              onPressed: () {
-                                _deleteDirectMsg(tDirect['id']);
-                              },
-                              icon: const Icon(
-                                Icons.delete,
-                                size: 25,
-                                color: Colors.amber,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 8,
-                        ),
-                        Row(
-                          children: [
-                            const SizedBox(
-                              width: 15,
-                            ),
-                            const Text(
-                              '--> ',
-                              style: TextStyle(
-                                fontSize: 18,
-                              ),
-                            ),
-                            Expanded(
-                              child: Text(
-                                tDirect['directmsg'],
-                                style: const TextStyle(
-                                  fontSize: 18,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  );
-                }),
-          ),
-        ),
-      ),
-    ]);
+                        );
+                      }),
+                ),
+              ),
+            ),
+          ]);
   }
 }
 

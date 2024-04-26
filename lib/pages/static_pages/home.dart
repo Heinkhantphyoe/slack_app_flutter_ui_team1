@@ -78,6 +78,7 @@ class _MyHomePageState extends State<MyHomePage> {
           padding: EdgeInsets.only(top: 20.0),
           child: Column(
             children: [
+              const SizedBox(height: 15),
               Container(
                   width: 400,
                   height: 300,
