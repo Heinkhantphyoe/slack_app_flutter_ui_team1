@@ -354,16 +354,19 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
                                         color: Colors.amber,
                                       ),
                                     ),
-                                  IconButton(
-                                    onPressed: () {
-                                      _deleteDirectMsg(tDirect['id']);
-                                    },
-                                    icon: const Icon(
-                                      Icons.delete,
-                                      size: 25,
-                                      color: Colors.amber,
-                                    ),
-                                  ),
+                                  if (s_user_id == user_id)
+                                    IconButton(
+                                      onPressed: () {
+                                        _deleteDirectMsg(tDirect['id']);
+                                      },
+                                      icon: const Icon(
+                                        Icons.delete,
+                                        size: 25,
+                                        color: Colors.amber,
+                                      ),
+                                    )
+                                  else
+                                    const Text("")
                                 ],
                               ),
                               const SizedBox(

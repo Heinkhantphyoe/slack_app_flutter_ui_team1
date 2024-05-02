@@ -222,7 +222,7 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
                   [
                     Padding(
                       padding: const EdgeInsets.symmetric(
-                          vertical: 0, horizontal: 0),
+                          vertical: 5, horizontal: 0),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
@@ -317,10 +317,13 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
                                 ),
                               ),
                               Expanded(
-                                child: Text(
-                                  directMsg,
-                                  style: const TextStyle(
-                                    fontSize: 18,
+                                child: Container(
+                                  height: 80,
+                                  child: SingleChildScrollView(
+                                    child: Text(
+                                      directMsg,
+                                      style: const TextStyle(fontSize: 18),
+                                    ),
                                   ),
                                 ),
                               ),

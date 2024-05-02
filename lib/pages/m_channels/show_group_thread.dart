@@ -122,6 +122,7 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
   @override
   Widget build(BuildContext context) {
     ScrollController threadScroller = ScrollController();
+    ScrollController scroller = ScrollController();
     return Scaffold(
       appBar: MyAppBarWidget(),
       drawer: Leftpannel(),
@@ -138,15 +139,15 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
                       const EdgeInsets.symmetric(vertical: 10, horizontal: 0),
                   color: const Color.fromARGB(255, 66, 66, 66),
                   child: Row(
-                    children: [                   
+                    children: [
                       IconButton(
                           onPressed: () {
-                             Navigator.pushAndRemoveUntil(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => ShowChannel(
-                                      channelData:channelData )),
-                              (route) => false);
+                            Navigator.pushAndRemoveUntil(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) =>
+                                        ShowChannel(channelData: channelData)),
+                                (route) => false);
                           },
                           icon: Icon(
                             Icons.arrow_back_rounded,
@@ -205,9 +206,14 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
                       const Icon(Icons.arrow_forward),
                       const SizedBox(width: 15.0),
                       Expanded(
-                        child: Text(tGroupMessage,
-                            style: const TextStyle(fontSize: 18.0)),
-                      ),
+                        child: Container(
+                          height: 80,
+                          child: SingleChildScrollView(
+                            child: Text(tGroupMessage,
+                                style: const TextStyle(fontSize: 18.0)),
+                          ),
+                        ),
+                      )
                     ],
                   ),
                 ),
