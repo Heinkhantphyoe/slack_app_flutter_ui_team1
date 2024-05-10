@@ -105,7 +105,6 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
     timer = Timer.periodic(
         Duration(seconds: 2),
         (Timer t) => setState(() {
-              // print("ChangePassword");
               if (member_status == false) {
                 timerHome?.cancel();
                 Navigator.pushAndRemoveUntil(

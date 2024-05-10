@@ -132,8 +132,7 @@ class _ShowChannelState extends State<ShowChannel> {
   @override
   void initState() {
     super.initState();
-    print("ShowChannelMember");
-    print(member_status);
+    
     timer = Timer.periodic(
         Duration(seconds: 2),
         (Timer t) => setState(() {

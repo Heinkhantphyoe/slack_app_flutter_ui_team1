@@ -57,8 +57,7 @@ class _AllUnreadState extends State<AllUnread> {
           t_group_messages = data['t_group_messages'];
           t_group_threads = data['t_group_threads'];
 
-          print('direct unread thread ....');
-          print(t_direct_threads);
+        
         });
       } else {
         throw Exception("Failed to load data");
