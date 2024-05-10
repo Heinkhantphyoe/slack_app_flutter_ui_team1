@@ -1,14 +1,14 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:intl/intl.dart';
 import 'package:slack_app_ui/pages/layouts/appbar.dart';
+import 'package:slack_app_ui/pages/layouts/log_out.dart';
 import 'package:slack_app_ui/pages/leftpannels/leftpannel.dart';
 import 'package:slack_app_ui/pages/direct_thread_show/showthread.dart';
 import 'package:slack_app_ui/pages/share_pref_utils.dart';
+import 'package:slack_app_ui/pages/static_pages/home.dart';
 
 class directmsgshow extends StatefulWidget {
   const directmsgshow({super.key});
@@ -27,7 +27,6 @@ class _directmsgshowState extends State<directmsgshow> {
           Expanded(
             child: DirectMessageLists(),
           ),
-          // SizedBox(width: 10),
           SizedBox(
             height: 70,
             child: SendDirectMessage(),
@@ -47,7 +46,6 @@ class DirectMessageLists extends StatefulWidget {
 }
 
 class _DirectMessageListsState extends State<DirectMessageLists> {
-  // final data;
   String s_user_name = "";
   dynamic t_direct_msg = [];
   dynamic t_direct_star_msgids = [];
@@ -59,14 +57,20 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
   Timer? timer;
   bool isLoading = true;
 
-  // Map<String,dynamic>? t_direct;
-
   @override
   void initState() {
     super.initState();
     timer = Timer.periodic(
         Duration(seconds: 2),
         (Timer t) => setState(() {
+              // print("ChangePassword");
+              if (member_status == false) {
+                timerHome?.cancel();
+                Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(builder: (context) => Logout()),
+                    (route) => false);
+              }
               _fetchDirectMsgLists();
             }));
   }
@@ -91,13 +95,11 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
       },
     );
     if (response.statusCode == 200) {
-      // setState(() {
       isLoading = false;
       final data = jsonDecode(response.body);
       s_user_name = data['s_user']['name'];
       t_direct_msg = data['t_direct_messages'];
       t_direct_star_msgids = data['t_direct_star_msgids'];
-      // });
     } else {
       throw Exception("Failed to load data");
     }
@@ -105,20 +107,12 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
 
   Future<void> _deleteDirectMsg(int id) async {
     try {
-      final response = await http.delete(
+      await http.delete(
           Uri.parse("https://slackapi-team1.onrender.com/directmsg/$id"),
           headers: {
             'Authorization': 'Bearer $token',
             'Content-Type': 'application/json; charset=UTF-8',
           });
-      // if (response.statusCode == 200) {
-      //   Navigator.push(
-      //     context,
-      //     MaterialPageRoute(builder: (context) => const directmsgshow()),
-      //   );
-      // } else {
-      //   throw Exception('Failed to delete data');
-      // }
     } catch (error) {
       print(error);
     }
@@ -126,21 +120,13 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
 
   Future<void> _createStarDirectMsg(int id) async {
     try {
-      final response = await http.post(
+      await http.post(
           Uri.parse(
               "https://slackapi-team1.onrender.com/star?directmsgid=$id&user_id=$user_id"),
           headers: {
             'Authorization': 'Bearer $token',
             'Content-Type': 'application/json; charset=UTF-8',
           });
-      // if (response.statusCode == 200) {
-      //   Navigator.push(
-      //     context,
-      //     MaterialPageRoute(builder: (context) => const directmsgshow()),
-      //   );
-      // } else {
-      //   throw Exception('Failed to star message');
-      // }
     } catch (error) {
       print(error);
     }
@@ -148,23 +134,13 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
 
   Future<void> _deleteStarDirectMsg(int id) async {
     try {
-      final response = await http.delete(
+      await http.delete(
           Uri.parse(
               "https://slackapi-team1.onrender.com/unstar?directmsgid=$id"),
           headers: {
             'Authorization': 'Bearer $token',
             'Content-Type': 'application/json; charset=UTF-8',
           });
-      // if (response.statusCode == 200) {
-      //   setState(() {
-      //     Navigator.push(
-      //       context,
-      //       MaterialPageRoute(builder: (context) => const directmsgshow()),
-      //     );
-      //   });
-      // } else {
-      //   throw Exception('Failed to unstar message');
-      // }
     } catch (error) {
       print(error);
     }
@@ -199,15 +175,6 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
           final data = jsonDecode(response.body);
           SharedPrefUtils.saveInt("rdirectsize", data);
           _fetchDirectMsgLists();
-          // s_user_name = data['refresh_direct']['s_user']['name'];
-          // t_direct_msg = data['refresh_direct']['t_direct_messages'];
-          // t_direct_star_msgids = data['refresh_direct']['t_direct_star_msgids'];
-          // if (showLastTen) {
-          //   t_direct_msg = t_direct_msg.reversed.take(10).toList(); // Reversed
-          // } else {
-          //   t_direct_msg = t_direct_msg.reversed.toList(); // Unreversed
-          // }
-          // showLastTen = !showLastTen; // Toggle showLastTen state
         });
       } else {
         throw Exception("Failed to refresh direct messages");
@@ -220,13 +187,6 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
   @override
   Widget build(BuildContext context) {
     ScrollController directMessageScroller = ScrollController();
-    // SchedulerBinding.instance.addPostFrameCallback((_) {
-    //   directMessageScroller.animateTo(
-    //     directMessageScroller.position.maxScrollExtent,
-    //     duration: const Duration(milliseconds: 60),
-    //     curve: Curves.easeOut,
-    //   );
-    // });
 
     return isLoading
         ? const Center(
@@ -258,11 +218,32 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
                         fontWeight: FontWeight.bold,
                         color: Colors.amber),
                   ),
-                  // const SizedBox(
-                  //   height: 3,
-                  // ),
                 ],
               ),
+            ),
+            Row(
+              children: [
+                IconButton(
+                  onPressed: () {
+                    // Load more items when the button is clicked
+                    setState(() {
+                      if (r_direct_size! > t_direct_msg.length) {
+                        SharedPrefUtils.saveInt("rdirectsize", 0);
+                      }
+                      _refreshDirectMessages();
+                    });
+                  },
+                  icon: const Icon(
+                    Icons.refresh,
+                    size: 28,
+                    color: Color.fromARGB(255, 48, 47, 47),
+                  ),
+                ),
+                const Text(
+                  'もっと読み込む',
+                  style: TextStyle(fontSize: 22, color: Colors.black),
+                ),
+              ],
             ),
             Expanded(
               child: Scrollbar(
@@ -354,7 +335,7 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
                                         color: Colors.amber,
                                       ),
                                     ),
-                                  if (s_user_id == user_id)
+                                  if (user_id == tDirect["send_user_id"])
                                     IconButton(
                                       onPressed: () {
                                         _deleteDirectMsg(tDirect['id']);
@@ -365,8 +346,6 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
                                         color: Colors.amber,
                                       ),
                                     )
-                                  else
-                                    const Text("")
                                 ],
                               ),
                               const SizedBox(
@@ -433,7 +412,7 @@ class _SendDirectMessageState extends State<SendDirectMessage> {
     } else {
       print(message);
     }
-    final response = await http.post(
+    await http.post(
       Uri.parse(
           "https://slackapi-team1.onrender.com/directmsg?send_user_id=$user_id&receive_user_id=$s_user_id"),
       headers: <String, String>{
@@ -444,18 +423,12 @@ class _SendDirectMessageState extends State<SendDirectMessage> {
         'message': message,
       }),
     );
-    // final data = jsonDecode(response.body);
-    setState(() {
-      if (response.statusCode == 200) {
-        status = true;
-      }
-    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(10.0),
+      padding: const EdgeInsets.fromLTRB(10, 0, 10, 20),
       child: Row(
         children: [
           Expanded(
@@ -470,7 +443,7 @@ class _SendDirectMessageState extends State<SendDirectMessage> {
                     borderSide: BorderSide(color: Colors.amber)),
                 border: OutlineInputBorder(
                     borderRadius: BorderRadius.all(Radius.circular(5))),
-                contentPadding: EdgeInsets.all(5),
+                contentPadding: EdgeInsets.all(5.0),
                 hintText: 'メッセージ',
               ),
             ),
@@ -479,13 +452,7 @@ class _SendDirectMessageState extends State<SendDirectMessage> {
           TextButton(
             onPressed: () async {
               await _sendDirectmsgLists();
-              if (status == true) {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const directmsgshow()),
-                );
-              }
+              _messageController.clear();
             },
             style: ElevatedButton.styleFrom(
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),

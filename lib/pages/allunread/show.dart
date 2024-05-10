@@ -1,11 +1,14 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:http/http.dart' as http;
 import 'package:slack_app_ui/pages/layouts/appbar.dart';
+import 'package:slack_app_ui/pages/layouts/log_out.dart';
 import 'package:slack_app_ui/pages/leftpannels/leftpannel.dart';
 import 'package:slack_app_ui/pages/share_pref_utils.dart';
+import 'package:slack_app_ui/pages/static_pages/home.dart';
 
 class AllUnread extends StatefulWidget {
   const AllUnread({super.key});
@@ -17,9 +20,12 @@ class _AllUnreadState extends State<AllUnread> {
   dynamic t_direct_messages = [];
   dynamic t_direct_threads = [];
   dynamic t_user_channelids = [];
+  dynamic t_user_channelthreadids = [];
   dynamic t_group_messages = [];
   String? token = "";
   int? user_id;
+  int? workspace_id;
+  dynamic t_group_threads = [];
 
   @override
   void initState() {
@@ -30,11 +36,12 @@ class _AllUnreadState extends State<AllUnread> {
   Future<void> _fetchDirectUnreadMsg() async {
     token = await SharedPrefUtils.getStr("token");
     user_id = await SharedPrefUtils.getInt("userid");
+    workspace_id = await SharedPrefUtils.getInt("workspaceid");
 
     try {
       final response = await http.get(
         Uri.parse(
-            "https://slackapi-team1.onrender.com/allunread?user_id=$user_id"),
+            "https://slackapi-team1.onrender.com/allunread?user_id=$user_id&workspace_id=$workspace_id"),
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json; charset=UTF-8',
@@ -46,10 +53,13 @@ class _AllUnreadState extends State<AllUnread> {
           t_direct_messages = data['t_direct_messages'];
           t_direct_threads = data['t_direct_threads'];
           t_user_channelids = data['t_user_channelids'];
+          t_user_channelthreadids = data['t_user_channelthreadids'];
           t_group_messages = data['t_group_messages'];
+          t_group_threads = data['t_group_threads'];
+
+          print('direct unread thread ....');
+          print(t_direct_threads);
         });
-        print("###############");
-        print(t_user_channelids);
       } else {
         throw Exception("Failed to load data");
       }
@@ -58,7 +68,9 @@ class _AllUnreadState extends State<AllUnread> {
 
   @override
   Widget build(BuildContext context) {
-    int number = 1;
+    int groupCount = 1;
+    int threadCount = 1;
+
     return Scaffold(
       appBar: MyAppBarWidget(),
       body: CustomScrollView(
@@ -252,6 +264,8 @@ class _AllUnreadState extends State<AllUnread> {
           const SliverToBoxAdapter(
             child: SizedBox(height: 25),
           ),
+
+          // GroupUnreadMessage
           const SliverToBoxAdapter(
             child: Text(
               'グループ未読メッセージ',
@@ -277,7 +291,19 @@ class _AllUnreadState extends State<AllUnread> {
                           Row(
                             children: [
                               Text(
-                                '${number++}.',
+                                tGroup['channel_name'],
+                                style: TextStyle(
+                                    fontSize: 20, color: Colors.amber),
+                              )
+                            ],
+                          ),
+                          const SizedBox(
+                            height: 10.0,
+                          ),
+                          Row(
+                            children: [
+                              Text(
+                                "${groupCount++}",
                                 style: const TextStyle(
                                   fontSize: 18,
                                 ),
@@ -336,6 +362,113 @@ class _AllUnreadState extends State<AllUnread> {
                 return Container();
               },
               childCount: t_group_messages.length,
+            ),
+          ),
+
+          // GroupThreadUnreadMessage
+          const SliverToBoxAdapter(
+            child: Divider(thickness: 1, color: Colors.grey),
+          ),
+
+          const SliverToBoxAdapter(
+            child: SizedBox(height: 25),
+          ),
+
+          const SliverToBoxAdapter(
+            child: Text(
+              'グループスレッドの未読メッセージ',
+              style: TextStyle(
+                  fontSize: 22,
+                  color: Colors.amber,
+                  fontWeight: FontWeight.bold),
+            ),
+          ),
+          SliverList(
+            delegate: SliverChildBuilderDelegate(
+              (BuildContext context, int index) {
+                final tGroupThread = t_group_threads[index];
+                for (var tUserChannelThreadId in t_user_channelthreadids) {
+                  if (int.parse(tUserChannelThreadId) == tGroupThread["id"]) {
+                    return Container(
+                      margin: const EdgeInsets.all(8.0),
+                      color: const Color.fromARGB(226, 233, 238, 239),
+                      padding: const EdgeInsets.all(8.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Text(
+                                tGroupThread["channel_name"],
+                                style: TextStyle(
+                                    fontSize: 20.0, color: Colors.amber),
+                              )
+                            ],
+                          ),
+                          SizedBox(height: 10.0),
+                          Row(
+                            children: [
+                              Text(
+                                '${threadCount++}.',
+                                style: const TextStyle(
+                                  fontSize: 18,
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                flex: 2,
+                                child: Text(
+                                  tGroupThread['name'],
+                                  style: const TextStyle(
+                                    fontSize: 18,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 5),
+                              Expanded(
+                                flex: 3,
+                                child: Text(
+                                  DateFormat('yyyy-MM-dd/ hh:mm a').format(
+                                      DateTime.parse(
+                                          tGroupThread['created_at'])),
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 7),
+                          Row(
+                            children: [
+                              const SizedBox(width: 25),
+                              const Expanded(
+                                child: Text(
+                                  '--> ',
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                flex: 10,
+                                child: Text(
+                                  tGroupThread['groupthreadmsg'],
+                                  style: const TextStyle(
+                                    fontSize: 18,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    );
+                  }
+                }
+                return Container();
+              },
+              childCount: t_group_threads.length,
             ),
           ),
         ],

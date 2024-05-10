@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:slack_app_ui/pages/m_workspace/new.dart';
 import 'package:slack_app_ui/pages/sessions/new.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:slack_app_ui/pages/static_pages/home.dart';
 
 class Welcome extends StatefulWidget {
   const Welcome({super.key});
@@ -11,6 +12,11 @@ class Welcome extends StatefulWidget {
 }
 
 class _WelcomeState extends State<Welcome> {
+  @override
+  void initState() {
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,9 +28,7 @@ class _WelcomeState extends State<Welcome> {
           children: [
             SizedBox(height: 170.0),
             Container(
-                width: 140,
-                height: 140,
-                child: Image.asset("assets/chat.png")),
+                width: 140, height: 140, child: Image.asset("assets/chat.png")),
             SizedBox(height: 50.0),
             Center(
                 child: Animate(

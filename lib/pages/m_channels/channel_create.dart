@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:slack_app_ui/models/channel.dart';
 import 'package:slack_app_ui/pages/layouts/appbar.dart';
+import 'package:slack_app_ui/pages/layouts/log_out.dart';
 import 'package:slack_app_ui/pages/leftpannels/leftpannel.dart';
 import 'package:slack_app_ui/pages/share_pref_utils.dart';
 import 'package:slack_app_ui/pages/static_pages/home.dart';
@@ -43,13 +45,32 @@ class _ChannelCreateState extends State<ChannelCreate> {
   int? channel_status;
   Future<Channel>? futureChannel;
   final _formKey = GlobalKey<FormState>();
+  Timer? timer;
 
   @override
   void initState() {
     setState(() {
       channel_status = 0;
     });
+    timer = Timer.periodic(
+        Duration(seconds: 2),
+        (Timer t) => setState(() {
+              // print("ChangePassword");
+              if (member_status == false) {
+                timerHome?.cancel();
+                Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(builder: (context) => Logout()),
+                    (route) => false);
+              }
+            }));
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    timer?.cancel();
+    super.dispose();
   }
 
   @override

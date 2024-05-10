@@ -1,17 +1,21 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:slack_app_ui/pages/layouts/appbar.dart';
+import 'package:slack_app_ui/pages/layouts/log_out.dart';
 import 'package:slack_app_ui/pages/leftpannels/leftpannel.dart';
 import 'package:slack_app_ui/pages/m_channels/show_channel.dart';
 import 'package:slack_app_ui/pages/share_pref_utils.dart';
 import 'package:slack_app_ui/pages/static_pages/home.dart';
 
 class EditChannel extends StatefulWidget {
-  EditChannel({super.key, required this.channelData});
+  EditChannel(
+      {super.key, required this.channelData, required this.channelName});
 
   dynamic channelData;
+  String channelName;
 
   @override
   State<EditChannel> createState() => _EditChannelState();
@@ -19,13 +23,14 @@ class EditChannel extends StatefulWidget {
 
 class _EditChannelState extends State<EditChannel> {
   late TextEditingController channelNameController =
-      TextEditingController(text: widget.channelData["channel_name"]);
+      TextEditingController(text: widget.channelName);
   int? channel_status;
   final _formKey = GlobalKey<FormState>();
   String? token;
   int? user_id;
   int? workspace_id;
   bool status = false;
+  Timer? timer;
 
   Future editChannel(String channelName, int channelStatus) async {
     user_id = await SharedPrefUtils.getInt("userid");
@@ -56,6 +61,24 @@ class _EditChannelState extends State<EditChannel> {
   void initState() {
     super.initState();
     channel_status = widget.channelData["channel_status"] ? 1 : 0;
+    timer = Timer.periodic(
+        Duration(seconds: 2),
+        (Timer t) => setState(() {
+              // print("ChangePassword");
+              if (member_status == false) {
+                timerHome?.cancel();
+                Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(builder: (context) => Logout()),
+                    (route) => false);
+              }
+            }));
+  }
+
+  @override
+  void dispose() {
+    timer?.cancel();
+    super.dispose();
   }
 
   @override

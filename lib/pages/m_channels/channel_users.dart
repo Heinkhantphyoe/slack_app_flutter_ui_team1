@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:slack_app_ui/pages/layouts/appbar.dart';
+import 'package:slack_app_ui/pages/layouts/log_out.dart';
 import 'package:slack_app_ui/pages/leftpannels/leftpannel.dart';
 import 'package:slack_app_ui/pages/m_channels/show_channel.dart';
 import 'package:slack_app_ui/pages/share_pref_utils.dart';
@@ -26,9 +28,35 @@ class _ChannelUsersState extends State<ChannelUsers> {
   int? user_id;
   String? token;
   bool status = false;
+  Timer? timer;
 
   List<String> nameLists = [];
   String _name = "";
+
+  @override
+  void initState() {
+    super.initState();
+    getChannelUserData();
+    getHome();
+    timer = Timer.periodic(
+        Duration(seconds: 2),
+        (Timer t) => setState(() {
+              // print("ChangePassword");
+              if (member_status == false) {
+                timerHome?.cancel();
+                Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(builder: (context) => Logout()),
+                    (route) => false);
+              }
+            }));
+  }
+
+  @override
+  void dispose() {
+    timer?.cancel();
+    super.dispose();
+  }
 
   Future<void> getChannelUserData() async {
     token = await SharedPrefUtils.getStr("token");
@@ -110,13 +138,6 @@ class _ChannelUsersState extends State<ChannelUsers> {
   }
 
   @override
-  void initState() {
-    super.initState();
-    getChannelUserData();
-    getHome();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: MyAppBarWidget(),
@@ -158,11 +179,9 @@ class _ChannelUsersState extends State<ChannelUsers> {
                   if (mChannelsIds.contains(sChannelId))
                     Expanded(
                       child: Material(
-                        borderRadius: BorderRadius.circular(
-                            8.0), // Adjust the border radius as needed
-                        elevation: 2, // Add elevation if desired
-                        borderOnForeground:
-                            true, // Ensures the border is drawn on top of the children
+                        borderRadius: BorderRadius.circular(8.0),
+                        elevation: 2,
+                        borderOnForeground: true,
                         child: DropdownButtonFormField(
                           items: nameLists.map((String name) {
                             return DropdownMenuItem(
@@ -175,7 +194,6 @@ class _ChannelUsersState extends State<ChannelUsers> {
                             );
                           }).toList(),
                           onChanged: (newValue) {
-                            // do other stuff with _category
                             setState(() => _name = newValue!);
                           },
                           hint: const Text("名称を選択してください"),
@@ -233,12 +251,8 @@ class _ChannelUsersState extends State<ChannelUsers> {
                     child: Text("名称",
                         style: TextStyle(fontWeight: FontWeight.bold))),
                 Expanded(
-                    flex: 5,
+                    flex: 7,
                     child: Text("メール",
-                        style: TextStyle(fontWeight: FontWeight.bold))),
-                Expanded(
-                    flex: 2,
-                    child: Text("セットアップ",
                         style: TextStyle(fontWeight: FontWeight.bold))),
               ],
             ),

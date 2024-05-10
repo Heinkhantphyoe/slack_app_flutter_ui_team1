@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:slack_app_ui/pages/layouts/appbar.dart';
+import 'package:slack_app_ui/pages/layouts/log_out.dart';
 import 'package:slack_app_ui/pages/leftpannels/leftpannel.dart';
 import 'dart:convert';
 import 'package:slack_app_ui/pages/share_pref_utils.dart';
+import 'package:slack_app_ui/pages/static_pages/home.dart';
 
 bool status = false;
 
@@ -177,7 +181,7 @@ class _UserManageState extends State<UserManage> {
                                             child: Text(
                                               '-',
                                               style: TextStyle(
-                                                color: Colors.amber,
+                                                color: Colors.black,
                                                 fontWeight: FontWeight.bold,
                                                 fontSize: 25,
                                               ),

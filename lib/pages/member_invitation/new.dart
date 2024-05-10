@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:slack_app_ui/pages/layouts/appbar.dart';
+import 'package:slack_app_ui/pages/layouts/log_out.dart';
 import 'package:slack_app_ui/pages/leftpannels/leftpannel.dart';
 import 'package:slack_app_ui/pages/share_pref_utils.dart';
 import "package:http/http.dart" as http;
@@ -23,6 +25,7 @@ class _MemberInviteState extends State<MemberInvite> {
   int? user_id;
   dynamic m_workspace = {};
   List<dynamic> m_channels = [];
+  Timer? timer;
 
   // post member data
   Map<String, dynamic> user_workspace = {};
@@ -77,12 +80,6 @@ class _MemberInviteState extends State<MemberInvite> {
         }));
     final body = json.decode(response.body);
     if (body['error'] == null) {
-      // token = body['token'];
-      // error = body['errors'];
-      // user_workspace = body['user_workspace'];
-      // SharedPrefUtils.saveStr("token", body['token']);
-      // SharedPrefUtils.saveInt("userid", body['user_workspace']['userid']);
-      // SharedPrefUtils.saveInt("workspaceid", body['user_workspace']['workspaceid']);
       error = '';
       _isTextBoxVisible = false;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -103,6 +100,23 @@ class _MemberInviteState extends State<MemberInvite> {
   void initState() {
     super.initState();
     _fetchMemberData();
+    timer = Timer.periodic(
+        Duration(seconds: 2),
+        (Timer t) => setState(() {
+              if (member_status == false) {
+                timerHome?.cancel();
+                Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(builder: (context) => Logout()),
+                    (route) => false);
+              }
+            }));
+  }
+
+  @override
+  void dispose() {
+    timer?.cancel();
+    super.dispose();
   }
 
   @override

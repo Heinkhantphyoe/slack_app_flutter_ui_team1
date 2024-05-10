@@ -1,11 +1,17 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:slack_app_ui/pages/layouts/appbar.dart';
+import 'package:slack_app_ui/pages/layouts/log_out.dart';
 import 'package:slack_app_ui/pages/leftpannels/leftpannel.dart';
 import "package:http/http.dart" as http;
 import 'package:slack_app_ui/pages/member_invitation/new.dart';
 import 'package:slack_app_ui/pages/share_pref_utils.dart';
-// import 'package:slack_app_ui/models/muser.dart';
+
+
+bool? member_status;
+Timer? timerHome;
+String userName = '';
 
 class MyHomePage extends StatefulWidget {
   MyHomePage({super.key, required this.title});
@@ -17,7 +23,6 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  String userName = '';
   String? token = "";
   int? workspace_id;
   int? user_id;
@@ -28,23 +33,40 @@ class _MyHomePageState extends State<MyHomePage> {
     super.initState();
     fetchData();
     refresh();
+    timerHome =
+        Timer.periodic(Duration(seconds: 2), (Timer t) => memberStatus());
+  }
+
+  Future<void> memberStatus() async {
+    user_id = await SharedPrefUtils.getInt("userid");
+    final response = await http.get(
+      Uri.parse(
+          "https://slackapi-team1.onrender.com/memberStatus?user_id=$user_id"),
+      headers: {
+        'Content-Type': 'application/json; charset=UTF-8',
+      },
+    );
+    dynamic data;
+    data = json.decode(response.body);
+    member_status = data["memberStatus"];
+  }
+
+  @override
+  void dispose() {
+    timerHome?.cancel();
+    super.dispose();
   }
 
   Future<void> refresh() async {
     token = await SharedPrefUtils.getStr("token");
     user_id = await SharedPrefUtils.getInt("userid");
-    final response = await http.get(
+    await http.get(
       Uri.parse("https://slackapi-team1.onrender.com/refresh?user_id=$user_id"),
       headers: {
         'Authorization': 'Bearer $token',
         'Content-Type': 'application/json; charset=UTF-8',
       },
     );
-    if (response.statusCode == 200) {
-      print("Changed");
-    } else {
-      print("Not yet");
-    }
   }
 
   Future<void> fetchData() async {

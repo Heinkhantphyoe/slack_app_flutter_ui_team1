@@ -5,7 +5,6 @@ import 'package:slack_app_ui/pages/allunread/show.dart';
 import 'package:slack_app_ui/pages/direct_show/show.dart';
 import 'package:slack_app_ui/pages/m_channels/channel_create.dart';
 import 'package:slack_app_ui/pages/m_channels/show_channel.dart';
-import 'package:slack_app_ui/pages/member_invitation/new.dart';
 import "package:http/http.dart" as http;
 import 'package:slack_app_ui/pages/mentionlists/show.dart';
 import 'package:slack_app_ui/pages/share_pref_utils.dart';
@@ -78,7 +77,6 @@ class _LeftpannelState extends State<Leftpannel> {
       backgroundColor: Colors.white,
       child: Scrollbar(
         child: ListView(
-          // Important: Remove any padding from the ListView.
           padding: EdgeInsets.zero,
           children: [
             DrawerHeader(
@@ -97,7 +95,6 @@ class _LeftpannelState extends State<Leftpannel> {
                           SizedBox(width: 10),
                           Text(
                             workspaceName,
-                            // child: Text('CMM',
                             style: const TextStyle(
                                 fontWeight: FontWeight.bold,
                                 color: Colors.amber,
@@ -357,7 +354,6 @@ class _LeftpannelState extends State<Leftpannel> {
                                 fontSize: 18.0,
                                 fontWeight: FontWeight.bold))
                         : const Text(""),
-                    // Other ListTile properties if needed
                   ),
                 );
               }).toList(),

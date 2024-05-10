@@ -18,7 +18,6 @@ class MemberConfirm extends StatefulWidget {
     return _MemberConfirmState(
         email, channel_name, workspace_name, workspaceid);
   }
-  // State<MemberConfirm> createState() => _MemberConfirmState(email);
 }
 
 class _MemberConfirmState extends State<MemberConfirm> {
@@ -41,11 +40,9 @@ class _MemberConfirmState extends State<MemberConfirm> {
 
   Future<bool> createNewMember(
     String name,
-    // String email,
     String password,
     String passwordConfirmation,
-    // String profile_image,
-    // String remember_digest,
+    
   ) async {
     token = await SharedPrefUtils.getStr("token");
     final response = await http.post(
@@ -65,9 +62,7 @@ class _MemberConfirmState extends State<MemberConfirm> {
           'admin': 0,
         }));
     final responseJson = jsonDecode(response.body);
-    // if response.status == 201
-    //     status = true;
-    // end
+   
     if (response.statusCode == 201) {
       setState(() {
         status = true;
@@ -86,18 +81,16 @@ class _MemberConfirmState extends State<MemberConfirm> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          "Slack App",
+          "スラックアプリ",
           style: TextStyle(
-            color: Colors.white,
-            fontSize: 26,
-          ),
+              fontSize: 18, color: Colors.amber, fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
         backgroundColor: Colors.black,
       ),
       body: Container(
         margin: const EdgeInsets.only(
-          top: 40,
+          top: 30,
         ),
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(
@@ -107,25 +100,14 @@ class _MemberConfirmState extends State<MemberConfirm> {
             children: [
               const Center(
                 child: Text(
-                  'Member Confirmation',
+                  '会員確認',
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
-                    fontSize: 23.0,
+                    fontSize: 30.0,
                   ),
                 ),
               ),
               const SizedBox(height: 40.0),
-              Visibility(
-                visible: _isTextBoxVisible,
-                child: Container(
-                  color: const Color.fromARGB(
-                      255, 208, 104, 138), // Background color
-                  padding: const EdgeInsets.all(8.0), // Padding around the text
-                  child: Text(
-                    'The form contains ${error.length.toString()} errors.',
-                  ),
-                ),
-              ),
               Visibility(
                 visible: _isTextBoxVisible,
                 child: ListView.builder(
@@ -133,7 +115,6 @@ class _MemberConfirmState extends State<MemberConfirm> {
                   itemCount: error.length, // Number of error messages
                   itemBuilder: (context, index) {
                     return Row(
-                      // Row to add bullets before each error message
                       crossAxisAlignment:
                           CrossAxisAlignment.start, // Align messages to the top
                       children: [
@@ -164,10 +145,10 @@ class _MemberConfirmState extends State<MemberConfirm> {
                 ),
               ),
               const Text(
-                'Workspaces Name',
+                'ワークスペース名称',
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  fontSize: 16.0,
+                  fontSize: 18.0,
                 ),
               ),
               SizedBox(
@@ -175,6 +156,10 @@ class _MemberConfirmState extends State<MemberConfirm> {
                 child: TextField(
                   readOnly: true,
                   decoration: InputDecoration(
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                          color: Colors.amber), // Set your desired focus color
+                    ),
                     contentPadding:
                         EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                     hintText: '${widget.workspace_name}',
@@ -185,16 +170,21 @@ class _MemberConfirmState extends State<MemberConfirm> {
               ),
               const SizedBox(height: 8.0),
               const Text(
-                'Channel Name',
+                'チャンネル名称',
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  fontSize: 16.0,
+                  fontSize: 18.0,
                 ),
               ),
               SizedBox(
                 height: 45,
                 child: TextField(
+                  readOnly: true,
                   decoration: InputDecoration(
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                          color: Colors.amber), // Set your desired focus color
+                    ),
                     contentPadding:
                         EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                     hintText: '${widget.channel_name}',
@@ -206,10 +196,10 @@ class _MemberConfirmState extends State<MemberConfirm> {
               ),
               const SizedBox(height: 8.0),
               const Text(
-                'Name',
+                '名称',
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  fontSize: 16.0,
+                  fontSize: 18.0,
                 ),
               ),
               SizedBox(
@@ -217,6 +207,10 @@ class _MemberConfirmState extends State<MemberConfirm> {
                 child: TextField(
                   controller: nameController,
                   decoration: const InputDecoration(
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                          color: Colors.amber), // Set your desired focus color
+                    ),
                     contentPadding:
                         EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                     border: OutlineInputBorder(),
@@ -226,10 +220,10 @@ class _MemberConfirmState extends State<MemberConfirm> {
               ),
               const SizedBox(height: 8.0),
               Text(
-                'Email',
+                'メール',
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  fontSize: 16.0,
+                  fontSize: 18.0,
                 ),
               ),
               SizedBox(
@@ -237,6 +231,10 @@ class _MemberConfirmState extends State<MemberConfirm> {
                 child: TextField(
                   readOnly: true,
                   decoration: InputDecoration(
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                          color: Colors.amber), // Set your desired focus color
+                    ),
                     contentPadding:
                         EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                     hintText: '${widget.email}',
@@ -247,10 +245,10 @@ class _MemberConfirmState extends State<MemberConfirm> {
               ),
               const SizedBox(height: 8.0),
               const Text(
-                'Password',
+                'パスワード',
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  fontSize: 16.0,
+                  fontSize: 18.0,
                 ),
               ),
               SizedBox(
@@ -259,6 +257,10 @@ class _MemberConfirmState extends State<MemberConfirm> {
                   obscureText: true,
                   controller: passwordController,
                   decoration: const InputDecoration(
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                          color: Colors.amber), // Set your desired focus color
+                    ),
                     contentPadding:
                         EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                     border: OutlineInputBorder(),
@@ -268,10 +270,10 @@ class _MemberConfirmState extends State<MemberConfirm> {
               ),
               const SizedBox(height: 8.0),
               const Text(
-                'Password Confirmation',
+                'パスワード確認',
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  fontSize: 16.0,
+                  fontSize: 18.0,
                 ),
               ),
               const SizedBox(height: 8.0),
@@ -281,6 +283,10 @@ class _MemberConfirmState extends State<MemberConfirm> {
                   obscureText: true,
                   controller: passwordConfirmController,
                   decoration: const InputDecoration(
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                          color: Colors.amber), // Set your desired focus color
+                    ),
                     contentPadding:
                         EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                     border: OutlineInputBorder(),
@@ -288,7 +294,7 @@ class _MemberConfirmState extends State<MemberConfirm> {
                   ),
                 ),
               ),
-              const SizedBox(height: 8.0),
+              const SizedBox(height: 30.0),
               Center(
                 child: ElevatedButton(
                   onPressed: () async {
@@ -303,16 +309,19 @@ class _MemberConfirmState extends State<MemberConfirm> {
                       _isTextBoxVisible = true;
                     }
                   },
-                  style: ButtonStyle(
-                    backgroundColor: MaterialStateProperty.all<Color>(
-                      Colors.blue, // Set background color
-                    ),
-                    foregroundColor: MaterialStateProperty.all<Color>(
-                      Colors.black, // Set text color
-                    ),
-                    alignment: Alignment.center, // align the text at the center
+                  style: ElevatedButton.styleFrom(
+                    padding: const EdgeInsets.fromLTRB(40, 10, 40, 10),
+                    backgroundColor: Colors.black,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(5)),
                   ),
-                  child: const Text('Create my account'),
+                  child: const Text(
+                    'アカウントを作る',
+                    style: TextStyle(
+                        fontSize: 18.0,
+                        color: Colors.amber,
+                        fontWeight: FontWeight.bold),
+                  ),
                 ),
               ),
             ],
@@ -328,8 +337,7 @@ void showSuccessDialog(BuildContext context) {
     context: context,
     builder: (BuildContext context) {
       return AlertDialog(
-        title: const Text('Sign Up Success'),
-        content: const Text('Congratulations! Your sign-up was successful.'),
+        content: const Text('おめでとう！サインアップは成功しました。'),
         actions: [
           TextButton(
             onPressed: () {

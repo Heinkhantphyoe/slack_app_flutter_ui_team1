@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -196,7 +197,6 @@ class _MentionListsState extends State<MentionLists> {
                       );
                     },
                   ),
-                  // ----------GROUP THREAD MENTION LISTS-----------
                   const Text(
                     'グループスレッドメンションリスト',
                     style: TextStyle(
@@ -210,12 +210,10 @@ class _MentionListsState extends State<MentionLists> {
                   ListView.builder(
                     scrollDirection: Axis.vertical,
                     shrinkWrap: true,
-                    physics:
-                        const NeverScrollableScrollPhysics(), // Disable ListView scrolling
+                    physics: const NeverScrollableScrollPhysics(),
                     itemCount: t_group_threads.length,
                     itemBuilder: (BuildContext context, int index) {
                       final tGroupThread = t_group_threads[index];
-                      int count = 1;
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [

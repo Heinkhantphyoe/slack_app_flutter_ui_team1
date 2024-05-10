@@ -5,9 +5,11 @@ import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:slack_app_ui/pages/layouts/appbar.dart';
+import 'package:slack_app_ui/pages/layouts/log_out.dart';
 import 'package:slack_app_ui/pages/leftpannels/leftpannel.dart';
 import 'package:slack_app_ui/pages/m_channels/show_channel.dart';
 import 'package:slack_app_ui/pages/share_pref_utils.dart';
+import 'package:slack_app_ui/pages/static_pages/home.dart';
 
 class ShowGroupThread extends StatefulWidget {
   ShowGroupThread({
@@ -60,7 +62,6 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
     final dynamic data = json.decode(respone.body);
 
     if (respone.statusCode == 200) {
-      //setState(() {
       isLoading = false;
       channelName = data["retrieveGroupThread"]["s_channel"]["channel_name"];
       userCount = data["retrieveGroupThread"]["u_count"];
@@ -75,7 +76,6 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
       tGroupThread = data["retrieveGroupThread"]["t_group_threads"];
       tGroupThreadStarMsgids =
           data["retrieveGroupThread"]["t_group_star_thread_msgids"];
-      //});
     } else {
       throw Exception("failed to load");
     }
@@ -94,11 +94,8 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
         });
     final dynamic data = json.decode(response.body);
     if (response.statusCode == 200) {
-      //setState(() {
       channelData = data["retrieveGroupMessage"]["s_channel"];
       channelUsersLists = data["retrieveGroupMessage"]["m_channel_users"];
-
-      // });
     }
   }
 
@@ -108,6 +105,14 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
     timer = Timer.periodic(
         Duration(seconds: 2),
         (Timer t) => setState(() {
+              // print("ChangePassword");
+              if (member_status == false) {
+                timerHome?.cancel();
+                Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(builder: (context) => Logout()),
+                    (route) => false);
+              }
               showThreadMessage(widget.channelId, widget.message["id"]);
               retrieveGroupMessage();
             }));
@@ -122,7 +127,6 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
   @override
   Widget build(BuildContext context) {
     ScrollController threadScroller = ScrollController();
-    ScrollController scroller = ScrollController();
     return Scaffold(
       appBar: MyAppBarWidget(),
       drawer: Leftpannel(),
@@ -201,20 +205,20 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
                 ),
                 Container(
                   padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
-                  child: Row(
-                    children: [
-                      const Icon(Icons.arrow_forward),
-                      const SizedBox(width: 15.0),
-                      Expanded(
-                        child: Container(
-                          height: 80,
+                  child: Container(
+                    height: 80,
+                    child: Row(
+                      children: [
+                        const Icon(Icons.arrow_forward),
+                        const SizedBox(width: 15.0),
+                        Expanded(
                           child: SingleChildScrollView(
                             child: Text(tGroupMessage,
                                 style: const TextStyle(fontSize: 18.0)),
                           ),
-                        ),
-                      )
-                    ],
+                        )
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: 10.0),
@@ -303,17 +307,6 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
                                     onPressed: () async {
                                       await destroyThreadStar(
                                           tGroupThread[index]["id"]);
-                                      // if (status == true) {
-                                      //   Navigator.pushAndRemoveUntil(
-                                      //       context,
-                                      //       MaterialPageRoute(
-                                      //           builder: (context) =>
-                                      //               ShowGroupThread(
-                                      //                   message: widget.message,
-                                      //                   channelId:
-                                      //                       widget.channelId)),
-                                      //       (route) => false);
-                                      // }
                                     },
                                     icon: const Icon(
                                       Icons.star,
@@ -325,44 +318,23 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
                                     onPressed: () async {
                                       await createThreadStar(
                                           tGroupThread[index]["id"]);
-                                      // if (status == true) {
-                                      //   Navigator.pushAndRemoveUntil(
-                                      //       context,
-                                      //       MaterialPageRoute(
-                                      //           builder: (context) =>
-                                      //               ShowGroupThread(
-                                      //                   message: widget.message,
-                                      //                   channelId:
-                                      //                       widget.channelId)),
-                                      //       (route) => false);
-                                      // }
                                     },
                                     icon: const Icon(
                                       Icons.star_outline,
                                       color: Colors.amber,
                                     ),
                                   ),
-                                IconButton(
-                                    onPressed: () async {
-                                      await deleteGroupThreadMessage(
-                                          tGroupThread[index]["id"],
-                                          widget.channelId);
-                                      // if (status == true) {
-                                      //   Navigator.pushAndRemoveUntil(
-                                      //       context,
-                                      //       MaterialPageRoute(
-                                      //           builder: (context) =>
-                                      //               ShowGroupThread(
-                                      //                   message: widget.message,
-                                      //                   channelId:
-                                      //                       widget.channelId)),
-                                      //       (route) => false);
-                                      // }
-                                    },
-                                    icon: const Icon(
-                                      Icons.delete_outline_outlined,
-                                      color: Colors.amber,
-                                    ))
+                                if (tGroupThread[index]["m_user_id"] == user_id)
+                                  IconButton(
+                                      onPressed: () async {
+                                        await deleteGroupThreadMessage(
+                                            tGroupThread[index]["id"],
+                                            widget.channelId);
+                                      },
+                                      icon: const Icon(
+                                        Icons.delete_outline_outlined,
+                                        color: Colors.amber,
+                                      ))
                               ],
                             ),
                           ),
@@ -391,7 +363,7 @@ Future createThreadStar(int msgId) async {
   int? user_id;
   token = await SharedPrefUtils.getStr("token");
   user_id = await SharedPrefUtils.getInt("userid");
-  final request = await http.post(
+  await http.post(
       Uri.parse("https://slackapi-team1.onrender.com/groupstarthread"),
       headers: <String, String>{
         'Authorization': 'Bearer $token',
@@ -401,21 +373,15 @@ Future createThreadStar(int msgId) async {
         'threadmsgid': msgId,
         'user_id': user_id,
       }));
-
-  // if (request.statusCode == 201) {
-  //   status = true;
-  // }
 }
 
 Future destroyThreadStar(int msgId) async {
   String? token;
   int? user_id;
-  int? workspace_id;
   token = await SharedPrefUtils.getStr("token");
   user_id = await SharedPrefUtils.getInt("userid");
-  workspace_id = await SharedPrefUtils.getInt("workspaceid");
 
-  final request = await http.post(
+  await http.post(
       Uri.parse("https://slackapi-team1.onrender.com/groupunstarthread"),
       headers: <String, String>{
         'Authorization': 'Bearer $token',
@@ -425,10 +391,6 @@ Future destroyThreadStar(int msgId) async {
         'threadmsgid': msgId,
         'user_id': user_id,
       }));
-
-  // if (request.statusCode == 201) {
-  //   status = true;
-  // }
 }
 
 Future deleteGroupThreadMessage(int msgId, int channelId) async {
@@ -437,7 +399,7 @@ Future deleteGroupThreadMessage(int msgId, int channelId) async {
   token = await SharedPrefUtils.getStr("token");
   user_id = await SharedPrefUtils.getInt("userid");
 
-  final request = await http.post(
+  await http.post(
       Uri.parse("https://slackapi-team1.onrender.com/delete_groupthread"),
       headers: <String, String>{
         'Authorization': 'Bearer $token',
@@ -448,10 +410,6 @@ Future deleteGroupThreadMessage(int msgId, int channelId) async {
         'user_id': user_id,
         's_channel_id': channelId
       }));
-
-  // if (request.statusCode == 200) {
-  //   status = true;
-  // }
 }
 
 class SendGroupThreadMessage extends StatefulWidget {
@@ -491,64 +449,77 @@ class _SendGroupThreadMessageState extends State<SendGroupThreadMessage> {
     return Row(
       children: [
         Expanded(
-          child: Padding(
-            padding: const EdgeInsets.only(bottom: 5, left: 5),
-            child: FlutterMentions(
-              onChanged: (value) {
-                threadMsg = value;
-              },
-              onMentionAdd: handleMentionAdd,
-              key: key,
-              suggestionPosition: SuggestionPosition.Top,
-              maxLines: 1,
-              minLines: 1,
-              decoration: const InputDecoration(
-                  focusedBorder: OutlineInputBorder(
-                    borderSide: BorderSide(
-                        color: Colors.amber), // Set your desired focus color
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                      borderSide: BorderSide(color: Colors.amber)),
-                  contentPadding:
-                      EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                  hintText: 'メッセージ',
-                  border: OutlineInputBorder()),
-              mentions: [
-                Mention(
-                    trigger: '@',
-                    style: const TextStyle(color: Colors.amber, fontSize: 18),
-                    data: widget.channelUsers,
-                    matchAll: false,
-                    suggestionBuilder: (data) {
-                      return Padding(
-                        padding: const EdgeInsets.fromLTRB(20, 0, 0, 0),
-                        child: Container(
-                          padding: EdgeInsets.all(10.0),
-                          child: Row(
-                            children: <Widget>[
-                              SizedBox(
-                                width: 20.0,
-                              ),
-                              Column(
-                                children: <Widget>[
-                                  Text(
-                                    data['display'],
-                                    style: const TextStyle(fontSize: 20.0),
-                                  ),
-                                ],
-                              )
-                            ],
+          child: Container(
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 0, left: 5),
+              child: FlutterMentions(
+                onChanged: (value) {
+                  threadMsg = value;
+                },
+                onMentionAdd: handleMentionAdd,
+                key: key,
+                suggestionPosition: SuggestionPosition.Top,
+                maxLines: 1,
+                minLines: 1,
+                suggestionListDecoration: BoxDecoration(
+                  color: const Color.fromARGB(
+                      255, 216, 212, 212), // Background color
+                  borderRadius: BorderRadius.circular(10.0), // Border radius
+                  boxShadow: [
+                    BoxShadow(
+                        color: Colors.grey.withOpacity(0.2), blurRadius: 5.0)
+                  ], // Shadow
+                ),
+                decoration: const InputDecoration(
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide(
+                          color: Colors.amber), // Set your desired focus color
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: Colors.amber)),
+                    contentPadding:
+                        EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                    hintText: 'メッセージ',
+                    border: OutlineInputBorder()),
+                mentions: [
+                  Mention(
+                      trigger: '@',
+                      style: const TextStyle(
+                        color: Colors.amber,
+                      ),
+                      data: widget.channelUsers,
+                      matchAll: false,
+                      suggestionBuilder: (data) {
+                        return Padding(
+                          padding: const EdgeInsets.fromLTRB(30, 0, 0, 0),
+                          child: Container(
+                            padding: const EdgeInsets.all(10.0),
+                            child: Row(
+                              children: <Widget>[
+                                const SizedBox(
+                                  width: 20.0,
+                                ),
+                                Column(
+                                  children: <Widget>[
+                                    Text(
+                                      data['display'],
+                                      style: const TextStyle(fontSize: 20.0),
+                                    ),
+                                  ],
+                                )
+                              ],
+                            ),
                           ),
-                        ),
-                      );
-                    }),
-              ],
+                        );
+                      }),
+                ],
+              ),
             ),
           ),
         ),
         const SizedBox(width: 5.0),
         Padding(
-          padding: const EdgeInsets.only(bottom: 5, right: 5),
+          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
@@ -557,22 +528,14 @@ class _SendGroupThreadMessageState extends State<SendGroupThreadMessage> {
                   borderRadius: BorderRadius.circular(5)),
             ),
             onPressed: () async {
-              await sendGroupThreadMessage(
-                  threadMsg, widget.sGroupMessageId, mentionedNameList);
-              if (status == true) {
-                Navigator.pushAndRemoveUntil(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => ShowGroupThread(
-                            message: widget.message,
-                            channelId: widget.channelId)),
-                    (route) => false);
-              }
+              await sendGroupThreadMessage(threadMsg, widget.sGroupMessageId,
+                  mentionedNameList, widget.channelId);
+              key.currentState?.controller?.clear();
             },
             child: const Text(
               "送信",
               style: TextStyle(
-                  fontSize: 20,
+                  fontSize: 18,
                   color: Colors.amber,
                   fontWeight: FontWeight.bold),
             ),
@@ -582,8 +545,8 @@ class _SendGroupThreadMessageState extends State<SendGroupThreadMessage> {
     );
   }
 
-  Future sendGroupThreadMessage(
-      String message, int sGroupMessageId, List mentionedNameList) async {
+  Future sendGroupThreadMessage(String message, int sGroupMessageId,
+      List mentionedNameList, int channelId) async {
     String? token;
     int? user_id;
     int? workspace_id;
@@ -605,11 +568,9 @@ class _SendGroupThreadMessageState extends State<SendGroupThreadMessage> {
             'workspace_id': workspace_id,
             'user_id': user_id,
             's_group_message_id': sGroupMessageId,
-            'mention_name': mentionedNameList
+            'mention_name': mentionedNameList,
+            's_channel_id': channelId
           }));
-      if (request.statusCode == 201) {
-        status = true;
-      }
     }
   }
 }

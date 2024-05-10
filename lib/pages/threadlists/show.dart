@@ -216,7 +216,8 @@ class _ThreadState extends State<Thread> {
                                 (indexThread) {
                               final tThread = t_direct_threads[indexThread];
                               if (tDirect['id'] ==
-                                  tThread['t_direct_message_id']) {
+                                      tThread['t_direct_message_id'] &&
+                                  tThread["m_user_id"] == user_id) {
                                 return Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -324,7 +325,6 @@ class _ThreadState extends State<Thread> {
                       );
                     },
                   ),
-                  // ----------group lists-----------
                   const Text(
                     'グループスレッドリスト',
                     style: TextStyle(
@@ -452,7 +452,8 @@ class _ThreadState extends State<Thread> {
                                 List.generate(t_group_threads.length, (index) {
                               final tGroupThread = t_group_threads[index];
                               if (tGroup['id'] ==
-                                  tGroupThread['t_group_message_id']) {
+                                      tGroupThread['t_group_message_id'] &&
+                                  tGroupThread["m_user_id"] == user_id) {
                                 return Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [

@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SharedPrefUtils {
@@ -22,8 +24,7 @@ class SharedPrefUtils {
   }
 
   static Future<void> remove(String key) async {
-  final SharedPreferences prefs = await SharedPreferences.getInstance();
-  prefs.remove(key);
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.remove(key);
   }
-  
 }

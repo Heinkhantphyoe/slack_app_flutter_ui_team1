@@ -6,8 +6,10 @@ import 'dart:convert';
 import 'package:intl/intl.dart';
 import 'package:slack_app_ui/pages/direct_show/show.dart';
 import 'package:slack_app_ui/pages/layouts/appbar.dart';
+import 'package:slack_app_ui/pages/layouts/log_out.dart';
 import 'package:slack_app_ui/pages/leftpannels/leftpannel.dart';
 import 'package:slack_app_ui/pages/share_pref_utils.dart';
+import 'package:slack_app_ui/pages/static_pages/home.dart';
 
 class DirectThreadShow extends StatefulWidget {
   const DirectThreadShow({super.key, required this.id});
@@ -48,7 +50,6 @@ class DirectThreadMessageLists extends StatefulWidget {
 }
 
 class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
-  // final data;
   String s_user_name = "";
   dynamic t_direct_msg = [];
   dynamic t_direct_thread = [];
@@ -71,6 +72,14 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
     timer = Timer.periodic(
         Duration(seconds: 2),
         (Timer t) => setState(() {
+              // print("ChangePassword");
+              if (member_status == false) {
+                timerHome?.cancel();
+                Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(builder: (context) => Logout()),
+                    (route) => false);
+              }
               _fetchDirectThreadMsg(widget.id);
             }));
   }
@@ -95,31 +104,28 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
       },
     );
     if (response.statusCode == 200) {
-      //setState(() {
       isLoading = false;
       final data = jsonDecode(response.body);
       s_user_name = data['s_user']['name'];
       t_direct_msg = data['t_direct_message'];
       t_direct_thread = data['t_direct_threads'];
       t_direct_star_thread_msgids = data['t_direct_star_thread_msgids'];
-      send_user_name = data['send_user']["name"];
+      send_user_name = data['send_user']['name'];
       directMsg = data['t_direct_message']["directmsg"];
       directMsgDate = DateFormat('yyyy-MM-dd hh:m a')
           .format(DateTime.parse(t_direct_msg['created_at'].toString()));
-      // });
     } else {
       throw Exception("Failed to load data");
     }
   }
 
   Future<void> _deleteDirectThreadMsg(int id) async {
-    int sDirectMessageId = t_direct_msg['id'];
     token = await SharedPrefUtils.getStr("token");
     s_user_id = await SharedPrefUtils.getInt("s_user_id");
     user_id = await SharedPrefUtils.getInt("userid");
 
     try {
-      final response = await http.delete(
+      await http.delete(
         Uri.parse(
             "https://slackapi-team1.onrender.com/directthreadmsg?directthreadid=$id&user_id=$user_id"),
         headers: {
@@ -127,15 +133,6 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
           'Content-Type': 'application/json; charset=UTF-8',
         },
       );
-      // if (response.statusCode == 200) {
-      //   Navigator.push(
-      //     context,
-      //     MaterialPageRoute(
-      //         builder: (context) => DirectThreadShow(id: sDirectMessageId)),
-      //   );
-      // } else {
-      //   throw Exception('Failed to delete data');
-      // }
     } catch (error) {
       print(error);
     }
@@ -148,7 +145,7 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
     user_id = await SharedPrefUtils.getInt("userid");
 
     try {
-      final response = await http.post(
+      await http.post(
           Uri.parse(
               "https://slackapi-team1.onrender.com/starthread?directthreadid=$id&user_id=$user_id&s_user_id=$s_user_id"),
           headers: {
@@ -158,17 +155,6 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
           body: jsonEncode(<String, dynamic>{
             't_direct_message_id': tDirectMessageId,
           }));
-      // if (response.statusCode == 200) {
-      //   setState(() {
-      //     Navigator.push(
-      //       context,
-      //       MaterialPageRoute(
-      //           builder: (context) => DirectThreadShow(id: tDirectMessageId)),
-      //     );
-      //   });
-      // } else {
-      //   throw Exception('Failed to star message');
-      // }
     } catch (error) {
       print(error);
     }
@@ -181,7 +167,7 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
     user_id = await SharedPrefUtils.getInt("userid");
 
     try {
-      final response = await http.delete(
+      await http.delete(
           Uri.parse(
               "https://slackapi-team1.onrender.com/unstarthread?directthreadid=$id&user_id=$user_id&s_user_id=$s_user_id"),
           headers: {
@@ -191,17 +177,6 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
           body: jsonEncode(<String, dynamic>{
             't_direct_message_id': tDirectMessageId,
           }));
-      // if (response.statusCode == 200) {
-      //   setState(() {
-      //     Navigator.push(
-      //       context,
-      //       MaterialPageRoute(
-      //           builder: (context) => DirectThreadShow(id: tDirectMessageId)),
-      //     );
-      //   });
-      // } else {
-      //   throw Exception('Failed to unstar message');
-      // }
     } catch (error) {
       print(error);
     }
@@ -305,20 +280,20 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
                               ),
                             ],
                           ),
-                          Row(
-                            children: [
-                              const SizedBox(
-                                width: 15,
-                              ),
-                              const Text(
-                                '--> ',
-                                style: TextStyle(
-                                  fontSize: 18,
+                          Container(
+                            height: 80,
+                            child: Row(
+                              children: [
+                                const SizedBox(
+                                  width: 15,
                                 ),
-                              ),
-                              Expanded(
-                                child: Container(
-                                  height: 80,
+                                const Text(
+                                  '--> ',
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                  ),
+                                ),
+                                Expanded(
                                   child: SingleChildScrollView(
                                     child: Text(
                                       directMsg,
@@ -326,8 +301,8 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
                                     ),
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ],
                       ),
@@ -382,7 +357,7 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
                                 Expanded(
                                   flex: 4,
                                   child: Text(
-                                    send_user_name,
+                                    t_direct_thread[index]["name"],
                                     style: const TextStyle(
                                       fontSize: 18,
                                     ),
@@ -415,17 +390,19 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
                                       color: Colors.amber,
                                     ),
                                   ),
-                                IconButton(
-                                  onPressed: () {
-                                    _deleteDirectThreadMsg(
-                                        t_direct_thread[index]['id']);
-                                  },
-                                  icon: const Icon(
-                                    Icons.delete,
-                                    size: 25,
-                                    color: Colors.amber,
+                                if (t_direct_thread[index]["m_user_id"] ==
+                                    user_id)
+                                  IconButton(
+                                    onPressed: () {
+                                      _deleteDirectThreadMsg(
+                                          t_direct_thread[index]['id']);
+                                    },
+                                    icon: const Icon(
+                                      Icons.delete,
+                                      size: 25,
+                                      color: Colors.amber,
+                                    ),
                                   ),
-                                ),
                               ],
                             ),
                             const SizedBox(height: 8),
@@ -497,7 +474,6 @@ class _SendDirectThreadMessageState extends State<SendDirectThreadMessage> {
         body: jsonEncode(
           <String, dynamic>{'directthreadmsg': message},
         ));
-    // final data = jsonDecode(response.body);
     setState(() {
       if (response.statusCode == 200) {
         status = true;
@@ -508,7 +484,7 @@ class _SendDirectThreadMessageState extends State<SendDirectThreadMessage> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(8.0),
+      padding: const EdgeInsets.fromLTRB(10, 0, 10, 20),
       child: Row(
         children: [
           Expanded(
@@ -528,15 +504,7 @@ class _SendDirectThreadMessageState extends State<SendDirectThreadMessage> {
           TextButton(
             onPressed: () async {
               await _sendDirectThread(widget.id);
-              if (status == true) {
-                Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => DirectThreadShow(
-                        id: widget.id,
-                      ),
-                    ));
-              }
+              messageController.clear();
             },
             style: ElevatedButton.styleFrom(
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),

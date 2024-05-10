@@ -44,9 +44,7 @@ class _workspacenewState extends State<workspacenew> {
           'admin': 1,
         }));
     final responseJson = jsonDecode(response.body);
-    // if response.status == 201
-    //     status = true;
-    // end
+
     if (response.statusCode == 201) {
       setState(() {
         status = true;
@@ -93,17 +91,6 @@ class _workspacenewState extends State<workspacenew> {
                 ),
               ),
               SizedBox(height: 40.0),
-              Visibility(
-                visible: _isTextBoxVisible,
-                child: Container(
-                  color: const Color.fromARGB(
-                      255, 208, 104, 138), // Background color
-                  padding: EdgeInsets.all(8.0), // Padding around the text
-                  child: Text(
-                    'The form contains ${error.length.toString()} errors.',
-                  ),
-                ),
-              ),
               Visibility(
                 visible: _isTextBoxVisible,
                 child: ListView.builder(
@@ -338,19 +325,26 @@ void showSuccessDialog(BuildContext context) {
     context: context,
     builder: (BuildContext context) {
       return AlertDialog(
-        title: Text('Sign Up Success'),
-        content: Text('Congratulations! Your sign-up was successful.'),
+        backgroundColor: Colors.black,
+        content: Text(
+          'おめでとう！サインアップは成功しました。',
+          style: TextStyle(
+              fontSize: 18, fontWeight: FontWeight.bold, color: Colors.amber),
+        ),
         actions: [
           TextButton(
             onPressed: () {
-              // Close the dialog
               Navigator.of(context).pop();
               Navigator.pushAndRemoveUntil(
                   context,
                   MaterialPageRoute(builder: (context) => const Welcome()),
                   (route) => false);
             },
-            child: Text('OK'),
+            child: Text(
+              'OK',
+              style:
+                  TextStyle(fontWeight: FontWeight.bold, color: Colors.amber),
+            ),
           ),
         ],
       );
