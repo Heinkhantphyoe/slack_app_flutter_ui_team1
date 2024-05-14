@@ -1,4 +1,3 @@
-
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -38,6 +37,7 @@ class _ShowChannelState extends State<ShowChannel> {
   dynamic channelData = [];
   dynamic channelUsersLists = [];
   int? user_id;
+  dynamic adminUserId;
   int? workspace_id;
   String? token = "";
   dynamic mChannelIds = [];
@@ -103,6 +103,7 @@ class _ShowChannelState extends State<ShowChannel> {
         channelName = data["retrieveGroupMessage"]["s_channel"]["channel_name"];
         tGroupStarMsgids = data["retrieveGroupMessage"]["t_group_star_msgids"];
         channelUsersLists = data["retrieveGroupMessage"]["m_channel_users"];
+        adminUserId = data["retrieveGroupMessage"]["userid"];
       }
     }
   }
@@ -207,7 +208,8 @@ class _ShowChannelState extends State<ShowChannel> {
                         const SizedBox(width: 10.0),
                         Row(
                           children: [
-                            if (mChannelIds.contains(channelId))
+                            if (mChannelIds.contains(channelId) &&
+                                adminUserId == user_id)
                               IconButton(
                                   onPressed: () {
                                     Navigator.pushReplacement(
@@ -223,7 +225,8 @@ class _ShowChannelState extends State<ShowChannel> {
                                     Icons.edit,
                                     color: Colors.amber,
                                   )),
-                            if (mChannelIds.contains(channelId))
+                            if (mChannelIds.contains(channelId) &&
+                                adminUserId == user_id)
                               IconButton(
                                   onPressed: () {
                                     timer?.cancel();

@@ -42,7 +42,6 @@ class _MemberConfirmState extends State<MemberConfirm> {
     String name,
     String password,
     String passwordConfirmation,
-    
   ) async {
     token = await SharedPrefUtils.getStr("token");
     final response = await http.post(
@@ -62,7 +61,7 @@ class _MemberConfirmState extends State<MemberConfirm> {
           'admin': 0,
         }));
     final responseJson = jsonDecode(response.body);
-   
+
     if (response.statusCode == 201) {
       setState(() {
         status = true;
@@ -337,7 +336,12 @@ void showSuccessDialog(BuildContext context) {
     context: context,
     builder: (BuildContext context) {
       return AlertDialog(
-        content: const Text('おめでとう！サインアップは成功しました。'),
+        backgroundColor: Colors.black,
+        content: const Text(
+          'おめでとう！サインアップは成功しました。',
+          style: TextStyle(
+              fontSize: 18, color: Colors.amber, fontWeight: FontWeight.bold),
+        ),
         actions: [
           TextButton(
             onPressed: () {
@@ -348,7 +352,11 @@ void showSuccessDialog(BuildContext context) {
                   MaterialPageRoute(builder: (context) => const Welcome()),
                   (route) => false);
             },
-            child: const Text('OK'),
+            child: const Text(
+              'OK',
+              style:
+                  TextStyle(color: Colors.amber, fontWeight: FontWeight.bold),
+            ),
           ),
         ],
       );

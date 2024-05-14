@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="slack-app team-1"
+        android:label="slackapp_mdy_team1"
         android:name="${applicationName}"
         android:icon="@mipmap/launcher_icon">
         <activity
