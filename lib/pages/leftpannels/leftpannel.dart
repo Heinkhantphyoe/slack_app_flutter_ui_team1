@@ -11,6 +11,7 @@ import 'package:slack_app_ui/pages/share_pref_utils.dart';
 import 'package:slack_app_ui/pages/starlists/show.dart';
 import 'package:slack_app_ui/pages/threadlists/show.dart';
 import 'package:slack_app_ui/pages/user_manage/usermanage.dart';
+import 'package:flutter_custom_clippers/flutter_custom_clippers.dart';
 
 class Leftpannel extends StatefulWidget {
   const Leftpannel({super.key});
@@ -80,7 +81,7 @@ class _LeftpannelState extends State<Leftpannel> {
           padding: EdgeInsets.zero,
           children: [
             DrawerHeader(
-              decoration: const BoxDecoration(color: Colors.black),
+              decoration: BoxDecoration(color: Colors.black),
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

@@ -254,16 +254,26 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
                       scrollDirection: Axis.vertical,
                       itemBuilder: (context, index) {
                         final tDirect = t_direct_msg[index];
+
                         return Container(
                           margin: const EdgeInsets.all(8.0),
-                          color: const Color.fromARGB(226, 233, 238, 239),
+                          decoration: BoxDecoration(
+                              color: (tDirect["send_user_id"] == user_id)
+                                  ? Color.fromARGB(255, 245, 247, 209)
+                                  : Colors.white,
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                color: Colors.amber,
+                                width: 2.0,
+                              )),
                           padding: const EdgeInsets.all(8.0),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
                                 DateFormat('yyyy-MM-dd hh:m a').format(
-                                    DateTime.parse(tDirect['created_at'])),
+                                    DateTime.parse(tDirect['created_at'])
+                                        .toLocal()),
                                 style: const TextStyle(
                                   fontSize: 22,
                                   fontWeight: FontWeight.bold,

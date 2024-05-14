@@ -118,7 +118,7 @@ class _StarListsState extends State<StarLists> {
                             flex: 3,
                             child: Text(
                               DateFormat('yyyy-MM-dd/ hh:mm a').format(
-                                  DateTime.parse(tDirect['created_at'])),
+                                  DateTime.parse(tDirect['created_at']).toLocal()),
                               style: const TextStyle(
                                 fontSize: 16,
                               ),
@@ -217,7 +217,7 @@ class _StarListsState extends State<StarLists> {
                             flex: 3,
                             child: Text(
                               DateFormat('yyyy-MM-dd/ hh:mm a').format(
-                                  DateTime.parse(tThread['created_at'])),
+                                  DateTime.parse(tThread['created_at']).toLocal()),
                               style: const TextStyle(
                                 fontSize: 16,
                               ),
@@ -316,7 +316,7 @@ class _StarListsState extends State<StarLists> {
                             flex: 3,
                             child: Text(
                               DateFormat('yyyy-MM-dd/ hh:mm a')
-                                  .format(DateTime.parse(tGroup['created_at'])),
+                                  .format(DateTime.parse(tGroup['created_at']).toLocal()),
                               style: const TextStyle(
                                 fontSize: 16,
                               ),
@@ -415,7 +415,7 @@ class _StarListsState extends State<StarLists> {
                             flex: 3,
                             child: Text(
                               DateFormat('yyyy-MM-dd/ hh:mm a').format(
-                                  DateTime.parse(tGroupThread['created_at'])),
+                                  DateTime.parse(tGroupThread['created_at']).toLocal()),
                               style: const TextStyle(
                                 fontSize: 16,
                               ),

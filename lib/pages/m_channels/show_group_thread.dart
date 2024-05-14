@@ -43,6 +43,7 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
   int? workspace_id;
   bool isLoading = true;
   List mentionedNameList = [];
+  int? tGroup_send_user_id;
   Timer? timer;
   dynamic channelData;
 
@@ -65,6 +66,8 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
       isLoading = false;
       channelName = data["retrieveGroupThread"]["s_channel"]["channel_name"];
       userCount = data["retrieveGroupThread"]["u_count"];
+      tGroup_send_user_id =
+          data["retrieveGroupThread"]["t_group_message"]["m_user_id"];
       tGroupMessage =
           data["retrieveGroupThread"]["t_group_message"]["groupmsg"];
       tGroupMessageId = data["retrieveGroupThread"]["t_group_message"]["id"];
@@ -185,54 +188,52 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
                           fontWeight: FontWeight.bold)),
                 ),
                 Container(
-                  padding: const EdgeInsets.all(10.0),
-                  child: Row(
-                    children: [
-                      const Text("1.", style: TextStyle(fontSize: 18.0)),
-                      const SizedBox(width: 10.0),
-                      Expanded(
-                        flex: 3,
-                        child: Text(tGroupMessageUsername,
-                            style: const TextStyle(fontSize: 18.0)),
-                      ),
-                      Expanded(
-                        child: Text("$tGroupMessageSendHour",
-                            style: const TextStyle(fontSize: 18.0)),
-                      )
-                    ],
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
-                  child: Container(
-                    height: 80,
-                    child: Row(
-                      children: [
-                        const Icon(Icons.arrow_forward),
-                        const SizedBox(width: 15.0),
-                        Expanded(
-                          child: SingleChildScrollView(
-                            child: Text(tGroupMessage,
+                  color: Color.fromARGB(255, 245, 247, 209),
+                  child: Column(children: [
+                    Container(
+                      padding: const EdgeInsets.all(10.0),
+                      child: Row(
+                        children: [
+                          const Text("1.", style: TextStyle(fontSize: 18.0)),
+                          const SizedBox(width: 10.0),
+                          Expanded(
+                            flex: 3,
+                            child: Text(tGroupMessageUsername,
                                 style: const TextStyle(fontSize: 18.0)),
                           ),
-                        )
-                      ],
+                          Expanded(
+                            child: Text("$tGroupMessageSendHour",
+                                style: const TextStyle(fontSize: 18.0)),
+                          )
+                        ],
+                      ),
                     ),
-                  ),
+                    Container(
+                      padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
+                      child: Container(
+                        height: 80,
+                        child: Row(
+                          children: [
+                            const Icon(Icons.arrow_forward),
+                            const SizedBox(width: 15.0),
+                            Expanded(
+                              child: SingleChildScrollView(
+                                child: Text(tGroupMessage,
+                                    style: const TextStyle(fontSize: 18.0)),
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                    ),
+                  ]),
                 ),
                 const SizedBox(height: 10.0),
-                const Padding(
-                  padding: EdgeInsets.fromLTRB(20, 0, 0, 20),
-                  child: Divider(
-                    color: Colors.grey,
-                    thickness: 1.0,
-                  ),
-                ),
                 const Padding(
                   padding: EdgeInsets.fromLTRB(20, 0, 20, 10),
                   child: Text("返事",
                       style: TextStyle(
-                          fontSize: 18.0,
+                          fontSize: 22.0,
                           color: Colors.amber,
                           fontWeight: FontWeight.bold)),
                 ),
@@ -247,100 +248,119 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
                           Padding(
                             padding: EdgeInsets.fromLTRB(20, 0, 20, 0),
                             child: Text(
-                              "${ymd.format(DateTime.parse(tGroupThread[index]["created_at"]))}",
+                              "${ymd.format(DateTime.parse(tGroupThread[index]["created_at"]).toLocal())}",
                               style: const TextStyle(
                                   fontSize: 22.0,
                                   color: Colors.amber,
                                   fontWeight: FontWeight.bold),
                             ),
                           ),
-                          Padding(
-                            padding: const EdgeInsets.all(10.0),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          Container(
+                            margin: EdgeInsets.symmetric(
+                                vertical: 4, horizontal: 8),
+                            decoration: BoxDecoration(
+                                color: (user_id ==
+                                        tGroupThread[index]["m_user_id"])
+                                    ? Color.fromARGB(255, 245, 247, 209)
+                                    : Colors.white,
+                                border:
+                                    Border.all(color: Colors.amber, width: 2.0),
+                                borderRadius: BorderRadius.circular(10)),
+                            child: Column(
                               children: [
-                                Text(
-                                  "${index + 1}.",
-                                  style: const TextStyle(fontSize: 18.0),
-                                ),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  flex: 3,
-                                  child: Text(
-                                    tGroupThread[index]["name"],
-                                    style: const TextStyle(fontSize: 18.0),
+                                Padding(
+                                  padding: const EdgeInsets.all(10.0),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        "${index + 1}.",
+                                        style: const TextStyle(fontSize: 18.0),
+                                      ),
+                                      const SizedBox(width: 10),
+                                      Expanded(
+                                        flex: 3,
+                                        child: Text(
+                                          tGroupThread[index]["name"],
+                                          style:
+                                              const TextStyle(fontSize: 18.0),
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: Text(
+                                          "${formatter.format(DateTime.parse(tGroupThread[index]["created_at"]).toLocal())}",
+                                          style:
+                                              const TextStyle(fontSize: 18.0),
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
-                                Expanded(
-                                  child: Text(
-                                    "${formatter.format(DateTime.parse(tGroupThread[index]["created_at"]))}",
-                                    style: const TextStyle(fontSize: 18.0),
+                                Padding(
+                                  padding:
+                                      const EdgeInsets.fromLTRB(10, 0, 0, 0),
+                                  child: Row(
+                                    children: [
+                                      const Icon(Icons.arrow_forward),
+                                      const SizedBox(width: 18.0),
+                                      Expanded(
+                                        child: Text(
+                                          tGroupThread[index]["groupthreadmsg"],
+                                          style:
+                                              const TextStyle(fontSize: 20.0),
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                ),
+                                Padding(
+                                  padding:
+                                      const EdgeInsets.fromLTRB(50, 0, 0, 0),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    children: [
+                                      if (tGroupThreadStarMsgids
+                                          .contains(tGroupThread[index]["id"]))
+                                        IconButton(
+                                          onPressed: () async {
+                                            await destroyThreadStar(
+                                                tGroupThread[index]["id"]);
+                                          },
+                                          icon: const Icon(
+                                            Icons.star,
+                                            color: Colors.amber,
+                                          ),
+                                        )
+                                      else
+                                        IconButton(
+                                          onPressed: () async {
+                                            await createThreadStar(
+                                                tGroupThread[index]["id"]);
+                                          },
+                                          icon: const Icon(
+                                            Icons.star_outline,
+                                            color: Colors.amber,
+                                          ),
+                                        ),
+                                      if (tGroupThread[index]["m_user_id"] ==
+                                          user_id)
+                                        IconButton(
+                                            onPressed: () async {
+                                              await deleteGroupThreadMessage(
+                                                  tGroupThread[index]["id"],
+                                                  widget.channelId);
+                                            },
+                                            icon: const Icon(
+                                              Icons.delete_outline_outlined,
+                                              color: Colors.amber,
+                                            ))
+                                    ],
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                          Padding(
-                            padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
-                            child: Row(
-                              children: [
-                                const Icon(Icons.arrow_forward),
-                                const SizedBox(width: 18.0),
-                                Expanded(
-                                  child: Text(
-                                    tGroupThread[index]["groupthreadmsg"],
-                                    style: const TextStyle(fontSize: 20.0),
-                                  ),
-                                )
-                              ],
-                            ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.fromLTRB(50, 0, 0, 0),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              children: [
-                                if (tGroupThreadStarMsgids
-                                    .contains(tGroupThread[index]["id"]))
-                                  IconButton(
-                                    onPressed: () async {
-                                      await destroyThreadStar(
-                                          tGroupThread[index]["id"]);
-                                    },
-                                    icon: const Icon(
-                                      Icons.star,
-                                      color: Colors.amber,
-                                    ),
-                                  )
-                                else
-                                  IconButton(
-                                    onPressed: () async {
-                                      await createThreadStar(
-                                          tGroupThread[index]["id"]);
-                                    },
-                                    icon: const Icon(
-                                      Icons.star_outline,
-                                      color: Colors.amber,
-                                    ),
-                                  ),
-                                if (tGroupThread[index]["m_user_id"] == user_id)
-                                  IconButton(
-                                      onPressed: () async {
-                                        await deleteGroupThreadMessage(
-                                            tGroupThread[index]["id"],
-                                            widget.channelId);
-                                      },
-                                      icon: const Icon(
-                                        Icons.delete_outline_outlined,
-                                        color: Colors.amber,
-                                      ))
-                              ],
-                            ),
-                          ),
-                          const Divider(
-                            thickness: 1,
-                            color: Colors.grey,
-                          )
                         ],
                       );
                     },

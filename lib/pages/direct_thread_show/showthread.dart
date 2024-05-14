@@ -111,8 +111,8 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
       t_direct_star_thread_msgids = data['t_direct_star_thread_msgids'];
       send_user_name = data['send_user']['name'];
       directMsg = data['t_direct_message']["directmsg"];
-      directMsgDate = DateFormat('yyyy-MM-dd hh:m a')
-          .format(DateTime.parse(t_direct_msg['created_at'].toString()));
+      directMsgDate = DateFormat('yyyy-MM-dd hh:m a').format(
+          DateTime.parse(t_direct_msg['created_at'].toString()).toLocal());
     } else {
       throw Exception("Failed to load data");
     }
@@ -241,7 +241,7 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
                     SizedBox(
                         child: Container(
                       margin: const EdgeInsets.all(8.0),
-                      color: const Color.fromARGB(226, 233, 238, 239),
+                      color: Color.fromARGB(255, 245, 247, 209),
                       padding: const EdgeInsets.all(8.0),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -327,8 +327,16 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
                             5), // Add some space between "Reply" and the list items
                     for (int index = 0; index < t_direct_thread.length; index++)
                       Container(
+                        decoration: BoxDecoration(
+                            color: (t_direct_thread[index]["m_user_id"] == user_id)
+                                ? Color.fromARGB(255, 245, 247, 209)
+                                : Colors.white,
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(
+                              color: Colors.amber,
+                              width: 2.0,
+                            )),
                         margin: const EdgeInsets.all(8.0),
-                        color: const Color.fromARGB(226, 233, 238, 239),
                         padding: const EdgeInsets.all(8.0),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -336,7 +344,8 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
                             Text(
                               DateFormat('yyyy-MM-dd hh:m a').format(
                                   DateTime.parse(
-                                      t_direct_thread[index]['created_at'])),
+                                          t_direct_thread[index]['created_at'])
+                                      .toLocal()),
                               style: const TextStyle(
                                 fontSize: 22,
                                 fontWeight: FontWeight.bold,
@@ -450,11 +459,12 @@ class _SendDirectThreadMessageState extends State<SendDirectThreadMessage> {
   bool status = false;
   String? token = "";
   int? user_id;
-
+  int? s_user_id;
   Future<void> _sendDirectThread(int id) async {
     final String message = messageController.text;
     token = await SharedPrefUtils.getStr("token");
     user_id = await SharedPrefUtils.getInt("userid");
+    s_user_id = await SharedPrefUtils.getInt("s_user_id");
 
     if (message.isEmpty) {
       print(
@@ -465,7 +475,7 @@ class _SendDirectThreadMessageState extends State<SendDirectThreadMessage> {
     }
     final response = await http.post(
         Uri.parse(
-            "https://slackapi-team1.onrender.com/directthreadmsg?t_direct_message_id=$id&m_user_id=$user_id"),
+            "https://slackapi-team1.onrender.com/directthreadmsg?t_direct_message_id=$id&m_user_id=$user_id&receive_user_id=$s_user_id"),
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json; charset=UTF-8',

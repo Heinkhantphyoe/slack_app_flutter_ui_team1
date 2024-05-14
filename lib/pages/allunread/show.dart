@@ -56,8 +56,6 @@ class _AllUnreadState extends State<AllUnread> {
           t_user_channelthreadids = data['t_user_channelthreadids'];
           t_group_messages = data['t_group_messages'];
           t_group_threads = data['t_group_threads'];
-
-        
         });
       } else {
         throw Exception("Failed to load data");
@@ -130,7 +128,8 @@ class _AllUnreadState extends State<AllUnread> {
                             flex: 3,
                             child: Text(
                               DateFormat('yyyy-MM-dd/ hh:mm a').format(
-                                  DateTime.parse(tDirect['created_at'])),
+                                  DateTime.parse(tDirect['created_at'])
+                                      .toLocal()),
                               style: const TextStyle(
                                 fontSize: 15,
                               ),
@@ -218,7 +217,8 @@ class _AllUnreadState extends State<AllUnread> {
                             flex: 3,
                             child: Text(
                               DateFormat('yyyy-MM-dd/ hh:mm a').format(
-                                  DateTime.parse(tThread['created_at'])),
+                                  DateTime.parse(tThread['created_at'])
+                                      .toLocal()),
                               style: const TextStyle(
                                 fontSize: 16,
                               ),
@@ -322,7 +322,8 @@ class _AllUnreadState extends State<AllUnread> {
                                 flex: 3,
                                 child: Text(
                                   DateFormat('yyyy-MM-dd/ hh:mm a').format(
-                                      DateTime.parse(tGroup['created_at'])),
+                                      DateTime.parse(tGroup['created_at'])
+                                          .toLocal()),
                                   style: const TextStyle(
                                     fontSize: 16,
                                   ),
@@ -428,8 +429,8 @@ class _AllUnreadState extends State<AllUnread> {
                                 flex: 3,
                                 child: Text(
                                   DateFormat('yyyy-MM-dd/ hh:mm a').format(
-                                      DateTime.parse(
-                                          tGroupThread['created_at'])),
+                                      DateTime.parse(tGroupThread['created_at'])
+                                          .toLocal()),
                                   style: const TextStyle(
                                     fontSize: 16,
                                   ),

@@ -129,7 +129,7 @@ class _MentionListsState extends State<MentionLists> {
                                 flex: 3,
                                 child: Text(
                                   DateFormat('yyyy-MM-dd/ hh:mm a').format(
-                                      DateTime.parse(tGroup['created_at'])),
+                                      DateTime.parse(tGroup['created_at']).toLocal()),
                                   style: const TextStyle(
                                     fontSize: 16,
                                   ),
@@ -248,7 +248,7 @@ class _MentionListsState extends State<MentionLists> {
                                 child: Text(
                                   DateFormat('yyyy-MM-dd/ hh:mm a').format(
                                       DateTime.parse(
-                                          tGroupThread['created_at'])),
+                                          tGroupThread['created_at']).toLocal()),
                                   style: const TextStyle(
                                     fontSize: 16,
                                   ),

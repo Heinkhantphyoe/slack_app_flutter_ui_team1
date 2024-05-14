@@ -1,9 +1,7 @@
-// ignore_for_file: avoid_unnecessary_containers
 
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter_mentions/flutter_mentions.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
@@ -85,21 +83,27 @@ class _ShowChannelState extends State<ShowChannel> {
     );
     final dynamic data = json.decode(response.body);
     if (response.statusCode == 200) {
-      // setState(() {
       isLoading = false;
       userCount = data["retrieveGroupMessage"]["u_count"];
-      tGroupMessageDates =
-          data["retrieveGroupMessage"]["t_group_message_dates"];
-      tGroupMessageDatesSizes =
-          data["retrieveGroupMessage"]["t_group_message_datesize"];
-      tGroupMessage = data["retrieveGroupMessage"]["t_group_messages"];
-      channelId = data["retrieveGroupMessage"]["s_channel"]["id"];
-      channelData = data["retrieveGroupMessage"]["s_channel"];
-      channelName = data["retrieveGroupMessage"]["s_channel"]["channel_name"];
-      tGroupStarMsgids = data["retrieveGroupMessage"]["t_group_star_msgids"];
-      channelUsersLists = data["retrieveGroupMessage"]["m_channel_users"];
-
-      // });
+      if (userCount == 0) {
+        timer?.cancel();
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+              builder: (context) => MyHomePage(title: "slack app")),
+        );
+      } else {
+        tGroupMessageDates =
+            data["retrieveGroupMessage"]["t_group_message_dates"];
+        tGroupMessageDatesSizes =
+            data["retrieveGroupMessage"]["t_group_message_datesize"];
+        tGroupMessage = data["retrieveGroupMessage"]["t_group_messages"];
+        channelId = data["retrieveGroupMessage"]["s_channel"]["id"];
+        channelData = data["retrieveGroupMessage"]["s_channel"];
+        channelName = data["retrieveGroupMessage"]["s_channel"]["channel_name"];
+        tGroupStarMsgids = data["retrieveGroupMessage"]["t_group_star_msgids"];
+        channelUsersLists = data["retrieveGroupMessage"]["m_channel_users"];
+      }
     }
   }
 
@@ -132,7 +136,7 @@ class _ShowChannelState extends State<ShowChannel> {
   @override
   void initState() {
     super.initState();
-    
+
     timer = Timer.periodic(
         Duration(seconds: 2),
         (Timer t) => setState(() {
@@ -281,40 +285,45 @@ class _ShowChannelState extends State<ShowChannel> {
                     ),
                   ),
                   const SizedBox(height: 15.0),
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () {
-                          setState(() {
-                            if (r_group_size! > tGroupMessage.length) {
-                              SharedPrefUtils.saveInt("rgroupsize", 0);
-                            }
-                            _refreshGroupMessages();
-                          });
-                        },
-                        icon: const Icon(
-                          Icons.refresh,
-                          size: 28,
-                          color: Color.fromARGB(255, 48, 47, 47),
-                        ),
-                      ),
-                      const Text(
-                        'もっと読み込む',
-                        style: TextStyle(fontSize: 22, color: Colors.black),
-                      ),
-                    ],
-                  ),
+                  mChannelIds.contains(channelId)
+                      ? Row(
+                          children: [
+                            IconButton(
+                              onPressed: () {
+                                setState(() {
+                                  if (r_group_size! > tGroupMessage.length) {
+                                    SharedPrefUtils.saveInt("rgroupsize", 0);
+                                  }
+                                  _refreshGroupMessages();
+                                });
+                              },
+                              icon: const Icon(
+                                Icons.refresh,
+                                size: 28,
+                                color: Color.fromARGB(255, 48, 47, 47),
+                              ),
+                            ),
+                            const Text(
+                              'もっと読み込む',
+                              style:
+                                  TextStyle(fontSize: 22, color: Colors.black),
+                            ),
+                          ],
+                        )
+                      : const Text(""),
                   Expanded(
                       flex: 3,
                       child: showMessages(
-                          tGroupMessageDates,
-                          tGroupMessageDatesSizes,
-                          tGroupMessage,
-                          formatter,
-                          ymd,
-                          tGroupStarMsgids,
-                          channelData,
-                          user_id!)),
+                        tGroupMessageDates,
+                        tGroupMessageDatesSizes,
+                        tGroupMessage,
+                        formatter,
+                        ymd,
+                        tGroupStarMsgids,
+                        channelData,
+                        user_id!,
+                        mChannelIds,
+                      )),
                   isLoading
                       ? const Text("")
                       : sendGroupMessageInput(
@@ -419,158 +428,184 @@ Widget showMessages(
     DateFormat ymd,
     dynamic tGroupStarMsgids,
     dynamic channelData,
-    int user_id) {
+    int user_id,
+    dynamic mChannelIds) {
   ScrollController groupMessageDateScroller = ScrollController();
   ScrollController groupMessageScroller = ScrollController();
 
   return Scrollbar(
-    child: ListView.builder(
-      controller: groupMessageDateScroller,
-      itemCount: tGroupMessageDates.length,
-      scrollDirection: Axis.vertical,
-      itemBuilder: (context, index1) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (tGroupMessageDatesSizes
-              .contains(tGroupMessageDates[index1]["created_date"]))
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 10, 10, 10),
-                  child: Text(
-                    tGroupMessageDates[index1]["created_date"],
-                    style: const TextStyle(
-                        fontSize: 22.0,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.amber),
-                  ),
-                ),
-                ListView.builder(
-                  controller: groupMessageScroller,
-                  shrinkWrap: true, // important
-                  itemCount: tGroupMessage.length,
-                  itemBuilder: (context, index) => Column(
-                    children: <Widget>[
-                      if (tGroupMessageDates[index1]["created_date"]
-                              .toString() ==
-                          ymd.format(DateTime.parse(
-                              tGroupMessage[index]["created_at"].toString())))
-                        Column(
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(left: 8),
-                              child: Row(
-                                children: <Widget>[
-                                  const SizedBox(
-                                    width: 5,
-                                  ),
-                                  Text("${index + 1}."),
-                                  const SizedBox(width: 5),
-                                  Expanded(
-                                      flex: 4,
-                                      child: Text(
-                                        tGroupMessage[index]["name"],
-                                        style: const TextStyle(fontSize: 16.0),
-                                      )),
-                                  Expanded(
-                                    flex: 2,
-                                    child: Text(formatter.format(DateTime.parse(
-                                        tGroupMessage[index]["created_at"]))),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.fromLTRB(0, 10, 0, 0),
-                              child: Row(
-                                children: <Widget>[
-                                  const Padding(
-                                    padding: EdgeInsets.fromLTRB(10, 0, 20, 0),
-                                    child: Icon(Icons.arrow_forward),
-                                  ),
-                                  Expanded(
-                                    child: Text(
-                                        tGroupMessage[index]["groupmsg"],
-                                        style: const TextStyle(fontSize: 18)),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              children: [
-                                IconButton(
-                                  onPressed: () {
-                                    Navigator.pushReplacement(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) => ShowGroupThread(
-                                              message: tGroupMessage[index],
-                                              channelId: channelData["id"])),
-                                    );
-                                  },
-                                  icon: const Icon(Icons.message),
-                                  color: Colors.amber,
-                                ),
-                                Text(
-                                  tGroupMessage[index]["count"].toString(),
-                                  style: const TextStyle(color: Colors.amber),
-                                ),
-                                if (tGroupStarMsgids
-                                    .contains(tGroupMessage[index]["id"]))
-                                  IconButton(
-                                      onPressed: () async {
-                                        await destroyStar(
-                                            tGroupMessage[index]["id"]);
-                                      },
-                                      icon: const Icon(Icons.star,
-                                          color: Colors.amber))
-                                else
-                                  IconButton(
-                                      onPressed: () async {
-                                        await createStar(
-                                            tGroupMessage[index]["id"]);
-                                      },
-                                      icon: const Icon(Icons.star_outline,
-                                          color: Colors.amber)),
-                                if (tGroupMessage[index]["m_user_id"] ==
-                                    user_id)
-                                  IconButton(
-                                    onPressed: () async {
-                                      await deleteGroupMessage(
-                                          tGroupMessage[index]["id"],
-                                          channelData["id"]);
-                                    },
-                                    icon: const Icon(
-                                      Icons.delete_outline,
-                                      color: Colors.amber,
-                                    ),
-                                  )
-                              ],
-                            ),
-                            Container(
-                                margin: const EdgeInsets.symmetric(
-                                    horizontal: 20, vertical: 10),
-                                decoration: const BoxDecoration(
-                                  border: Border(
-                                    bottom: BorderSide(
-                                        color:
-                                            Color.fromARGB(255, 182, 181, 181),
-                                        width: 1.0),
-                                  ),
-                                )),
-                          ],
+      child: mChannelIds.contains(channelData["id"])
+          ? ListView.builder(
+              controller: groupMessageDateScroller,
+              itemCount: tGroupMessageDates.length,
+              scrollDirection: Axis.vertical,
+              itemBuilder: (context, index1) => Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (tGroupMessageDatesSizes
+                      .contains(tGroupMessageDates[index1]["created_date"]))
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(20, 10, 10, 10),
+                          child: Text(
+                            tGroupMessageDates[index1]["created_date"],
+                            style: const TextStyle(
+                                fontSize: 22.0,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.amber),
+                          ),
                         ),
-                    ],
-                  ),
-                ),
-              ],
+                        ListView.builder(
+                          controller: groupMessageScroller,
+                          shrinkWrap: true, // important
+                          itemCount: tGroupMessage.length,
+                          itemBuilder: (context, index) => Column(
+                            children: <Widget>[
+                              if (tGroupMessageDates[index1]["created_date"]
+                                      .toString() ==
+                                  ymd.format(DateTime.parse(tGroupMessage[index]
+                                              ["created_at"]
+                                          .toString())
+                                      .toLocal()))
+                                Container(
+                                  margin: EdgeInsets.symmetric(
+                                      vertical: 4, horizontal: 8),
+                                  decoration: BoxDecoration(
+                                      color: (user_id ==
+                                              tGroupMessage[index]["m_user_id"])
+                                          ? Color.fromARGB(255, 245, 247, 209)
+                                          : Colors.white,
+                                      border: Border.all(
+                                          color: Colors.amber, width: 2.0),
+                                      borderRadius: BorderRadius.circular(10)),
+                                  padding: EdgeInsets.fromLTRB(0, 20, 0, 0),
+                                  child: Column(
+                                    children: [
+                                      Padding(
+                                        padding: const EdgeInsets.only(left: 8),
+                                        child: Row(
+                                          children: <Widget>[
+                                            const SizedBox(
+                                              width: 5,
+                                            ),
+                                            Text("${index + 1}."),
+                                            const SizedBox(width: 5),
+                                            Expanded(
+                                                flex: 4,
+                                                child: Text(
+                                                  tGroupMessage[index]["name"],
+                                                  style: const TextStyle(
+                                                      fontSize: 16.0),
+                                                )),
+                                            Expanded(
+                                              flex: 2,
+                                              child: Text(formatter.format(
+                                                  DateTime.parse(
+                                                          tGroupMessage[index]
+                                                              ["created_at"])
+                                                      .toLocal())),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.fromLTRB(
+                                            0, 10, 0, 0),
+                                        child: Row(
+                                          children: <Widget>[
+                                            const Padding(
+                                              padding: EdgeInsets.fromLTRB(
+                                                  10, 0, 20, 0),
+                                              child: Icon(Icons.arrow_forward),
+                                            ),
+                                            Expanded(
+                                              child: Text(
+                                                  tGroupMessage[index]
+                                                      ["groupmsg"],
+                                                  style: const TextStyle(
+                                                      fontSize: 18)),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.end,
+                                        children: [
+                                          IconButton(
+                                            onPressed: () {
+                                              Navigator.pushReplacement(
+                                                context,
+                                                MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        ShowGroupThread(
+                                                            message:
+                                                                tGroupMessage[
+                                                                    index],
+                                                            channelId:
+                                                                channelData[
+                                                                    "id"])),
+                                              );
+                                            },
+                                            icon: const Icon(Icons.message),
+                                            color: Colors.amber,
+                                          ),
+                                          Text(
+                                            tGroupMessage[index]["count"]
+                                                .toString(),
+                                            style: const TextStyle(
+                                                color: Colors.amber),
+                                          ),
+                                          if (tGroupStarMsgids.contains(
+                                              tGroupMessage[index]["id"]))
+                                            IconButton(
+                                                onPressed: () async {
+                                                  await destroyStar(
+                                                      tGroupMessage[index]
+                                                          ["id"]);
+                                                },
+                                                icon: const Icon(Icons.star,
+                                                    color: Colors.amber))
+                                          else
+                                            IconButton(
+                                                onPressed: () async {
+                                                  await createStar(
+                                                      tGroupMessage[index]
+                                                          ["id"]);
+                                                },
+                                                icon: const Icon(
+                                                    Icons.star_outline,
+                                                    color: Colors.amber)),
+                                          if (tGroupMessage[index]
+                                                  ["m_user_id"] ==
+                                              user_id)
+                                            IconButton(
+                                              onPressed: () async {
+                                                await deleteGroupMessage(
+                                                    tGroupMessage[index]["id"],
+                                                    channelData["id"]);
+                                              },
+                                              icon: const Icon(
+                                                Icons.delete_outline,
+                                                color: Colors.amber,
+                                              ),
+                                            )
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    )
+                ],
+              ),
             )
-        ],
-      ),
-    ),
-  );
+          : const Text(""));
 }
 
 class sendGroupMessageInput extends StatefulWidget {
