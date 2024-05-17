@@ -1,13 +1,14 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:gif/gif.dart';
 import 'package:slack_app_ui/pages/layouts/appbar.dart';
 import 'package:slack_app_ui/pages/layouts/log_out.dart';
 import 'package:slack_app_ui/pages/leftpannels/leftpannel.dart';
 import "package:http/http.dart" as http;
 import 'package:slack_app_ui/pages/member_invitation/new.dart';
 import 'package:slack_app_ui/pages/share_pref_utils.dart';
-
+import 'package:pretty_animated_buttons/pretty_animated_buttons.dart';
 
 bool? member_status;
 Timer? timerHome;
@@ -22,15 +23,18 @@ class MyHomePage extends StatefulWidget {
   State<MyHomePage> createState() => _MyHomePageState();
 }
 
-class _MyHomePageState extends State<MyHomePage> {
+class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
   String? token = "";
   int? workspace_id;
   int? user_id;
   String? workspaceName;
+  late final GifController controller1;
 
   @override
   void initState() {
     super.initState();
+    controller1 = GifController(vsync: this);
+
     fetchData();
     refresh();
     timerHome =
@@ -54,6 +58,7 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   void dispose() {
     timerHome?.cancel();
+    controller1.dispose();
     super.dispose();
   }
 
@@ -94,6 +99,7 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Color.fromARGB(255, 226, 223, 223),
       appBar: MyAppBarWidget(),
       body: Center(
         child: Padding(
@@ -104,7 +110,15 @@ class _MyHomePageState extends State<MyHomePage> {
               Container(
                   width: 400,
                   height: 300,
-                  child: Image.asset("assets/welcomee.png")),
+                  child: Gif(
+                    image: AssetImage("assets/homee.gif"),
+                    controller: controller1,
+                    autostart: Autostart.loop,
+                    onFetchCompleted: () {
+                      controller1.reset();
+                      controller1.forward();
+                    },
+                  )),
               const SizedBox(
                 height: 80.0,
               ),
@@ -122,27 +136,26 @@ class _MyHomePageState extends State<MyHomePage> {
               const SizedBox(
                 height: 80,
               ),
-              TextButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) =>
-                            MemberInvite(userworkspace: workspaceName)),
-                  );
-                },
-                style: TextButton.styleFrom(
-                    padding: const EdgeInsets.fromLTRB(53, 10, 53, 10),
-                    backgroundColor: Colors.black,
-                    shape: const RoundedRectangleBorder(
-                        borderRadius: BorderRadius.all(Radius.circular(5)))),
+              PrettyWaveButton(
+                borderRadius: 7.0,
                 child: const Text(
                   'メンバー招待',
                   style: TextStyle(
-                      fontSize: 18,
-                      color: Colors.amber,
-                      fontWeight: FontWeight.bold),
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.amber,
+                  ),
                 ),
+                onPressed: () {
+                  Future.delayed(Duration(milliseconds: 800), () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) =>
+                              MemberInvite(userworkspace: workspaceName)),
+                    );
+                  });
+                },
               ),
             ],
           ),

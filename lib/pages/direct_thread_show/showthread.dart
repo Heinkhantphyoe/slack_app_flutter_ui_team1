@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:intl/intl.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:slack_app_ui/pages/direct_show/show.dart';
 import 'package:slack_app_ui/pages/layouts/appbar.dart';
 import 'package:slack_app_ui/pages/layouts/log_out.dart';
@@ -184,9 +185,10 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
   @override
   Widget build(BuildContext context) {
     return isLoading
-        ? const Center(
-            child: CircularProgressIndicator(
+        ? Center(
+            child: LoadingAnimationWidget.staggeredDotsWave(
               color: Colors.amber,
+              size: 50,
             ),
           )
         : CustomScrollView(
@@ -328,9 +330,10 @@ class _DirectThreadMessageListsState extends State<DirectThreadMessageLists> {
                     for (int index = 0; index < t_direct_thread.length; index++)
                       Container(
                         decoration: BoxDecoration(
-                            color: (t_direct_thread[index]["m_user_id"] == user_id)
-                                ? Color.fromARGB(255, 245, 247, 209)
-                                : Colors.white,
+                            color:
+                                (t_direct_thread[index]["m_user_id"] == user_id)
+                                    ? Color.fromARGB(255, 245, 247, 209)
+                                    : Colors.white,
                             borderRadius: BorderRadius.circular(10),
                             border: Border.all(
                               color: Colors.amber,
@@ -460,8 +463,10 @@ class _SendDirectThreadMessageState extends State<SendDirectThreadMessage> {
   String? token = "";
   int? user_id;
   int? s_user_id;
-  Future<void> _sendDirectThread(int id) async {
-    final String message = messageController.text;
+  bool _btnActive = false;
+  String message = "";
+
+  Future<void> _sendDirectThread(int id, String message) async {
     token = await SharedPrefUtils.getStr("token");
     user_id = await SharedPrefUtils.getInt("userid");
     s_user_id = await SharedPrefUtils.getInt("s_user_id");
@@ -498,6 +503,16 @@ class _SendDirectThreadMessageState extends State<SendDirectThreadMessage> {
         children: [
           Expanded(
             child: TextFormField(
+              onChanged: (dynamic value) {
+                message = value;
+                setState(() {
+                  _btnActive = value.isNotEmpty && value[0] != " " ||
+                          value.contains(RegExp(
+                              r"[a-zA-Z一-龯ぁ-んァ-ン0-9$&+,:;=?@#|'<>.^*()%!-]"))
+                      ? true
+                      : false;
+                });
+              },
               controller: messageController,
               decoration: const InputDecoration(
                   focusedBorder: OutlineInputBorder(
@@ -511,13 +526,18 @@ class _SendDirectThreadMessageState extends State<SendDirectThreadMessage> {
           ),
           const SizedBox(width: 10),
           TextButton(
-            onPressed: () async {
-              await _sendDirectThread(widget.id);
+            onPressed: () {
+              _btnActive ? _sendDirectThread(widget.id, message) : null;
               messageController.clear();
+              setState(() {
+                _btnActive = false;
+              });
             },
             style: ElevatedButton.styleFrom(
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
-              backgroundColor: Colors.black,
+              backgroundColor: _btnActive
+                  ? Colors.black
+                  : Color.fromARGB(255, 129, 128, 128),
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(5)),
             ),

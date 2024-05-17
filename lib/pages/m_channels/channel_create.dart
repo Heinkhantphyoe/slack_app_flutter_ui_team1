@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:pretty_animated_buttons/pretty_animated_buttons.dart';
 import 'package:slack_app_ui/models/channel.dart';
 import 'package:slack_app_ui/pages/layouts/appbar.dart';
 import 'package:slack_app_ui/pages/layouts/log_out.dart';
@@ -150,8 +151,18 @@ class _ChannelCreateState extends State<ChannelCreate> {
                     )),
               ),
               const SizedBox(height: 10.0),
-              ElevatedButton(
-                  onPressed: () {
+              PrettyWaveButton(
+                borderRadius: 7.0,
+                child: const Text(
+                  '作成',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.amber,
+                  ),
+                ),
+                onPressed: () {
+                  Future.delayed(Duration(milliseconds: 1000), () async {
                     if (_formKey.currentState!.validate()) {
                       setState(() {
                         createChannel(
@@ -165,20 +176,9 @@ class _ChannelCreateState extends State<ChannelCreate> {
                                 )),
                       );
                     }
-                  },
-                  style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.fromLTRB(40, 10, 40, 10),
-                    backgroundColor: Colors.black,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(5)),
-                  ),
-                  child: const Text(
-                    "作成",
-                    style: TextStyle(
-                        fontSize: 18,
-                        color: Colors.amber,
-                        fontWeight: FontWeight.bold),
-                  ))
+                  });
+                },
+              ),
             ],
           ),
         ));

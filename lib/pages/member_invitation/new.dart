@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:pretty_animated_buttons/pretty_animated_buttons.dart';
 import 'package:slack_app_ui/pages/layouts/appbar.dart';
 import 'package:slack_app_ui/pages/layouts/log_out.dart';
 import 'package:slack_app_ui/pages/leftpannels/leftpannel.dart';
@@ -128,6 +129,7 @@ class _MemberInviteState extends State<MemberInvite> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            
             const SizedBox(
               height: 30,
             ),
@@ -221,7 +223,16 @@ class _MemberInviteState extends State<MemberInvite> {
               height: 20,
             ),
             Center(
-              child: ElevatedButton(
+              child: PrettyWaveButton(
+                borderRadius: 7.0,
+                child: const Text(
+                  '招待',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.amber,
+                  ),
+                ),
                 onPressed: () async {
                   await _postMemberData(
                       channelNameController.text, emailController.text);
@@ -229,33 +240,22 @@ class _MemberInviteState extends State<MemberInvite> {
                     setState(() {
                       _isTextBoxVisible = false;
                     });
-                    Navigator.pushAndRemoveUntil(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => MyHomePage(
-                            title: "SLACK APP",
+                    Future.delayed(Duration(milliseconds: 1000), () {
+                      Navigator.pushAndRemoveUntil(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => MyHomePage(
+                              title: "SLACK APP",
+                            ),
                           ),
-                        ),
-                        (route) => false);
+                          (route) => false);
+                    });
                   } else {
                     setState(() {
                       _isTextBoxVisible = true;
                     });
                   }
                 },
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.fromLTRB(40, 10, 40, 10),
-                  backgroundColor: Colors.black,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(5)),
-                ),
-                child: const Text(
-                  '招待',
-                  style: TextStyle(
-                      fontSize: 18,
-                      color: Colors.amber,
-                      fontWeight: FontWeight.bold),
-                ),
               ),
             ),
           ],

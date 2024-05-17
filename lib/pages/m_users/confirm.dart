@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_custom_clippers/flutter_custom_clippers.dart';
 import 'package:http/http.dart' as http;
+import 'package:pretty_animated_buttons/pretty_animated_buttons.dart';
 import 'package:slack_app_ui/pages/share_pref_utils.dart';
 import 'dart:convert';
 
@@ -78,253 +80,257 @@ class _MemberConfirmState extends State<MemberConfirm> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          "スラックアプリ",
-          style: TextStyle(
-              fontSize: 18, color: Colors.amber, fontWeight: FontWeight.bold),
-        ),
-        centerTitle: true,
-        backgroundColor: Colors.black,
-      ),
-      body: Container(
-        margin: const EdgeInsets.only(
-          top: 30,
-        ),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(
-              8.0, 0, 8.0, 8.0), // Adjust top padding as needed
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Center(
-                child: Text(
-                  '会員確認',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 30.0,
-                  ),
-                ),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            ClipPath(
+              clipper: WaveClipperTwo(),
+              child: Container(
+                width: double.infinity,
+                height: 120,
+                color: Colors.amber,
               ),
-              const SizedBox(height: 40.0),
-              Visibility(
-                visible: _isTextBoxVisible,
-                child: ListView.builder(
-                  shrinkWrap: true, // Adjust to fit children size
-                  itemCount: error.length, // Number of error messages
-                  itemBuilder: (context, index) {
-                    return Row(
-                      crossAxisAlignment:
-                          CrossAxisAlignment.start, // Align messages to the top
-                      children: [
-                        Container(
-                          // Bullet container
-                          margin: const EdgeInsets.only(
-                              top: 4.0), // Align bullet with the text
-                          width: 8.0,
-                          height: 8.0,
-                          decoration: const BoxDecoration(
-                            color: Colors.red, // Bullet color
-                            shape: BoxShape.circle, // Bullet shape
-                          ),
-                        ),
-                        const SizedBox(
-                            width: 8.0), // Spacing between bullet and text
-                        Expanded(
-                          // Expanded to fill available width
-                          child: Text(
-                            error[index], // Display current error message
-                            style: const TextStyle(
-                                color: Colors.red), // Text color
-                          ),
-                        ),
-                      ],
-                    );
-                  },
-                ),
-              ),
-              const Text(
-                'ワークスペース名称',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18.0,
-                ),
-              ),
-              SizedBox(
-                height: 45,
-                child: TextField(
-                  readOnly: true,
-                  decoration: InputDecoration(
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(
-                          color: Colors.amber), // Set your desired focus color
+            ),
+            Container(
+              padding: EdgeInsets.all(10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Center(
+                    child: Text(
+                      '会員確認',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 30.0,
+                      ),
                     ),
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                    hintText: '${widget.workspace_name}',
-                    border: OutlineInputBorder(),
-                    fillColor: Colors.white,
                   ),
-                ),
-              ),
-              const SizedBox(height: 8.0),
-              const Text(
-                'チャンネル名称',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18.0,
-                ),
-              ),
-              SizedBox(
-                height: 45,
-                child: TextField(
-                  readOnly: true,
-                  decoration: InputDecoration(
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(
-                          color: Colors.amber), // Set your desired focus color
+                  const SizedBox(height: 10.0),
+                  Visibility(
+                    visible: _isTextBoxVisible,
+                    child: ListView.builder(
+                      shrinkWrap: true, // Adjust to fit children size
+                      itemCount: error.length, // Number of error messages
+                      itemBuilder: (context, index) {
+                        return Row(
+                          crossAxisAlignment: CrossAxisAlignment
+                              .start, // Align messages to the top
+                          children: [
+                            Container(
+                              // Bullet container
+                              margin: const EdgeInsets.only(
+                                  top: 4.0), // Align bullet with the text
+                              width: 8.0,
+                              height: 8.0,
+                              decoration: const BoxDecoration(
+                                color: Colors.red, // Bullet color
+                                shape: BoxShape.circle, // Bullet shape
+                              ),
+                            ),
+                            const SizedBox(
+                                width: 8.0), // Spacing between bullet and text
+                            Expanded(
+                              // Expanded to fill available width
+                              child: Text(
+                                error[index], // Display current error message
+                                style: const TextStyle(
+                                    color: Colors.red), // Text color
+                              ),
+                            ),
+                          ],
+                        );
+                      },
                     ),
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                    hintText: '${widget.channel_name}',
-                    border: OutlineInputBorder(),
-                    filled: true,
-                    fillColor: Colors.white,
                   ),
-                ),
-              ),
-              const SizedBox(height: 8.0),
-              const Text(
-                '名称',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18.0,
-                ),
-              ),
-              SizedBox(
-                height: 45,
-                child: TextField(
-                  controller: nameController,
-                  decoration: const InputDecoration(
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(
-                          color: Colors.amber), // Set your desired focus color
-                    ),
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                    border: OutlineInputBorder(),
-                    fillColor: Colors.white,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8.0),
-              Text(
-                'メール',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18.0,
-                ),
-              ),
-              SizedBox(
-                height: 45,
-                child: TextField(
-                  readOnly: true,
-                  decoration: InputDecoration(
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(
-                          color: Colors.amber), // Set your desired focus color
-                    ),
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                    hintText: '${widget.email}',
-                    border: OutlineInputBorder(),
-                    fillColor: Colors.white,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8.0),
-              const Text(
-                'パスワード',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18.0,
-                ),
-              ),
-              SizedBox(
-                height: 45,
-                child: TextField(
-                  obscureText: true,
-                  controller: passwordController,
-                  decoration: const InputDecoration(
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(
-                          color: Colors.amber), // Set your desired focus color
-                    ),
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                    border: OutlineInputBorder(),
-                    fillColor: Colors.white,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8.0),
-              const Text(
-                'パスワード確認',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18.0,
-                ),
-              ),
-              const SizedBox(height: 8.0),
-              SizedBox(
-                height: 45,
-                child: TextField(
-                  obscureText: true,
-                  controller: passwordConfirmController,
-                  decoration: const InputDecoration(
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(
-                          color: Colors.amber), // Set your desired focus color
-                    ),
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                    border: OutlineInputBorder(),
-                    fillColor: Colors.white,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 30.0),
-              Center(
-                child: ElevatedButton(
-                  onPressed: () async {
-                    bool status1 = await createNewMember(
-                      nameController.text,
-                      passwordController.text,
-                      passwordConfirmController.text,
-                    );
-                    if (status1 == true) {
-                      showSuccessDialog(context);
-                    } else {
-                      _isTextBoxVisible = true;
-                    }
-                  },
-                  style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.fromLTRB(40, 10, 40, 10),
-                    backgroundColor: Colors.black,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(5)),
-                  ),
-                  child: const Text(
-                    'アカウントを作る',
+                  SizedBox(height: 10),
+                  const Text(
+                    'ワークスペース名称',
                     style: TextStyle(
-                        fontSize: 18.0,
-                        color: Colors.amber,
-                        fontWeight: FontWeight.bold),
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18.0,
+                    ),
                   ),
-                ),
+                  SizedBox(
+                    height: 45,
+                    child: TextField(
+                      readOnly: true,
+                      decoration: InputDecoration(
+                        focusedBorder: OutlineInputBorder(
+                          borderSide: BorderSide(
+                              color:
+                                  Colors.amber), // Set your desired focus color
+                        ),
+                        contentPadding:
+                            EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                        hintText: '${widget.workspace_name}',
+                        border: OutlineInputBorder(),
+                        fillColor: Colors.white,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8.0),
+                  const Text(
+                    'チャンネル名称',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18.0,
+                    ),
+                  ),
+                  SizedBox(
+                    height: 45,
+                    child: TextField(
+                      readOnly: true,
+                      decoration: InputDecoration(
+                        focusedBorder: OutlineInputBorder(
+                          borderSide: BorderSide(
+                              color:
+                                  Colors.amber), // Set your desired focus color
+                        ),
+                        contentPadding:
+                            EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                        hintText: '${widget.channel_name}',
+                        border: OutlineInputBorder(),
+                        filled: true,
+                        fillColor: Colors.white,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8.0),
+                  const Text(
+                    '名称',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18.0,
+                    ),
+                  ),
+                  SizedBox(
+                    height: 45,
+                    child: TextField(
+                      controller: nameController,
+                      decoration: const InputDecoration(
+                        focusedBorder: OutlineInputBorder(
+                          borderSide: BorderSide(
+                              color:
+                                  Colors.amber), // Set your desired focus color
+                        ),
+                        contentPadding:
+                            EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                        border: OutlineInputBorder(),
+                        fillColor: Colors.white,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8.0),
+                  Text(
+                    'メール',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18.0,
+                    ),
+                  ),
+                  SizedBox(
+                    height: 45,
+                    child: TextField(
+                      readOnly: true,
+                      decoration: InputDecoration(
+                        focusedBorder: OutlineInputBorder(
+                          borderSide: BorderSide(
+                              color:
+                                  Colors.amber), // Set your desired focus color
+                        ),
+                        contentPadding:
+                            EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                        hintText: '${widget.email}',
+                        border: OutlineInputBorder(),
+                        fillColor: Colors.white,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8.0),
+                  const Text(
+                    'パスワード',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18.0,
+                    ),
+                  ),
+                  SizedBox(
+                    height: 45,
+                    child: TextField(
+                      obscureText: true,
+                      controller: passwordController,
+                      decoration: const InputDecoration(
+                        focusedBorder: OutlineInputBorder(
+                          borderSide: BorderSide(
+                              color:
+                                  Colors.amber), // Set your desired focus color
+                        ),
+                        contentPadding:
+                            EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                        border: OutlineInputBorder(),
+                        fillColor: Colors.white,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8.0),
+                  const Text(
+                    'パスワード確認',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18.0,
+                    ),
+                  ),
+                  const SizedBox(height: 8.0),
+                  SizedBox(
+                    height: 45,
+                    child: TextField(
+                      obscureText: true,
+                      controller: passwordConfirmController,
+                      decoration: const InputDecoration(
+                        focusedBorder: OutlineInputBorder(
+                          borderSide: BorderSide(
+                              color:
+                                  Colors.amber), // Set your desired focus color
+                        ),
+                        contentPadding:
+                            EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                        border: OutlineInputBorder(),
+                        fillColor: Colors.white,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 30.0),
+                  Center(
+                    child: PrettyWaveButton(
+                      borderRadius: 7.0,
+                      child: const Text(
+                        'アカウントを作る',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.amber,
+                        ),
+                      ),
+                      onPressed: () {
+                        Future.delayed(Duration(milliseconds: 1000), () async {
+                          bool status1 = await createNewMember(
+                            nameController.text,
+                            passwordController.text,
+                            passwordConfirmController.text,
+                          );
+                          if (status1 == true) {
+                            showSuccessDialog(context);
+                          } else {
+                            _isTextBoxVisible = true;
+                          }
+                        });
+                      },
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

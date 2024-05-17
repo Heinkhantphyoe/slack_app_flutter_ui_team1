@@ -10,6 +10,7 @@ import 'package:slack_app_ui/pages/mentionlists/show.dart';
 import 'package:slack_app_ui/pages/share_pref_utils.dart';
 import 'package:slack_app_ui/pages/starlists/show.dart';
 import 'package:slack_app_ui/pages/threadlists/show.dart';
+import 'package:slack_app_ui/pages/user_edit/show.dart';
 import 'package:slack_app_ui/pages/user_manage/usermanage.dart';
 import 'package:flutter_custom_clippers/flutter_custom_clippers.dart';
 
@@ -109,9 +110,18 @@ class _LeftpannelState extends State<Leftpannel> {
                     ),
                     Row(
                       children: [
-                        Icon(
-                          Icons.person,
-                          color: Colors.amber,
+                        IconButton(
+                          icon: Icon(
+                            Icons.person,
+                            color: Colors.amber,
+                          ),
+                          onPressed: () {
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => UserEdit()),
+                            );
+                          },
                         ),
                         SizedBox(
                           width: 10,
@@ -248,6 +258,7 @@ class _LeftpannelState extends State<Leftpannel> {
                       ),
                     )),
             ListView.builder(
+                physics: NeverScrollableScrollPhysics(),
                 padding: EdgeInsets.zero,
                 shrinkWrap: true, // important
                 itemCount: mPublicChannels.length,

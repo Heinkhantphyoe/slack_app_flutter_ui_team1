@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_mentions/flutter_mentions.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:slack_app_ui/pages/layouts/appbar.dart';
 import 'package:slack_app_ui/pages/layouts/log_out.dart';
 import 'package:slack_app_ui/pages/leftpannels/leftpannel.dart';
@@ -14,6 +15,8 @@ import 'package:slack_app_ui/pages/share_pref_utils.dart';
 import 'package:slack_app_ui/pages/static_pages/home.dart';
 
 bool status = false;
+bool enableButton = true;
+
 GlobalKey<FlutterMentionsState> key = GlobalKey<FlutterMentionsState>();
 
 class ShowChannel extends StatefulWidget {
@@ -171,9 +174,10 @@ class _ShowChannelState extends State<ShowChannel> {
         appBar: MyAppBarWidget(),
         drawer: const Leftpannel(),
         body: isLoading
-            ? const Center(
-                child: CircularProgressIndicator(
+            ? Center(
+                child: LoadingAnimationWidget.staggeredDotsWave(
                   color: Colors.amber,
+                  size: 50,
                 ),
               )
             : Column(
@@ -632,6 +636,7 @@ class sendGroupMessageInput extends StatefulWidget {
 class _sendGroupMessageInputState extends State<sendGroupMessageInput> {
   String sendText = "";
   List<String> mentionedNameList = [];
+  bool _btnActive = false;
 
   void handleMentionAdd(Map<String, dynamic> mentionData) {
     mentionedNameList.add(mentionData['display']);
@@ -653,8 +658,16 @@ class _sendGroupMessageInputState extends State<sendGroupMessageInput> {
                       child: Padding(
                         padding: const EdgeInsets.only(bottom: 0, left: 5),
                         child: FlutterMentions(
-                          onChanged: (value) {
+                          onChanged: (dynamic value) {
                             sendText = value;
+                            setState(() {
+                              _btnActive = value.isNotEmpty &&
+                                          value[0] != " " ||
+                                      value.contains(RegExp(
+                                          r"[a-zA-Z一-龯ぁ-んァ-ン0-9$&+,:;=?@#|'<>.^*()%!-]"))
+                                  ? true
+                                  : false;
+                            });
                           },
                           onMentionAdd: handleMentionAdd,
                           key: key,
@@ -729,12 +742,16 @@ class _sendGroupMessageInputState extends State<sendGroupMessageInput> {
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
-                        backgroundColor: Colors.black,
+                        backgroundColor: _btnActive
+                            ? Colors.black
+                            : Color.fromARGB(255, 129, 128, 128),
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(5)),
                       ),
-                      onPressed: () async {
-                        await sendGroupMessage(sendText, widget.channelId);
+                      onPressed: () {
+                        _btnActive
+                            ? sendGroupMessage(sendText, widget.channelId)
+                            : null;
                         key.currentState?.controller?.clear();
                       },
                       child: const Text(

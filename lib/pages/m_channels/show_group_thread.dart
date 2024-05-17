@@ -4,6 +4,7 @@ import 'package:flutter_mentions/flutter_mentions.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:slack_app_ui/pages/layouts/appbar.dart';
 import 'package:slack_app_ui/pages/layouts/log_out.dart';
 import 'package:slack_app_ui/pages/leftpannels/leftpannel.dart';
@@ -74,7 +75,7 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
       tGroupMessageUsername = widget.message["name"];
       dynamic tGroupMessageTime = widget.message["created_at"];
       DateTime time = DateTime.parse(tGroupMessageTime);
-      tGroupMessageSendHour = formatter.format(time);
+      tGroupMessageSendHour = formatter.format(time.toLocal());
       tGroupMessageYMD = ymd.format(time);
       tGroupThread = data["retrieveGroupThread"]["t_group_threads"];
       tGroupThreadStarMsgids =
@@ -133,9 +134,10 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
       appBar: MyAppBarWidget(),
       drawer: Leftpannel(),
       body: isLoading
-          ? const Center(
-              child: CircularProgressIndicator(
+          ? Center(
+              child: LoadingAnimationWidget.staggeredDotsWave(
               color: Colors.amber,
+              size: 50,
             ))
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -202,7 +204,7 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
                                 style: const TextStyle(fontSize: 18.0)),
                           ),
                           Expanded(
-                            child: Text("$tGroupMessageSendHour",
+                            child: Text("${tGroupMessageSendHour}",
                                 style: const TextStyle(fontSize: 18.0)),
                           )
                         ],
@@ -452,6 +454,7 @@ class SendGroupThreadMessage extends StatefulWidget {
 class _SendGroupThreadMessageState extends State<SendGroupThreadMessage> {
   String threadMsg = "";
   List mentionedNameList = [];
+  bool _btnActive = false;
 
   GlobalKey<FlutterMentionsState> key = GlobalKey<FlutterMentionsState>();
   void handleMentionAdd(Map<String, dynamic> mentionData) {
@@ -472,8 +475,15 @@ class _SendGroupThreadMessageState extends State<SendGroupThreadMessage> {
             child: Padding(
               padding: const EdgeInsets.only(bottom: 0, left: 5),
               child: FlutterMentions(
-                onChanged: (value) {
+                onChanged: (dynamic value) {
                   threadMsg = value;
+                  setState(() {
+                    _btnActive = value.isNotEmpty && value[0] != " " ||
+                            value.contains(RegExp(
+                                r"[a-zA-Z一-龯ぁ-んァ-ン0-9$&+,:;=?@#|'<>.^*()%!-]"))
+                        ? true
+                        : false;
+                  });
                 },
                 onMentionAdd: handleMentionAdd,
                 key: key,
@@ -542,13 +552,17 @@ class _SendGroupThreadMessageState extends State<SendGroupThreadMessage> {
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
-              backgroundColor: Colors.black,
+              backgroundColor: _btnActive
+                  ? Colors.black
+                  : Color.fromARGB(255, 129, 128, 128),
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(5)),
             ),
-            onPressed: () async {
-              await sendGroupThreadMessage(threadMsg, widget.sGroupMessageId,
-                  mentionedNameList, widget.channelId);
+            onPressed: () {
+              _btnActive
+                  ? sendGroupThreadMessage(threadMsg, widget.sGroupMessageId,
+                      mentionedNameList, widget.channelId)
+                  : null;
               key.currentState?.controller?.clear();
             },
             child: const Text(

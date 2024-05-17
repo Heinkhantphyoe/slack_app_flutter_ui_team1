@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:intl/intl.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:slack_app_ui/pages/layouts/appbar.dart';
 import 'package:slack_app_ui/pages/layouts/log_out.dart';
 import 'package:slack_app_ui/pages/leftpannels/leftpannel.dart';
@@ -188,9 +189,10 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
     ScrollController directMessageScroller = ScrollController();
 
     return isLoading
-        ? const Center(
-            child: CircularProgressIndicator(
+        ? Center(
+            child: LoadingAnimationWidget.staggeredDotsWave(
               color: Colors.amber,
+              size: 50,
             ),
           )
         : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -402,18 +404,18 @@ class SendDirectMessage extends StatefulWidget {
 class _SendDirectMessageState extends State<SendDirectMessage> {
   String s_user_name = ''; // Variable to hold sender's name
   String t_direct_msg = ''; // Variable to hold direct messages
-  late final TextEditingController _messageController = TextEditingController();
-  bool status = false;
+  late final TextEditingController messageController = TextEditingController();
   String? token = "";
   int? user_id;
   int? s_user_id;
+  bool _btnActive = false;
+  String message = "";
 
-  Future<void> _sendDirectmsgLists() async {
+  Future<void> sendDirectmsgLists(String message) async {
     token = await SharedPrefUtils.getStr("token");
     s_user_id = await SharedPrefUtils.getInt("s_user_id");
     user_id = await SharedPrefUtils.getInt("userid");
 
-    final String message = _messageController.text;
     if (message.isEmpty) {
       print(
           "messge is empty"); // Show an error message or handle empty message case
@@ -421,7 +423,7 @@ class _SendDirectMessageState extends State<SendDirectMessage> {
     } else {
       print(message);
     }
-    await http.post(
+    final response = await http.post(
       Uri.parse(
           "https://slackapi-team1.onrender.com/directmsg?send_user_id=$user_id&receive_user_id=$s_user_id"),
       headers: <String, String>{
@@ -442,7 +444,17 @@ class _SendDirectMessageState extends State<SendDirectMessage> {
         children: [
           Expanded(
             child: TextFormField(
-              controller: _messageController,
+              onChanged: (dynamic value) {
+                message = value;
+                setState(() {
+                  _btnActive = value.isNotEmpty && value[0] != " " ||
+                          value.contains(RegExp(
+                              r"[a-zA-Z一-龯ぁ-んァ-ン0-9$&+,:;=?@#|'<>.^*()%!-]"))
+                      ? true
+                      : false;
+                });
+              },
+              controller: messageController,
               decoration: const InputDecoration(
                 focusedBorder: OutlineInputBorder(
                   borderSide: BorderSide(
@@ -459,13 +471,18 @@ class _SendDirectMessageState extends State<SendDirectMessage> {
           ),
           const SizedBox(width: 10),
           TextButton(
-            onPressed: () async {
-              await _sendDirectmsgLists();
-              _messageController.clear();
+            onPressed: () {
+              _btnActive ? sendDirectmsgLists(message) : null;
+              messageController.clear();
+              setState(() {
+                _btnActive = false;
+              });
             },
             style: ElevatedButton.styleFrom(
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
-              backgroundColor: Colors.black,
+              backgroundColor: _btnActive
+                  ? Colors.black
+                  : Color.fromARGB(255, 129, 128, 128),
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(5)),
             ),

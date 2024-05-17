@@ -1,5 +1,10 @@
+import 'dart:ffi';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_custom_clippers/flutter_custom_clippers.dart';
 import 'package:http/http.dart' as http;
+import 'package:pretty_animated_buttons/pretty_animated_buttons.dart';
+import 'package:slack_app_ui/pages/sessions/new.dart';
 import 'dart:convert';
 
 import 'package:slack_app_ui/pages/static_pages/welcome.dart';
@@ -61,27 +66,13 @@ class _workspacenewState extends State<workspacenew> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        iconTheme: const IconThemeData(color: Colors.amber),
-        title: const Text(
-          "スラックアプリ",
-          style: TextStyle(
-              color: Colors.amber, fontSize: 18, fontWeight: FontWeight.bold),
-        ),
-        centerTitle: true,
-        backgroundColor: Colors.black,
-      ),
-      body: Container(
-        margin: EdgeInsets.only(
-          top: 40,
-        ),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(
-              8.0, 0, 8.0, 8.0), // Adjust top padding as needed
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Center(
+      backgroundColor: Colors.amber,
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Center(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 80.0),
                 child: Text(
                   'ワークスペース作成',
                   style: TextStyle(
@@ -90,230 +81,279 @@ class _workspacenewState extends State<workspacenew> {
                   ),
                 ),
               ),
-              SizedBox(height: 40.0),
-              Visibility(
-                visible: _isTextBoxVisible,
-                child: ListView.builder(
-                  shrinkWrap: true, // Adjust to fit children size
-                  itemCount: error.length, // Number of error messages
-                  itemBuilder: (context, index) {
-                    return Row(
-                      // Row to add bullets before each error message
-                      crossAxisAlignment:
-                          CrossAxisAlignment.start, // Align messages to the top
+            ),
+            SingleChildScrollView(
+              // Adjust top padding as needed
+              child: Container(
+                decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius:
+                        BorderRadius.only(topLeft: Radius.circular(80))),
+                margin: EdgeInsets.only(top: 50),
+                padding: EdgeInsets.all(30),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(height: 40.0),
+                    Visibility(
+                      visible: _isTextBoxVisible,
+                      child: ListView.builder(
+                        shrinkWrap: true, // Adjust to fit children size
+                        itemCount: error.length, // Number of error messages
+                        itemBuilder: (context, index) {
+                          return Row(
+                            // Row to add bullets before each error message
+                            crossAxisAlignment: CrossAxisAlignment
+                                .start, // Align messages to the top
+                            children: [
+                              Container(
+                                // Bullet container
+                                margin: EdgeInsets.only(
+                                    top: 4.0), // Align bullet with the text
+                                width: 8.0,
+                                height: 8.0,
+                                decoration: BoxDecoration(
+                                  color: Colors.red, // Bullet color
+                                  shape: BoxShape.circle, // Bullet shape
+                                ),
+                              ),
+                              SizedBox(
+                                  width:
+                                      8.0), // Spacing between bullet and text
+                              Expanded(
+                                // Expanded to fill available width
+                                child: Text(
+                                  error[index], // Display current error message
+                                  style: TextStyle(
+                                      color: Colors.red), // Text color
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+                    ),
+                    const Text(
+                      'ワークスペース名称',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18.0,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 45,
+                      child: TextField(
+                        controller: workspaceNameController,
+                        decoration: const InputDecoration(
+                          focusedBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                                color: Colors
+                                    .amber), // Set your desired focus color
+                          ),
+                          contentPadding: EdgeInsets.symmetric(
+                              vertical: 10, horizontal: 10),
+                          border: OutlineInputBorder(),
+                          filled: true,
+                          fillColor: Colors.white,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12.0),
+                    const Text(
+                      'チャンネル名称',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18.0,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 45,
+                      child: TextField(
+                        controller: channelNameController,
+                        decoration: const InputDecoration(
+                          focusedBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                                color: Colors
+                                    .amber), // Set your desired focus color
+                          ),
+                          contentPadding: EdgeInsets.symmetric(
+                              vertical: 10, horizontal: 10),
+                          border: OutlineInputBorder(),
+                          filled: true,
+                          fillColor: Colors.white,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 12.0),
+                    Text(
+                      '名称',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18.0,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 45,
+                      child: TextField(
+                        controller: nameController,
+                        decoration: InputDecoration(
+                          focusedBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                                color: Colors
+                                    .amber), // Set your desired focus color
+                          ),
+                          contentPadding: EdgeInsets.symmetric(
+                              vertical: 10, horizontal: 10),
+                          border: const OutlineInputBorder(),
+                          filled: true,
+                          fillColor: Colors.white,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 12.0),
+                    Text(
+                      'メール',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18.0,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 45,
+                      child: TextField(
+                        controller: emailController,
+                        decoration: InputDecoration(
+                          focusedBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                                color: Colors
+                                    .amber), // Set your desired focus color
+                          ),
+                          contentPadding: EdgeInsets.symmetric(
+                              vertical: 10, horizontal: 10),
+                          border: const OutlineInputBorder(),
+                          filled: true,
+                          fillColor: Colors.white,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 12.0),
+                    Text(
+                      'パスワード',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18.0,
+                      ),
+                    ),
+                    SizedBox(
+                      height: 45,
+                      child: TextField(
+                        obscureText: true,
+                        controller: passwordController,
+                        decoration: const InputDecoration(
+                          focusedBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                                color: Colors
+                                    .amber), // Set your desired focus color
+                          ),
+                          contentPadding: EdgeInsets.symmetric(
+                              vertical: 10, horizontal: 10),
+                          border: OutlineInputBorder(),
+                          filled: true,
+                          fillColor: Colors.white,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 12.0),
+                    Text(
+                      'パスワード確認',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18.0,
+                      ),
+                    ),
+                    SizedBox(height: 8.0),
+                    SizedBox(
+                      height: 45,
+                      child: TextField(
+                        obscureText: true,
+                        controller: passwordConfirmController,
+                        decoration: const InputDecoration(
+                          focusedBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                                color: Colors
+                                    .amber), // Set your desired focus color
+                          ),
+                          contentPadding: EdgeInsets.symmetric(
+                              vertical: 10, horizontal: 10),
+                          border: OutlineInputBorder(),
+                          filled: true,
+                          fillColor: Colors.white,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 25.0),
+                    Center(
+                      child: PrettyWaveButton(
+                        borderRadius: 7.0,
+                        child: const Text(
+                          'アカウントを作る',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w900,
+                            color: Colors.amber,
+                          ),
+                        ),
+                        onPressed: () {
+                          Future.delayed(Duration(milliseconds: 1000),
+                              () async {
+                            bool status1 = await createMWorkspace(
+                              nameController.text,
+                              emailController.text,
+                              passwordController.text,
+                              passwordConfirmController.text,
+                              channelNameController.text,
+                              workspaceNameController.text,
+                            );
+                            if (status1 == true) {
+                              showSuccessDialog(context);
+                            } else {
+                              _isTextBoxVisible = true;
+                            }
+                          });
+                        },
+                      ),
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Container(
-                          // Bullet container
-                          margin: EdgeInsets.only(
-                              top: 4.0), // Align bullet with the text
-                          width: 8.0,
-                          height: 8.0,
-                          decoration: BoxDecoration(
-                            color: Colors.red, // Bullet color
-                            shape: BoxShape.circle, // Bullet shape
-                          ),
+                        Text(
+                          "アカウントをお持ちですか？",
+                          style: TextStyle(
+                              fontSize: 16.0, fontWeight: FontWeight.bold),
                         ),
-                        SizedBox(width: 8.0), // Spacing between bullet and text
-                        Expanded(
-                          // Expanded to fill available width
-                          child: Text(
-                            error[index], // Display current error message
-                            style: TextStyle(color: Colors.red), // Text color
-                          ),
-                        ),
+                        TextButton(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => const Login(),
+                                ),
+                              );
+                            },
+                            child: Text(
+                              "ログイン",
+                              style: TextStyle(
+                                  fontSize: 16.0,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.amber),
+                            ))
                       ],
-                    );
-                  },
+                    )
+                  ],
                 ),
               ),
-              const Text(
-                'ワークスペース名称',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18.0,
-                ),
-              ),
-              SizedBox(
-                height: 45,
-                child: TextField(
-                  controller: workspaceNameController,
-                  decoration: const InputDecoration(
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(
-                          color: Colors.amber), // Set your desired focus color
-                    ),
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                    border: OutlineInputBorder(),
-                    filled: true,
-                    fillColor: Colors.white,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8.0),
-              const Text(
-                'チャンネル名称',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18.0,
-                ),
-              ),
-              SizedBox(
-                height: 45,
-                child: TextField(
-                  controller: channelNameController,
-                  decoration: const InputDecoration(
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(
-                          color: Colors.amber), // Set your desired focus color
-                    ),
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                    border: OutlineInputBorder(),
-                    filled: true,
-                    fillColor: Colors.white,
-                  ),
-                ),
-              ),
-              SizedBox(height: 8.0),
-              Text(
-                '名称',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18.0,
-                ),
-              ),
-              SizedBox(
-                height: 45,
-                child: TextField(
-                  controller: nameController,
-                  decoration: InputDecoration(
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(
-                          color: Colors.amber), // Set your desired focus color
-                    ),
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                    border: const OutlineInputBorder(),
-                    filled: true,
-                    fillColor: Colors.white,
-                  ),
-                ),
-              ),
-              SizedBox(height: 8.0),
-              Text(
-                'メール',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18.0,
-                ),
-              ),
-              SizedBox(
-                height: 45,
-                child: TextField(
-                  controller: emailController,
-                  decoration: InputDecoration(
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(
-                          color: Colors.amber), // Set your desired focus color
-                    ),
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                    border: const OutlineInputBorder(),
-                    filled: true,
-                    fillColor: Colors.white,
-                  ),
-                ),
-              ),
-              SizedBox(height: 8.0),
-              Text(
-                'パスワード',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18.0,
-                ),
-              ),
-              SizedBox(
-                height: 45,
-                child: TextField(
-                  obscureText: true,
-                  controller: passwordController,
-                  decoration: const InputDecoration(
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(
-                          color: Colors.amber), // Set your desired focus color
-                    ),
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                    border: OutlineInputBorder(),
-                    filled: true,
-                    fillColor: Colors.white,
-                  ),
-                ),
-              ),
-              SizedBox(height: 8.0),
-              Text(
-                'パスワード確認',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18.0,
-                ),
-              ),
-              SizedBox(height: 8.0),
-              SizedBox(
-                height: 45,
-                child: TextField(
-                  obscureText: true,
-                  controller: passwordConfirmController,
-                  decoration: const InputDecoration(
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(
-                          color: Colors.amber), // Set your desired focus color
-                    ),
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-                    border: OutlineInputBorder(),
-                    filled: true,
-                    fillColor: Colors.white,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 25.0),
-              Center(
-                child: ElevatedButton(
-                  onPressed: () async {
-                    bool status1 = await createMWorkspace(
-                      nameController.text,
-                      emailController.text,
-                      passwordController.text,
-                      passwordConfirmController.text,
-                      channelNameController.text,
-                      workspaceNameController.text,
-                    );
-                    if (status1 == true) {
-                      showSuccessDialog(context);
-                    } else {
-                      _isTextBoxVisible = true;
-                    }
-                  },
-                  child: Text(
-                    'アカウントを作る',
-                    style: TextStyle(
-                        color: Colors.amber,
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold),
-                  ),
-                  style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.fromLTRB(40, 10, 40, 10),
-                    backgroundColor: Colors.black,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(5)),
-                  ),
-                  // align the text at the center
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

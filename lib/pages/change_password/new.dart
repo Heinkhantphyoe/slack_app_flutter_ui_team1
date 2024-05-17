@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:pretty_animated_buttons/pretty_animated_buttons.dart';
 import 'package:slack_app_ui/pages/layouts/appbar.dart';
 import 'package:slack_app_ui/pages/layouts/log_out.dart';
 import 'package:slack_app_ui/pages/leftpannels/leftpannel.dart';
@@ -92,162 +93,214 @@ class _ChangePasswordState extends State<ChangePassword> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: Leftpannel(),
-      appBar: MyAppBarWidget(),
-      body: Form(
-        key: _formKey,
-        child: SingleChildScrollView(
-          child: Center(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                const Padding(
-                  padding: EdgeInsets.only(top: 20.0, bottom: 30.0),
-                  child: Center(
-                    child: Text(
-                      'パスワード更新',
-                      style:
-                          TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
-                    ),
-                  ),
-                ),
-                Visibility(
-                  visible: _isTextBoxVisible,
-                  child: Container(
-                    width: 450.0,
-                    color:
-                        Color.fromARGB(255, 233, 201, 211), // Background color
-                    padding: EdgeInsets.all(8.0), // Padding around the text
-                    child: Center(
-                      child: Text(
-                        '$error',
-                        style: TextStyle(
-                          color: Color.fromARGB(255, 223, 59, 47), // Text color
-                          // Add more text styling as needed
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 16),
-                  child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'メール',
-                          style: TextStyle(
-                              fontSize: 18,
-                              color: Colors.black,
-                              fontWeight: FontWeight.bold),
-                        ),
-                        Text(
-                          '${widget.userdata}',
-                          style: TextStyle(fontSize: 18),
-                        ),
-                      ]),
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'パスワード',
-                        style: TextStyle(
-                            fontSize: 18,
-                            color: Colors.black,
-                            fontWeight: FontWeight.bold),
-                      ),
-                      TextFormField(
-                        controller: passwordController,
-                        obscureText: true,
-                        decoration: const InputDecoration(
-                          contentPadding: EdgeInsets.symmetric(
-                              vertical: 10, horizontal: 10),
-                          focusedBorder: OutlineInputBorder(
-                            borderSide: BorderSide(
-                                color: Colors
-                                    .amber), // Set your desired focus color
-                          ),
-                          border: OutlineInputBorder(),
-                          // hintText: 'Enter a search term',
-                          isDense: true,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'パスワード確認',
-                        style: TextStyle(
-                            fontSize: 18,
-                            color: Colors.black,
-                            fontWeight: FontWeight.bold),
-                      ),
-                      TextFormField(
-                        controller: confirmController,
-                        obscureText: true,
-                        decoration: const InputDecoration(
-                          contentPadding: EdgeInsets.symmetric(
-                              vertical: 10, horizontal: 10),
-                          focusedBorder: OutlineInputBorder(
-                            borderSide: BorderSide(
-                                color: Colors
-                                    .amber), // Set your desired focus color
-                          ),
-                          border: OutlineInputBorder(),
-                          isDense: true,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
-                  child: Center(
-                    child: TextButton(
-                      style: TextButton.styleFrom(
-                          padding: const EdgeInsets.fromLTRB(53, 10, 53, 10),
-                          backgroundColor: Colors.black,
-                          shape: const RoundedRectangleBorder(
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(5)))),
-                      onPressed: () async {
-                        await changepassword(
-                            passwordController.text, confirmController.text);
-                        if (error == '') {
-                          setState(() {
-                            _isTextBoxVisible = false;
-                          });
-
-                          showSuccessDialog(context);
-                        } else {
-                          setState(() {
-                            _isTextBoxVisible = true;
-                          });
-                        }
-                      },
-                      child: const Text(
-                        '更新',
-                        style: TextStyle(
-                            fontSize: 18,
-                            color: Colors.amber,
-                            fontWeight: FontWeight.bold),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+      backgroundColor: Color.fromARGB(255, 228, 225, 225),
+      body: SingleChildScrollView(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              height: 25,
             ),
-          ),
+            IconButton(
+                onPressed: () {
+                  Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => MyHomePage(title: "slack app")),
+                      (route) => false);
+                },
+                icon: Icon(
+                  Icons.arrow_back,
+                  size: 30,
+                )),
+            Container(
+                width: 400,
+                height: 230,
+                child: Image.asset(
+                  "assets/change.png",
+                )),
+            const SizedBox(
+              height: 80.0,
+            ),
+            Container(
+              decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius:
+                      BorderRadius.only(topLeft: Radius.circular(50))),
+              child: Form(
+                key: _formKey,
+                child: SingleChildScrollView(
+                  child: Center(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        const Padding(
+                          padding: EdgeInsets.only(top: 20.0, bottom: 30.0),
+                          child: Center(
+                            child: Text(
+                              'パスワード更新',
+                              style: TextStyle(
+                                  fontSize: 30, fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                        ),
+                        Visibility(
+                          visible: _isTextBoxVisible,
+                          child: Container(
+                            width: 450.0,
+                            color: Color.fromARGB(
+                                255, 233, 201, 211), // Background color
+                            padding:
+                                EdgeInsets.all(8.0), // Padding around the text
+                            child: Center(
+                              child: Text(
+                                '$error',
+                                style: TextStyle(
+                                  color: Color.fromARGB(
+                                      255, 223, 59, 47), // Text color
+                                  // Add more text styling as needed
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding:
+                              EdgeInsets.symmetric(horizontal: 8, vertical: 16),
+                          child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text(
+                                  'メール',
+                                  style: TextStyle(
+                                      fontSize: 18,
+                                      color: Colors.black,
+                                      fontWeight: FontWeight.bold),
+                                ),
+                                TextFormField(
+                                  readOnly: true,
+                                  obscureText: true,
+                                  decoration: InputDecoration(
+                                    contentPadding: EdgeInsets.symmetric(
+                                        vertical: 10, horizontal: 10),
+                                    focusedBorder: OutlineInputBorder(
+                                        // Set your desired focus color
+                                        ),
+                                    border: OutlineInputBorder(),
+                                    hintText: '${widget.userdata}',
+                                    isDense: true,
+                                  ),
+                                ),
+                              ]),
+                        ),
+                        Padding(
+                          padding:
+                              EdgeInsets.symmetric(horizontal: 8, vertical: 16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'パスワード',
+                                style: TextStyle(
+                                    fontSize: 18,
+                                    color: Colors.black,
+                                    fontWeight: FontWeight.bold),
+                              ),
+                              TextFormField(
+                                controller: passwordController,
+                                obscureText: true,
+                                decoration: const InputDecoration(
+                                  contentPadding: EdgeInsets.symmetric(
+                                      vertical: 10, horizontal: 10),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                        color: Colors
+                                            .amber), // Set your desired focus color
+                                  ),
+                                  border: OutlineInputBorder(),
+                                  // hintText: 'Enter a search term',
+                                  isDense: true,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'パスワード確認',
+                                style: TextStyle(
+                                    fontSize: 18,
+                                    color: Colors.black,
+                                    fontWeight: FontWeight.bold),
+                              ),
+                              TextFormField(
+                                controller: confirmController,
+                                obscureText: true,
+                                decoration: const InputDecoration(
+                                  contentPadding: EdgeInsets.symmetric(
+                                      vertical: 10, horizontal: 10),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                        color: Colors
+                                            .amber), // Set your desired focus color
+                                  ),
+                                  border: OutlineInputBorder(),
+                                  isDense: true,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 16),
+                          child: Center(
+                            child: PrettyWaveButton(
+                              borderRadius: 7.0,
+                              child: const Text(
+                                '更新',
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.amber,
+                                ),
+                              ),
+                              onPressed: () {
+                                Future.delayed(Duration(milliseconds: 1000),
+                                    () async {
+                                  await changepassword(passwordController.text,
+                                      confirmController.text);
+                                  if (error == '') {
+                                    setState(() {
+                                      _isTextBoxVisible = false;
+                                    });
+                                    showSuccessDialog(context);
+                                  } else {
+                                    setState(() {
+                                      _isTextBoxVisible = true;
+                                    });
+                                  }
+                                });
+                              },
+                            ),
+                          ),
+                        ),
+                        SizedBox(
+                          height: 14,
+                        )
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

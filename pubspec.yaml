@@ -38,10 +38,11 @@ dependencies:
   lottie: ^3.1.0
   gif: ^2.3.0
   flutter_custom_clippers: ^2.1.0
-
-
-
-
+  loading_animation_widget:
+  flutter_animated_button: ^2.0.3
+  pretty_animated_buttons: ^0.0.1
+  animated_text_kit: ^4.2.2
+  
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.2
