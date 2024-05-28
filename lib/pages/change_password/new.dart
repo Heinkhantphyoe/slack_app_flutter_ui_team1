@@ -92,6 +92,7 @@ class _ChangePasswordState extends State<ChangePassword> {
 
   @override
   Widget build(BuildContext context) {
+    
     return Scaffold(
       backgroundColor: Color.fromARGB(255, 228, 225, 225),
       body: SingleChildScrollView(
@@ -334,7 +335,7 @@ void showSuccessDialog(BuildContext context) {
                   (route) => false);
             },
             child: Text(
-              'OK',
+              'はい',
               style:
                   TextStyle(color: Colors.amber, fontWeight: FontWeight.bold),
             ),

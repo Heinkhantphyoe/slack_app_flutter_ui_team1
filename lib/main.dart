@@ -7,6 +7,7 @@ void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(Portal(
       child: MaterialApp(
+        
     home: LogoPage(),
     debugShowCheckedModeBanner: false,
   )));

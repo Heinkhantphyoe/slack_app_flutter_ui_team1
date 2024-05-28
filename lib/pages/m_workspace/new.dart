@@ -381,7 +381,7 @@ void showSuccessDialog(BuildContext context) {
                   (route) => false);
             },
             child: Text(
-              'OK',
+              'はい',
               style:
                   TextStyle(fontWeight: FontWeight.bold, color: Colors.amber),
             ),

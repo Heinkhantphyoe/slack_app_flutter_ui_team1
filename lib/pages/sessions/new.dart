@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:pretty_animated_buttons/pretty_animated_buttons.dart';
+//import 'package:show_hide_password/show_hide_password.dart';
 import 'package:slack_app_ui/pages/m_workspace/new.dart';
 import 'dart:convert';
 import 'package:slack_app_ui/pages/share_pref_utils.dart';
 import 'package:slack_app_ui/pages/static_pages/home.dart';
 import 'package:slack_app_ui/pages/static_pages/welcome.dart';
+//import 'package:iconsax/iconsax.dart';
 
 class Login extends StatefulWidget {
   const Login({super.key});
@@ -182,6 +184,30 @@ class _LoginState extends State<Login> {
                                   BorderRadius.all(Radius.circular(5))),
                           contentPadding: EdgeInsets.all(5.0)),
                     ),
+                    // ShowHidePassword(
+                    //   hidePassword: false,
+                    //   iconSize: 18,
+                    //   visibleOffIcon: Iconsax.eye_slash,
+                    //   visibleOnIcon: Iconsax.eye,
+                    //   passwordField: (hidePassword) {
+                    //     return TextField(
+                    //       keyboardType: TextInputType.text,
+                    //       obscureText: hidePassword,
+                    //       controller: passwordController,
+                    //       decoration: const InputDecoration(
+
+                    //           focusedBorder: OutlineInputBorder(
+                    //             borderSide: BorderSide(
+                    //                 color: Colors
+                    //                     .amber), // Set your desired focus color
+                    //           ),
+                    //           border: OutlineInputBorder(
+                    //               borderRadius:
+                    //                   BorderRadius.all(Radius.circular(5))),
+                    //           contentPadding: EdgeInsets.all(5.0)),
+                    //     );
+                    //   },
+                    // ),
                     const SizedBox(
                       height: 40,
                     ),
@@ -224,31 +250,34 @@ class _LoginState extends State<Login> {
                       ),
                     ),
                     SizedBox(height: 5),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          "アカウントをお持ちではありませんか?",
-                          style: TextStyle(
-                              fontSize: 16.0, fontWeight: FontWeight.bold),
-                        ),
-                        TextButton(
-                            onPressed: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => const workspacenew(),
-                                ),
-                              );
-                            },
-                            child: Text(
-                              "作成",
-                              style: TextStyle(
-                                  fontSize: 16.0,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.amber),
-                            ))
-                      ],
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 18.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            "アカウントを持っていませんが?",
+                            style: TextStyle(
+                                fontSize: 16.0, fontWeight: FontWeight.bold),
+                          ),
+                          TextButton(
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => const workspacenew(),
+                                  ),
+                                );
+                              },
+                              child: Text(
+                                "作成",
+                                style: TextStyle(
+                                    fontSize: 16.0,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.amber),
+                              ))
+                        ],
+                      ),
                     )
                   ],
                 ),

@@ -165,7 +165,20 @@ class _UserManageState extends State<UserManage> {
                                                   ],
                                                 ),
                                               ),
-                                              SizedBox(width: 60),
+                                              SizedBox(width: 40),
+                                              Column(
+                                                children: [
+                                                  Text(
+                                                    "管理者",
+                                                    style: TextStyle(
+                                                      color: Colors.amber,
+                                                      fontSize: 18,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
+                                                  )
+                                                ],
+                                              )
                                             ],
                                           ),
                                           SizedBox(height: 10),

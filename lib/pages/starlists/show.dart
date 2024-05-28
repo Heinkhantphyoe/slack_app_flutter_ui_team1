@@ -44,6 +44,7 @@ class _StarListsState extends State<StarLists> {
         setState(() {
           final data = jsonDecode(response.body);
           t_direct_messages = data['t_direct_messages'];
+
           t_direct_threads = data['t_direct_threads'];
           t_group_messages = data['t_group_messages'];
           t_group_threads = data['t_group_threads'];
@@ -118,7 +119,8 @@ class _StarListsState extends State<StarLists> {
                             flex: 3,
                             child: Text(
                               DateFormat('yyyy-MM-dd/ hh:mm a').format(
-                                  DateTime.parse(tDirect['created_at']).toLocal()),
+                                  DateTime.parse(tDirect['created_at'])
+                                      .toLocal()),
                               style: const TextStyle(
                                 fontSize: 16,
                               ),
@@ -217,7 +219,8 @@ class _StarListsState extends State<StarLists> {
                             flex: 3,
                             child: Text(
                               DateFormat('yyyy-MM-dd/ hh:mm a').format(
-                                  DateTime.parse(tThread['created_at']).toLocal()),
+                                  DateTime.parse(tThread['created_at'])
+                                      .toLocal()),
                               style: const TextStyle(
                                 fontSize: 16,
                               ),
@@ -296,6 +299,16 @@ class _StarListsState extends State<StarLists> {
                       Row(
                         children: [
                           Text(
+                            tGroup["channel_name"],
+                            style:
+                                TextStyle(fontSize: 20.0, color: Colors.amber),
+                          )
+                        ],
+                      ),
+                      SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Text(
                             '${index + 1}.',
                             style: const TextStyle(
                               fontSize: 18,
@@ -315,8 +328,9 @@ class _StarListsState extends State<StarLists> {
                           Expanded(
                             flex: 3,
                             child: Text(
-                              DateFormat('yyyy-MM-dd/ hh:mm a')
-                                  .format(DateTime.parse(tGroup['created_at']).toLocal()),
+                              DateFormat('yyyy-MM-dd/ hh:mm a').format(
+                                  DateTime.parse(tGroup['created_at'])
+                                      .toLocal()),
                               style: const TextStyle(
                                 fontSize: 16,
                               ),
@@ -395,6 +409,16 @@ class _StarListsState extends State<StarLists> {
                       Row(
                         children: [
                           Text(
+                            tGroupThread["channel_name"],
+                            style:
+                                TextStyle(fontSize: 20.0, color: Colors.amber),
+                          )
+                        ],
+                      ),
+                      SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Text(
                             '${index + 1}.',
                             style: const TextStyle(
                               fontSize: 18,
@@ -415,7 +439,8 @@ class _StarListsState extends State<StarLists> {
                             flex: 3,
                             child: Text(
                               DateFormat('yyyy-MM-dd/ hh:mm a').format(
-                                  DateTime.parse(tGroupThread['created_at']).toLocal()),
+                                  DateTime.parse(tGroupThread['created_at'])
+                                      .toLocal()),
                               style: const TextStyle(
                                 fontSize: 16,
                               ),

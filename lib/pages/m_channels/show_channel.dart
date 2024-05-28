@@ -84,6 +84,7 @@ class _ShowChannelState extends State<ShowChannel> {
         'Content-Type': 'application/json; charset=UTF-8',
       },
     );
+
     final dynamic data = json.decode(response.body);
     if (response.statusCode == 200) {
       isLoading = false;
@@ -195,20 +196,21 @@ class _ShowChannelState extends State<ShowChannel> {
                                   fontWeight: FontWeight.bold)),
                         ),
                         const SizedBox(width: 10.0),
-                        TextButton.icon(
-                          onPressed: () {
-                            Navigator.pushReplacement(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) =>
-                                      ChannelUsers(channelData: channelData)),
-                            );
-                          },
-                          icon: const Icon(Icons.people, color: Colors.amber),
-                          label: Text(userCount.toString(),
-                              style: const TextStyle(
-                                  color: Colors.amber, fontSize: 20.0)),
-                        ),
+                        if (mChannelIds.contains(channelId))
+                          TextButton.icon(
+                            onPressed: () {
+                              Navigator.pushReplacement(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) =>
+                                        ChannelUsers(channelData: channelData)),
+                              );
+                            },
+                            icon: const Icon(Icons.people, color: Colors.amber),
+                            label: Text(userCount.toString(),
+                                style: const TextStyle(
+                                    color: Colors.amber, fontSize: 20.0)),
+                          ),
                         const SizedBox(width: 10.0),
                         Row(
                           children: [
@@ -292,7 +294,8 @@ class _ShowChannelState extends State<ShowChannel> {
                     ),
                   ),
                   const SizedBox(height: 15.0),
-                  mChannelIds.contains(channelId)
+                  mChannelIds.contains(channelId) &&
+                          tGroupMessageDates.length > 0
                       ? Row(
                           children: [
                             IconButton(
@@ -660,14 +663,13 @@ class _sendGroupMessageInputState extends State<sendGroupMessageInput> {
                         child: FlutterMentions(
                           onChanged: (dynamic value) {
                             sendText = value;
-                            setState(() {
-                              _btnActive = value.isNotEmpty &&
-                                          value[0] != " " ||
-                                      value.contains(RegExp(
-                                          r"[a-zA-Z一-龯ぁ-んァ-ン0-9$&+,:;=?@#|'<>.^*()%!-]"))
-                                  ? true
-                                  : false;
-                            });
+                            //setState(() {
+                            _btnActive = value.isNotEmpty && value[0] != " " ||
+                                    value.contains(RegExp(
+                                        r"[a-zA-Z一-龯ぁ-んァ-ン0-9$&+,:;=?@#|'<>.^*()%!-]"))
+                                ? true
+                                : false;
+                            //});
                           },
                           onMentionAdd: handleMentionAdd,
                           key: key,
@@ -811,7 +813,7 @@ class _sendGroupMessageInputState extends State<sendGroupMessageInput> {
             'Content-Type': 'application/json; charset=UTF-8',
           },
           body: jsonEncode(<String, dynamic>{
-            'message': message,
+            'message': message.trim(),
             'workspace_id': workspaceId,
             'user_id': userId,
             's_channel_id': channelId,

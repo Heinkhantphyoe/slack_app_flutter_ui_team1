@@ -110,18 +110,9 @@ class _LeftpannelState extends State<Leftpannel> {
                     ),
                     Row(
                       children: [
-                        IconButton(
-                          icon: Icon(
-                            Icons.person,
-                            color: Colors.amber,
-                          ),
-                          onPressed: () {
-                            Navigator.pushReplacement(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => UserEdit()),
-                            );
-                          },
+                        Icon(
+                          Icons.person,
+                          color: Colors.amber,
                         ),
                         SizedBox(
                           width: 10,

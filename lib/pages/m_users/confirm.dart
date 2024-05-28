@@ -359,7 +359,7 @@ void showSuccessDialog(BuildContext context) {
                   (route) => false);
             },
             child: const Text(
-              'OK',
+              'はい',
               style:
                   TextStyle(color: Colors.amber, fontWeight: FontWeight.bold),
             ),

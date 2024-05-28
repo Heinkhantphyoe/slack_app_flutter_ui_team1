@@ -42,6 +42,8 @@ dependencies:
   flutter_animated_button: ^2.0.3
   pretty_animated_buttons: ^0.0.1
   animated_text_kit: ^4.2.2
+  show_hide_password: ^0.0.2
+  iconsax: ^0.0.8
   
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.

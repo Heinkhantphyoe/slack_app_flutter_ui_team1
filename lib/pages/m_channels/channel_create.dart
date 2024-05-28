@@ -51,7 +51,7 @@ class _ChannelCreateState extends State<ChannelCreate> {
   @override
   void initState() {
     setState(() {
-      channel_status = 0;
+      channel_status = 1;
     });
     timer = Timer.periodic(
         Duration(seconds: 2),

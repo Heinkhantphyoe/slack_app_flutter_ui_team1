@@ -222,30 +222,31 @@ class _DirectMessageListsState extends State<DirectMessageLists> {
                 ],
               ),
             ),
-            Row(
-              children: [
-                IconButton(
-                  onPressed: () {
-                    // Load more items when the button is clicked
-                    setState(() {
-                      if (r_direct_size! > t_direct_msg.length) {
-                        SharedPrefUtils.saveInt("rdirectsize", 0);
-                      }
-                      _refreshDirectMessages();
-                    });
-                  },
-                  icon: const Icon(
-                    Icons.refresh,
-                    size: 28,
-                    color: Color.fromARGB(255, 48, 47, 47),
+            if (t_direct_msg.length > 0)
+              Row(
+                children: [
+                  IconButton(
+                    onPressed: () {
+                      // Load more items when the button is clicked
+                      setState(() {
+                        if (r_direct_size! > t_direct_msg.length) {
+                          SharedPrefUtils.saveInt("rdirectsize", 0);
+                        }
+                        _refreshDirectMessages();
+                      });
+                    },
+                    icon: const Icon(
+                      Icons.refresh,
+                      size: 28,
+                      color: Color.fromARGB(255, 48, 47, 47),
+                    ),
                   ),
-                ),
-                const Text(
-                  'もっと読み込む',
-                  style: TextStyle(fontSize: 22, color: Colors.black),
-                ),
-              ],
-            ),
+                  const Text(
+                    'もっと読み込む',
+                    style: TextStyle(fontSize: 22, color: Colors.black),
+                  ),
+                ],
+              ),
             Expanded(
               child: Scrollbar(
                 child: SizedBox(
@@ -431,7 +432,7 @@ class _SendDirectMessageState extends State<SendDirectMessage> {
         'Content-Type': 'application/json; charset=UTF-8',
       },
       body: jsonEncode(<String, dynamic>{
-        'message': message,
+        'message': message.trim(),
       }),
     );
   }

@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
+import 'package:gif/gif.dart';
 import 'package:http/http.dart' as http;
-import 'package:slack_app_ui/pages/layouts/appbar.dart';
-import 'package:slack_app_ui/pages/leftpannels/leftpannel.dart';
+import 'package:pretty_animated_buttons/pretty_animated_buttons.dart';
+import 'package:slack_app_ui/pages/change_password/new.dart';
+import 'package:slack_app_ui/pages/layouts/log_out.dart';
 import 'package:slack_app_ui/pages/share_pref_utils.dart';
 import 'package:slack_app_ui/pages/static_pages/home.dart';
 
@@ -16,7 +16,7 @@ class UserEdit extends StatefulWidget {
   State<UserEdit> createState() => _UserEditState();
 }
 
-class _UserEditState extends State<UserEdit> {
+class _UserEditState extends State<UserEdit> with TickerProviderStateMixin {
   TextEditingController nameController = TextEditingController();
   TextEditingController workspace_nameController = TextEditingController();
   TextEditingController emailController = TextEditingController();
@@ -28,12 +28,22 @@ class _UserEditState extends State<UserEdit> {
   int? user_id;
   int? workspace_id;
   bool status = false;
+
   final _formKey = GlobalKey<FormState>();
+  late final GifController controller1;
 
   @override
   void initState() {
+    controller1 = GifController(vsync: this);
+
     super.initState();
     fetchData();
+  }
+
+  @override
+  void dispose() {
+    controller1.dispose();
+    super.dispose();
   }
 
   Future<void> fetchData() async {
@@ -66,241 +76,278 @@ class _UserEditState extends State<UserEdit> {
     user_id = await SharedPrefUtils.getInt("userid");
     token = await SharedPrefUtils.getStr("token");
     workspace_id = await SharedPrefUtils.getInt("workspaceid");
-    await http.put(
+    final response = await http.post(
         Uri.parse(
-            "https://slackapi-team1.onrender.com/m_user/edit_user?user_id=$user_id"),
+            "https://slackapi-team1.onrender.com/m_users/edit?user_id=$user_id"),
         headers: <String, String>{
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json; charset=UTF-8',
         },
         body: jsonEncode(<String, dynamic>{
-          'name': name,
+          'name': name.trim(),
         }));
+    if (response.statusCode == 200) {
+      setState(() {
+        status = true;
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        children: [
-          Container(
-            width: double.infinity,
-            height: 550,
-            decoration: BoxDecoration(
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey,
-                    blurRadius: 20,
-                    offset: Offset(0, 8),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Container(
+              width: double.infinity,
+              height: 550,
+              decoration: BoxDecoration(
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.grey,
+                      blurRadius: 20,
+                      offset: Offset(0, 8),
+                    )
+                  ],
+                  color: Colors.amber,
+                  borderRadius: BorderRadius.only(
+                      bottomLeft: Radius.circular(50),
+                      bottomRight: Radius.circular(50))),
+              child: Column(
+                children: [
+                  SizedBox(height: 50),
+                  Row(
+                    children: [
+                      IconButton(
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) =>
+                                      MyHomePage(title: 'Slack App')),
+                            );
+                          },
+                          icon: Icon(
+                            Icons.arrow_back,
+                            size: 30,
+                          )),
+                      SizedBox(
+                        width: 80,
+                      ),
+                      Text(
+                        "プロフィール",
+                        style: TextStyle(
+                            fontSize: 22, fontWeight: FontWeight.bold),
+                      )
+                    ],
+                  ),
+                  SizedBox(height: 20),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Container(
+                        width: 200,
+                        height: 200,
+                        decoration: BoxDecoration(
+                            border: Border.all(width: 2, color: Colors.black),
+                            color: Colors.white,
+                            shape: BoxShape.circle),
+                        child: Icon(Icons.person, size: 180),
+                        // child: Gif(
+                        //   image: AssetImage("assets/bunny.gif"),
+                        //   controller: controller1,
+                        //   autostart: Autostart.loop,
+                        //   onFetchCompleted: () {
+                        //     controller1.reset();
+                        //     controller1.forward();
+                        //   },
+                        // )
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 20),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        nameController.text,
+                        style: TextStyle(
+                            fontSize: 25, fontWeight: FontWeight.bold),
+                      )
+                    ],
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        emailController.text,
+                        style: TextStyle(
+                            fontSize: 20, fontWeight: FontWeight.bold),
+                      )
+                    ],
+                  ),
+                  SizedBox(height: 50),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      Column(
+                        children: [
+                          IconButton(
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) =>
+                                          MyHomePage(title: 'Slack App')),
+                                );
+                              },
+                              icon: Icon(
+                                Icons.home,
+                                color: Colors.black,
+                                size: 35,
+                              )),
+                          Text(
+                            "ホーム",
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          )
+                        ],
+                      ),
+                      Column(
+                        children: [
+                          IconButton(
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => ChangePassword(
+                                          userdata: emailController.text)),
+                                );
+                              },
+                              icon: Icon(
+                                Icons.lock,
+                                color: Colors.black,
+                                size: 35,
+                              )),
+                          Text(
+                            "パスワード変更",
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          )
+                        ],
+                      ),
+                      Column(
+                        children: [
+                          IconButton(
+                              onPressed: () {
+                                Navigator.pushAndRemoveUntil(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) => Logout()),
+                                    (route) => false);
+                              },
+                              icon: Icon(
+                                Icons.logout,
+                                color: Colors.black,
+                                size: 35,
+                              )),
+                          Text(
+                            "ログアウト",
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          )
+                        ],
+                      ),
+                    ],
                   )
                 ],
-                color: Colors.amber,
-                borderRadius: BorderRadius.only(
-                    bottomLeft: Radius.circular(50),
-                    bottomRight: Radius.circular(50))),
-            child: Column(
-              children: [
-                SizedBox(height: 50),
-                Row(
-                  children: [
-                    IconButton(
-                        onPressed: () {},
-                        icon: Icon(
-                          Icons.arrow_back,
-                          size: 30,
-                        )),
-                    SizedBox(
-                      width: 80,
-                    ),
-                    Text(
-                      "プロフィール",
-                      style:
-                          TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-                    )
-                  ],
-                ),
-                SizedBox(height: 20),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Container(
-                      width: 200,
-                      height: 200,
-                      decoration: BoxDecoration(
-                          border: Border.all(width: 2, color: Colors.black),
-                          color: Colors.white,
-                          shape: BoxShape.circle),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 20),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      nameController.text,
-                      style:
-                          TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
-                    )
-                  ],
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      emailController.text,
-                      style:
-                          TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                    )
-                  ],
-                ),
-                SizedBox(height: 50),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    Column(
-                      children: [
-                        Icon(
-                          Icons.home,
-                          size: 35,
-                        ),
-                        Text(
-                          "ホーム",
-                          style: TextStyle(fontWeight: FontWeight.bold),
-                        )
-                      ],
-                    ),
-                    Column(
-                      children: [
-                        Icon(
-                          Icons.lock,
-                          size: 35,
-                        ),
-                        Text(
-                          "パスワード変更",
-                          style: TextStyle(fontWeight: FontWeight.bold),
-                        )
-                      ],
-                    ),
-                    Column(
-                      children: [
-                        Icon(
-                          Icons.logout,
-                          size: 35,
-                        ),
-                        Text(
-                          "ログアウト",
-                          style: TextStyle(fontWeight: FontWeight.bold),
-                        )
-                      ],
-                    ),
-                  ],
-                )
-              ],
+              ),
             ),
-          ),
-          SizedBox(
-            height: 70,
-          ),
-          Container(
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    SizedBox(
-                      width: 15,
-                    ),
-                    Text(
-                      'メールと名称を変更したいですか?',
-                      style:
-                          TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
-                    ),
-                  ],
-                ),
-                SizedBox(
-                  height: 20,
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(10.0),
-                  child: TextFormField(
-                      cursorColor: Colors.black,
-                      validator: (String? value) {
-                        return value!.isEmpty ? 'メールを入力してください。' : null;
-                      },
-                      controller: emailController,
-                      decoration: InputDecoration(
-                        focusedBorder: const OutlineInputBorder(
-                          borderSide: BorderSide(
-                              color:
-                                  Colors.amber), // Set your desired focus color
-                        ),
-                        contentPadding: const EdgeInsets.symmetric(
-                            vertical: 10, horizontal: 10),
-                        border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(5)),
-                        labelText: 'メール',
-                      )),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(10.0),
-                  child: TextFormField(
-                      cursorColor: Colors.black,
-                      validator: (String? value) {
-                        return value!.isEmpty ? '名称を入力してください。' : null;
-                      },
-                      controller: nameController,
-                      decoration: InputDecoration(
-                        focusedBorder: const OutlineInputBorder(
-                          borderSide: BorderSide(
-                              color:
-                                  Colors.amber), // Set your desired focus color
-                        ),
-                        contentPadding: const EdgeInsets.symmetric(
-                            vertical: 10, horizontal: 10),
-                        border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(5)),
-                        labelText: '名称',
-                      )),
-                ),
-                const SizedBox(height: 10.0),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    ElevatedButton(
-                        onPressed: () async {
-                          if (_formKey.currentState!.validate()) {
-                            await editUser(nameController.text);
-                            if (status == true) {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) =>
-                                        MyHomePage(title: 'Slack App')),
-                              );
+            SizedBox(
+              height: 70,
+            ),
+            Container(
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: 15,
+                      ),
+                      Text(
+                        '名称を変更したいですか?',
+                        style: TextStyle(
+                            fontSize: 15, fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
+                  SizedBox(
+                    height: 20,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(10.0),
+                    child: Form(
+                      key: _formKey,
+                      child: TextFormField(
+                          cursorColor: Colors.black,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return '名称を入力してください。';
                             }
-                          }
-                        },
-                        style: ElevatedButton.styleFrom(
-                          padding: const EdgeInsets.fromLTRB(40, 10, 40, 10),
-                          backgroundColor: Colors.black,
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(5)),
-                        ),
+                            return null;
+                          },
+                          controller: nameController,
+                          decoration: InputDecoration(
+                            focusedBorder: const OutlineInputBorder(
+                              borderSide: BorderSide(
+                                  color: Colors
+                                      .amber), // Set your desired focus color
+                            ),
+                            contentPadding: const EdgeInsets.symmetric(
+                                vertical: 10, horizontal: 10),
+                            border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(5)),
+                            labelText: '名称',
+                          )),
+                    ),
+                  ),
+                  const SizedBox(height: 10.0),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      PrettyWaveButton(
+                        borderRadius: 7.0,
                         child: const Text(
-                          "更新",
+                          '更新',
                           style: TextStyle(
-                              fontSize: 18,
-                              color: Colors.amber,
-                              fontWeight: FontWeight.bold),
-                        )),
-                    SizedBox(width: 10),
-                  ],
-                ),
-              ],
-            ),
-          )
-        ],
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.amber,
+                          ),
+                        ),
+                        onPressed: () {
+                          Future.delayed(Duration(milliseconds: 800), () async {
+                            if (_formKey.currentState!.validate()) {
+                              await editUser(nameController.text);
+                              if (status == true) {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => UserEdit()),
+                                );
+                              }
+                            }
+                            ;
+                          });
+                        },
+                      ),
+                      SizedBox(width: 10),
+                    ],
+                  ),
+                ],
+              ),
+            )
+          ],
+        ),
       ),
     );
   }

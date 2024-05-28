@@ -6,6 +6,7 @@ import 'package:slack_app_ui/pages/static_pages/home.dart';
 import 'package:slack_app_ui/pages/share_pref_utils.dart';
 import "package:http/http.dart" as http;
 import 'package:slack_app_ui/pages/static_pages/welcome.dart';
+import 'package:slack_app_ui/pages/user_edit/show.dart';
 
 class MyAppBarWidget extends StatefulWidget implements PreferredSizeWidget {
   @override
@@ -67,7 +68,6 @@ class _MyAppBarWidgetState extends State<MyAppBarWidget> {
     } else {
       throw Exception('Failed to Logout');
     }
-    
   }
 
   @override
@@ -98,16 +98,13 @@ class _MyAppBarWidgetState extends State<MyAppBarWidget> {
         ),
         IconButton(
           icon: const Icon(
-            Icons.lock,
+            Icons.settings,
             color: Colors.amber,
           ),
           onPressed: () {
             Navigator.pushReplacement(
               context,
-              MaterialPageRoute(
-                  builder: (context) => ChangePassword(
-                        userdata: email,
-                      )),
+              MaterialPageRoute(builder: (context) => UserEdit()),
             );
           },
         ),

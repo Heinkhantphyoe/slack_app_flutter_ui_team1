@@ -477,13 +477,13 @@ class _SendGroupThreadMessageState extends State<SendGroupThreadMessage> {
               child: FlutterMentions(
                 onChanged: (dynamic value) {
                   threadMsg = value;
-                  setState(() {
-                    _btnActive = value.isNotEmpty && value[0] != " " ||
-                            value.contains(RegExp(
-                                r"[a-zA-Z一-龯ぁ-んァ-ン0-9$&+,:;=?@#|'<>.^*()%!-]"))
-                        ? true
-                        : false;
-                  });
+                  //setState(() {
+                  _btnActive = value.isNotEmpty && value[0] != " " ||
+                          value.contains(RegExp(
+                              r"[a-zA-Z一-龯ぁ-んァ-ン0-9$&+,:;=?@#|'<>.^*()%!-]"))
+                      ? true
+                      : false;
+                  //});
                 },
                 onMentionAdd: handleMentionAdd,
                 key: key,
@@ -597,13 +597,14 @@ class _SendGroupThreadMessageState extends State<SendGroupThreadMessage> {
             'Content-Type': 'application/json; charset=UTF-8',
           },
           body: jsonEncode(<String, dynamic>{
-            'threadmsg': message,
+            'threadmsg': message.trim(),
             'workspace_id': workspace_id,
             'user_id': user_id,
             's_group_message_id': sGroupMessageId,
             'mention_name': mentionedNameList,
             's_channel_id': channelId
           }));
+      mentionedNameList.clear();
     }
   }
 }

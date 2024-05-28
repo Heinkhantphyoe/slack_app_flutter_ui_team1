@@ -486,7 +486,7 @@ class _SendDirectThreadMessageState extends State<SendDirectThreadMessage> {
           'Content-Type': 'application/json; charset=UTF-8',
         },
         body: jsonEncode(
-          <String, dynamic>{'directthreadmsg': message},
+          <String, dynamic>{'directthreadmsg': message.trim()},
         ));
     setState(() {
       if (response.statusCode == 200) {

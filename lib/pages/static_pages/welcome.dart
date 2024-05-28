@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:slack_app_ui/pages/m_workspace/new.dart';
 import 'package:slack_app_ui/pages/sessions/new.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -47,7 +48,7 @@ class _WelcomeState extends State<Welcome> {
                     child: Animate(
                   child: AnimatedTextKit(
                     animatedTexts: [
-                      TypewriterAnimatedText('SLACK APP からようこそ',
+                      TypewriterAnimatedText('SLACK APP へようこそ',
                           textStyle: TextStyle(
                               fontSize: 27, fontWeight: FontWeight.bold),
                           speed: Duration(milliseconds: 150)),
