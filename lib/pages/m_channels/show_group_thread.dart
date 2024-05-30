@@ -199,13 +199,15 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
                           const Text("1.", style: TextStyle(fontSize: 18.0)),
                           const SizedBox(width: 10.0),
                           Expanded(
-                            flex: 3,
+                            flex: 4,
                             child: Text(tGroupMessageUsername,
                                 style: const TextStyle(fontSize: 18.0)),
                           ),
                           Expanded(
-                            child: Text("${tGroupMessageSendHour}",
-                                style: const TextStyle(fontSize: 18.0)),
+                            flex: 2,
+                            child: Text(
+                              "${tGroupMessageSendHour}",
+                            ),
                           )
                         ],
                       ),
@@ -282,7 +284,7 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
                                       ),
                                       const SizedBox(width: 10),
                                       Expanded(
-                                        flex: 3,
+                                        flex: 4,
                                         child: Text(
                                           tGroupThread[index]["name"],
                                           style:
@@ -290,10 +292,9 @@ class _ShowGroupThreadState extends State<ShowGroupThread> {
                                         ),
                                       ),
                                       Expanded(
+                                        flex: 2,
                                         child: Text(
                                           "${formatter.format(DateTime.parse(tGroupThread[index]["created_at"]).toLocal())}",
-                                          style:
-                                              const TextStyle(fontSize: 18.0),
                                         ),
                                       ),
                                     ],
